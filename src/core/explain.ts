@@ -117,7 +117,9 @@ export function explain(ctx: Context): Explanation {
     return '';
   };
 
-  if (lost > 0 && loss > 30 && R) {
+  // Passing up a free piece matters more than the pawn that drops afterwards.
+  const overlooked = bestEnd - now >= 3 && bestEnd - now > lost;
+  if (lost > 0 && loss > 30 && R && !overlooked) {
     /* the opponent's reply takes something */
     if (R.captured) {
       const s = R.to, V = R.captured, attackers = guards(a, s, foe), arrows = attackers.map((x) => x + s);
@@ -264,7 +266,7 @@ export function explain(ctx: Context): Explanation {
     if (type === 'q') {
       if (isHome(M.to, 'q', me)) return 'Your queen goes back home, so the moves it made are wasted.';
       if (home && idle.length >= 2) return `The queen comes out early while ${amount(idle.length)} of your knights and bishops are still at home.`;
-      return `Your queen moves${home ? '' : ' again'} without making a threat.`;
+      return `Your queen moves${home ? '' : ' again'}, and nothing comes of it.`;
     }
     if (type === 'n' || type === 'b') {
       if (isHome(M.to, type, me)) return `Your ${noun} goes back to its starting square.`;

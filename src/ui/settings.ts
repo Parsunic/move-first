@@ -1,0 +1,17 @@
+import { useSyncExternalStore } from 'react';
+import type { Level } from '../core/types';
+import type { MascotId } from './Brand';
+import { setHaptics } from './haptics';
+import type { PieceSetId } from './pieces';
+
+export interface Settings { pieces: PieceSetId; mascot: MascotId; haptics: boolean; level: Level }
+const KEY = 'move-first-settings', listeners = new Set<() => void>();
+let value: Settings = { pieces: 'club', mascot: 'square', haptics: true, level: 'beginner' };
+try { value = { ...value, ...JSON.parse(localStorage.getItem(KEY) ?? '{}') }; } catch { /* storage blocked: keep the defaults */ }
+setHaptics(value.haptics);
+export const setSettings = (v: Partial<Settings>) => {
+  value = { ...value, ...v }; setHaptics(value.haptics);
+  try { localStorage.setItem(KEY, JSON.stringify(value)); } catch { /* not saved */ }
+  listeners.forEach((l) => l());
+};
+export const useSettings = () => useSyncExternalStore((l) => { listeners.add(l); return () => listeners.delete(l); }, () => value);
