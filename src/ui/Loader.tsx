@@ -20,11 +20,10 @@ function Circuit({ kind, step, set }: { kind: 'knight' | 'bishop'; step: number;
   </div>;
 }
 function Push({ step, set }: { step: number; set: PieceSetId }) {
-  // The board slides down two rows short of a loop, then jumps back unseen: every other row looks the same.
-  const rows = 16, i = step % 6, cur = rows - 7 - i;
+  // Each step slides the board down one square under the pawn, so it can run for ever without a seam.
   return <div className="lane">
-    <div className="run" style={{ transform: `translateY(${-(rows - 9) * 64 + i * 64}px)`, transition: i === 0 ? 'none' : undefined }}>
-      {Array.from({ length: rows }, (_, r) => <div key={r}>{[0, 1, 2].map((c) => <i key={c} style={{ background: colour(c, r, c === 1 && (r === cur || r === cur + 1)) }} />)}</div>)}
+    <div key={step} className={step ? 'run slide' : 'run'}>
+      {Array.from({ length: 11 }, (_, r) => <div key={r}>{[0, 1, 2].map((c) => <i key={c} style={{ background: colour(c, r + (step % 2), c === 1 && (r === 4 || r === 5)) }} />)}</div>)}
     </div>
     <div className="who"><div key={step} className={step ? 'hop' : ''}><Piece set={set} type="p" /></div></div><div className="fade" />
   </div>;

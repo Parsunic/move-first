@@ -57,6 +57,13 @@ export const gain = (fen: string, pv: string[]) => {
   return (course(play(fen, pv).made, p.turn).at(-1) ?? 0) - balance(p, p.turn);
 };
 
+/** The square where the side that just moved would give mate if it could move again. */
+function mateThreat(fen: string): string | null {
+  const f = fen.split(' ');
+  if (new Chess(fen).isCheck()) return null;
+  f[1] = f[1] === 'w' ? 'b' : 'w'; f[3] = '-';
+  try { return new Chess(f.join(' ')).moves({ verbose: true }).find((m) => m.san.includes('#'))?.to ?? null; } catch { return null; }
+}
 /** What a net loss of n points amounts to. */
 const debt = (n: number) => (n >= 8 ? 'a queen' : n >= 5 ? 'a rook' : n >= 3 ? 'a piece' : n === 2 ? 'two pawns' : 'a pawn');
 
@@ -67,6 +74,7 @@ export function explain(ctx: Context): Explanation {
   const M = made[0], san = M.san, a = new Board(M.after);
   const R = made[1] as Move | undefined, b = R ? new Board(R.after) : a;
   const reply = R ? numbered(ply + 1, R.san) : '';
+  const mate = R && !R.san.includes('#') ? mateThreat(R.after) : null;
   const wanted = new Chess(fen).move(ctx.wanted);
   const loss = best.cp - move.cp;
   const line = (n: number) => made.slice(1, 1 + n).map((m) => m.from + m.to + (m.promotion ?? ''));
@@ -175,6 +183,7 @@ export function explain(ctx: Context): Explanation {
     const upTo = Math.min(made.length - 1, Math.max(key, 1));
     if (direct.length === 2 && key > 0 && direct.some((t) => t.square === made[key].to)) return out('loses', `${san} walks into a double attack.`, [`${Foe} plays ${reply}${check} and attacks ${the(hits[0].square, b)} and ${the(hits[1].square, b)} together.`, `You can't save both, and you end up ${debt(lost)} down.`], upTo, direct.map((t) => R.to + t.square));
     if (key > 0) {
+      if (mate) return out('loses', `${san} costs you ${debt(lost)}.`, [`${Foe} plays ${reply} and threatens mate on ${mate}.`, `Stopping it costs you material, and you end up ${debt(lost)} down.`, castleNote()], upTo, [R.from + R.to, ...guards(b, mate, foe).map((x) => x + mate)]);
       const goal = hits.find((t) => t.square === made[key].to), aim = goal ?? hits[0];
       const hit1 = aim ? ` and ${direct.includes(aim) ? 'attacks' : 'threatens'} ${the(aim.square, b)}` : check ? ' and gains time' : ' first';
       return out('loses', `${san} costs you ${debt(lost)}.`, [`${Foe} plays ${reply}${check}${hit1}.`, winClause(), castleNote()], upTo, aim ? guards(b, aim.square, foe).map((x) => x + aim.square) : [R.from + R.to]);
@@ -200,7 +209,9 @@ export function explain(ctx: Context): Explanation {
   }
 
   /* ---- no material involved ---- */
-  const f = feature(), r = R ? replyClause('') : '', need = needs();
+  const f = feature(), r = R ? replyClause('') : '', need1 = needs();
+  // Don't point at the same piece twice.
+  const spot = need1.match(/on (\w\d)/)?.[1], need = spot && f.includes(`on ${spot}`) ? '' : need1;
   if (M.piece === 'k' && canCastle(p, me) && !M.san.startsWith('O')) return out('castling', `${san} gives up castling.`, [`Once the king moves you can't castle${a.pieces().filter((x) => x.type === 'q').length ? ', and yours is stuck in the middle with the queens still on' : ''}.`, r], 1, threatArrows());
   const sound = loss <= 30;
   const head = sound ? (r && threatened().length ? `${san} is playable, but it isn't this line.` : isSlow() ? `${san} is playable, but slow.` : `${san} is playable, but it isn't this line.`)
@@ -218,6 +229,8 @@ export function explain(ctx: Context): Explanation {
     const g = made[key], when = key <= 3 ? 'Then' : 'A few moves later';
     const again = made[key + 1]?.to === g.to && made[key + 1].captured;
     const what = g.captured === 'p' ? `the pawn on ${g.to}` : `your ${NAME[g.captured!]} on ${g.to}`;
+    // The piece only got to that square during the line, so naming the square would confuse.
+    if (a.get(g.to)?.type !== g.captured || a.get(g.to)?.color !== me) return `After ${numbered(ply + key, g.san)} you are ${debt(lost)} down.`;
     return again || lost !== VALUE[g.captured!] ? `${when} ${numbered(ply + key, g.san)} takes ${what}, and you end up ${debt(lost)} down.` : `${when} ${numbered(ply + key, g.san)} wins ${what}.`;
   }
   function hangsAfter(c: Board, taken: Sq) {
@@ -227,6 +240,7 @@ export function explain(ctx: Context): Explanation {
   function threatened() { return R && !R.captured && !R.san.includes('#') ? hanging(b, me).filter((h) => guards(b, h.square, foe).length) : []; }
   function threatArrows() {
     if (!R) return [];
+    if (mate) return guards(b, mate, foe).map((x) => x + mate);
     const t = threatened()[0];
     if (t) return guards(b, t.square, foe).map((x) => x + t.square);
     return R.captured ? [R.from + R.to] : [];
@@ -247,7 +261,7 @@ export function explain(ctx: Context): Explanation {
     if (wanted.captured) return 'This line starts with a capture instead.';
     if (wanted.from === M.from) return `This line wants the ${NAME[M.piece]} on a different square.`;
     if ((wanted.piece === 'n' || wanted.piece === 'b') && isHome(wanted.from, wanted.piece, me)) return `This line develops the ${NAME[wanted.piece]} on ${wanted.from} first.`;
-    return wanted.piece === 'p' ? 'This line plays a pawn move here.' : `This line uses the ${NAME[wanted.piece]} instead.`;
+    return wanted.piece === 'p' ? 'This line plays a pawn move here.' : `This line moves the ${NAME[wanted.piece]} first.`;
   }
   /** What the move itself does or fails to do. */
   function feature(): string {
@@ -294,6 +308,7 @@ export function explain(ctx: Context): Explanation {
     if (!R) return '';
     const L = lead ? `${lead} ` : '', t = threatened(), direct = t.filter((h) => guards(b, h.square, foe).includes(R.to));
     const start = `${L}${Foe} plays ${reply}`;
+    if (mate) return `${start} and threatens mate on ${mate}.`;
     if (R.san.startsWith('O-O')) return t.length ? `${start} and threatens ${the(t[0].square, b)}.` : `${start} and has a safe king.`;
     if (R.captured) {
       const rec = made[2] && made[2].to === R.to ? made[2] : null;
@@ -317,7 +332,7 @@ export function explain(ctx: Context): Explanation {
     const more = b.pieces(me).filter((x) => x.type !== 'k' && guards(b, x.square, foe).length > guards(a, x.square, foe).length)[0];
     if (more) return `${start} and puts more pressure on ${more.square}.`;
     if (R.piece === 'p' && 'gh'.includes(R.to[0])) return `${start} and gains space on the kingside.`;
-    if (R.piece === 'p') return `${start} and strengthens the pawns.`;
+    if (R.piece === 'p') return `${start}, which answers your move without any trouble.`;
     const homeward = foe === 'b' ? +R.to[1] > +R.from[1] : +R.to[1] < +R.from[1];
     if (homeward) return `${start} and keeps the ${NAME[R.piece]} safe.`;
     if (R.piece === 'k') return `${start} and the king is comfortable.`;

@@ -90,6 +90,15 @@ describe('every claim, checked against the position', () => {
   it('a sound move is never described as losing something', () => {
     expect(failures(({ m }) => m.loss <= 30 && !m.name && /gives away your|leaves your|loses your|costs you|allows/.test(m.headline) && `only ${m.loss} centipawns`)).toEqual([]);
   });
+  it('a mate threat is really there', () => {
+    expect(failures(({ fen, san, m }) => {
+      const t = m.text.match(/(?:Black|White) plays [^ ]+ and threatens mate on (\w\d)/);
+      if (!t) return;
+      const c = new Chess(fen); c.move(san); c.move({ from: m.line![0].slice(0, 2), to: m.line![0].slice(2, 4) });
+      const f = c.fen().split(' '); f[1] = f[1] === 'w' ? 'b' : 'w'; f[3] = '-';
+      return !new Chess(f.join(' ')).moves().some((x) => x.includes('#') && x.includes(t[1])) && 'no mate there';
+    })).toEqual([]);
+  });
   it('mate claims are mate', () => {
     expect(failures(({ fen, san, m }) => {
       if (!/is mate at once/.test(m.text)) return;

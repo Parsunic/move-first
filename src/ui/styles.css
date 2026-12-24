@@ -90,7 +90,7 @@ section>a b{font-weight:600}.group-punish>a b{color:var(--miss)}section>a span{w
 .loader{position:fixed;inset:0;display:grid;place-items:center;background:var(--bg);overflow:hidden}
 .cap{position:absolute;bottom:calc(48px + var(--sab));left:0;right:0;display:grid;place-items:center}
 .ring{position:relative;width:168px;height:168px;margin-top:-50px;border-radius:6px;overflow:hidden}.ring>i{position:absolute;width:56px;height:56px;transition:background .5s}.ring .who{position:absolute;width:56px;height:56px;transition:transform .34s cubic-bezier(.4,0,.2,1)}
-.lane{position:absolute;inset:0}.lane .run{position:absolute;left:50%;top:0;width:192px;margin-left:-96px;transition:transform .42s cubic-bezier(.4,0,.2,1)}.lane .run div{display:grid;grid-template-columns:repeat(3,64px)}.lane .run i{height:64px;transition:background .3s}.lane .who{position:absolute;top:256px;left:50%;margin-left:-32px;width:64px;height:64px}
+.lane{position:absolute;inset:0}.lane .run{position:absolute;left:50%;top:0;width:192px;margin-left:-96px}.lane .slide{animation:slide .42s cubic-bezier(.4,0,.2,1)}@keyframes slide{from{transform:translateY(-64px)}}.lane .run div{display:grid;grid-template-columns:repeat(3,64px)}.lane .run i{height:64px}.lane .who{position:absolute;top:256px;left:50%;margin-left:-32px;width:64px;height:64px}
 .fade{position:absolute;inset:0;background:linear-gradient(var(--bg) 60px,transparent 190px 380px,var(--bg) 560px)}
 .hop{animation:jump .42s ease}@keyframes jump{45%{translate:0 -16px}}
 
