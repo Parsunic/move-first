@@ -103,7 +103,8 @@ export function explain(ctx: Context): Explanation {
   const kept = track.slice(Math.max(from, 0)).filter((x) => !Number.isNaN(x));
   const raw = from >= 0 ? now - Math.max(...kept) : 0;
   // The score has to agree: a "lost piece" that costs 40 centipawns is really a trade or a sacrifice.
-  const lost = raw > 0 && loss >= Math.min(raw * 50, 400) ? raw : 0;
+  const backed = (n: number) => loss >= Math.min(n * (n < 3 ? 50 : 70), 400);
+  const lost = raw > 0 && backed(raw) ? raw : 0;
   // The capture that decides it: the opponent's most valuable capture that isn't a recapture and isn't paid back at once.
   let key = -1, top = 0;
   for (let k = 1; k <= from; k++) {
@@ -126,8 +127,7 @@ export function explain(ctx: Context): Explanation {
   };
 
   // Passing up a free piece matters more than the pawn that drops afterwards.
-  const backed = (n: number) => loss >= Math.min(n * 50, 400);
-  const overlooked = bestEnd - now >= 3 && bestEnd - now > lost && backed(bestEnd - now);
+  const overlooked = bestEnd - now >= 2 && bestEnd - now > lost && backed(bestEnd - now);
   if (lost > 0 && loss > 30 && R && !overlooked) {
     /* the opponent's reply takes something */
     if (R.captured) {
@@ -207,7 +207,7 @@ export function explain(ctx: Context): Explanation {
       const still = p.get(prize.to)?.color === foe && p.get(prize.to)?.type === prize.captured;
       const what = still ? `${Foe}'s ${NAME[prize.captured!]} on ${prize.to}` : `${prize.captured === 'p' ? 'A pawn' : `A ${NAME[prize.captured!]}`}`;
       const s1 = end > now ? `You win ${debt(end - now)}, but there was more to take.` : `${what} was there to be won.`;
-      return out('missed', ctx.punishing ? `${san} lets ${Foe} off the hook.` : `${san} misses a chance.`, [s1, feature().includes(`on ${prize.to}`) ? '' : feature(), R ? replyClause('Now') : '', castleNote()], 1, R ? threatArrows() : []);
+      return out('missed', ctx.punishing ? `${san} lets ${Foe} off the hook.` : `${san} misses a chance.`, [s1, feature().includes(`on ${prize.to}`) || (end > now && feature().startsWith('You give up')) ? '' : feature(), R ? replyClause('Now') : '', castleNote()], 1, R ? threatArrows() : []);
     }
   }
 
@@ -273,7 +273,8 @@ export function explain(ctx: Context): Explanation {
     if (M.san.startsWith('O-O')) return 'Castling is a healthy idea, but something else matters more right now.';
     if (M.captured) {
       const rec = R && R.to === M.to;
-      if (rec) return M.captured === 'p' && M.piece !== 'p' ? '' : `You trade your ${noun} for a ${NAME[M.captured]}, and ${Foe} takes back with the ${NAME[R!.piece]}.`;
+      if (rec && M.captured === 'p' && M.piece !== 'p') return raw > 0 ? `You give up your ${noun} for a pawn, and you don't get enough for it.` : `You give up your ${noun} for a pawn. The material comes back, but ${loss > 30 ? 'your edge doesn\'t' : `${Foe} is fine`}.`;
+      if (rec) return `You trade your ${noun} for a ${NAME[M.captured]}, and ${Foe} takes back with the ${NAME[R!.piece]}.`;
       return `You take the ${NAME[M.captured]} on ${M.to}.`;
     }
     if (M.san.includes('+')) return 'The check looks active, but it is easy to meet.';
