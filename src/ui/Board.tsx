@@ -87,7 +87,7 @@ export function Board({ fen, set, flip = false, last, bad, arrows = [], show, hi
     if (!s) return;
     if (legal.has(s)) {
       press.current = { id: e.pointerId, sq: s, x: e.clientX, y: e.clientY, was: sel === s };
-      root.current!.setPointerCapture(e.pointerId);
+      try { root.current!.setPointerCapture(e.pointerId); } catch { /* the pointer is already gone */ }
       setSel(s);
     } else tap(s);
   };

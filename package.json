@@ -11,7 +11,8 @@
     "evaluate": "tsx scripts/evaluate.ts",
     "repertoire": "tsx scripts/build-repertoire.ts",
     "test": "vitest run",
-    "e2e": "playwright test"
+    "e2e": "playwright test",
+    "e2e:webkit": "node e2e/webkit.mjs"
   },
   "dependencies": {
     "@fontsource-variable/schibsted-grotesk": "^5.3.1",
