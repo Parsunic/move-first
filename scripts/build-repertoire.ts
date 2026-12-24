@@ -16,6 +16,7 @@ import type { EvalCache } from './evaluate-types';
 
 const opening = process.argv[2] ?? 'scotch', partial = process.argv.includes('--partial');
 const TITLES: Record<string, string> = { scotch: 'Scotch Game', 'caro-kann': 'Caro-Kann' };
+const dir = `content/${opening}`;
 const read = (f: string) => readFileSync(f, 'utf8');
 const lines = (JSON.parse(read('data/repertoire.json')).lines as Line[]).filter((l) => l.opening === opening);
 const cache: EvalCache = JSON.parse(read(`data/cache/${opening}.json`));
@@ -25,22 +26,22 @@ const uci = (m: { from: string; to: string; promotion?: string }) => m.from + m.
 const keyAfter = (moves: string) => { const c = new Chess(); moves.split(' ').filter(Boolean).forEach((m) => c.move(m)); return keyOf(c.fen()); };
 
 /* ---- handwritten text ---- */
-// The Scotch text files leave the opening out of line ids: "beginner-main-01".
+// Line ids can leave out the opening: "beginner-main-01" in content/scotch.
 const lineFor = (id: string) => graph.lines.get(id) ?? graph.lines.get(`${opening}-${id}`);
 const reasons = new Map<string, string>();
 let current: Line | undefined;
-for (const raw of read('content/reasons.txt').split('\n')) {
+for (const raw of read(`${dir}/reasons.txt`).split('\n')) {
   const s = raw.trim();
   if (!s || s.startsWith('#')) continue;
   const m = s.match(/^(\d+) (\S+): (.+)$/);
-  if (!m) { current = lineFor(s); if (!current && opening === 'scotch') errors.push(`reasons.txt: unknown line ${s}`); continue; }
+  if (!m) { current = lineFor(s); if (!current) errors.push(`reasons.txt: unknown line ${s}`); continue; }
   if (!current) continue;
   const ply = +m[1];
   if (current.moves[ply] !== m[2]) { errors.push(`reasons.txt: ${current.id} ply ${ply} is ${current.moves[ply]}, not ${m[2]}`); continue; }
   reasons.set(keyOf(graph.fens.get(current.id)![ply]) + '|' + m[2], m[3]);
 }
 const punish: Book['punish'] = {};
-for (const raw of read('content/punish.txt').split('\n')) {
+for (const raw of read(`${dir}/punish.txt`).split('\n')) {
   const m = raw.match(/^([\w-]+): (.+?) \| (.+)$/);
   if (!m || raw.startsWith('#')) continue;
   const l = lineFor(m[1]);
@@ -49,8 +50,8 @@ for (const raw of read('content/punish.txt').split('\n')) {
 for (const l of lines) if (l.kind === 'punish' && !punish[l.id]) errors.push(`punish.txt: no note for ${l.id}`);
 
 const names = new Map<string, string>();
-for (const e of JSON.parse(read('content/named.json')) as { after: string; moves: Record<string, string> }[]) for (const [san, name] of Object.entries(e.moves)) names.set(keyAfter(e.after) + '|' + san, name);
-const crossovers = (JSON.parse(read('content/crossovers.json')) as { after: string; wanted: string; move: string; name: string; headline: string; text: string }[]).map((c) => ({ ...c, key: keyAfter(c.after) }));
+for (const e of JSON.parse(read(`${dir}/named.json`)) as { after: string; moves: Record<string, string> }[]) for (const [san, name] of Object.entries(e.moves)) names.set(keyAfter(e.after) + '|' + san, name);
+const crossovers = (JSON.parse(read(`${dir}/crossovers.json`)) as { after: string; wanted: string; move: string; name: string; headline: string; text: string }[]).map((c) => ({ ...c, key: keyAfter(c.after) }));
 interface Sample { fen: string; move: string; headline: string; explanation: string; refutationUci: string[]; arrows: string[] }
 const samples = new Map((JSON.parse(read('data/explanations-sample.json')) as Sample[]).map((s) => [keyOf(s.fen) + '|' + s.move, s]));
 
@@ -124,6 +125,6 @@ if (unchecked) (partial ? warnings : errors).push(`${unchecked} positions still 
 warnings.forEach((w) => console.warn('warning:', w));
 if (errors.length) { errors.slice(0, 40).forEach((e) => console.error('error:', e)); console.error(`${errors.length} errors, nothing written.`); process.exit(1); }
 mkdirSync('src/data', { recursive: true });
-const book: Book = { opening, title: TITLES[opening], lines, positions, punish };
+const book: Book = { opening, title: TITLES[opening] ?? opening, lines, positions, punish };
 writeFileSync(`src/data/${opening}.json`, JSON.stringify(book));
 console.log(`${Object.keys(positions).length} positions, ${count} moves explained.`);
