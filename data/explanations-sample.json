@@ -1,0 +1,3269 @@
+[
+ {
+  "ply": 0,
+  "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+  "move": "Nh3",
+  "expected": "e4",
+  "headline": "Nh3 gives away your first-move edge.",
+  "explanation": "It does little for the centre or your development, so Black gets to take the centre instead.",
+  "refutationUci": [],
+  "arrows": []
+ },
+ {
+  "ply": 0,
+  "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+  "move": "Nf3",
+  "expected": "e4",
+  "headline": "Nf3 is fine, but it isn't the Scotch.",
+  "explanation": "Every Scotch starts with the king's pawn, which opens lines for your bishop and queen at once.",
+  "refutationUci": [],
+  "arrows": []
+ },
+ {
+  "ply": 0,
+  "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+  "move": "Nc3",
+  "expected": "e4",
+  "headline": "Nc3 is fine, but it isn't the Scotch.",
+  "explanation": "Every Scotch starts with the king's pawn, which opens lines for your bishop and queen at once.",
+  "refutationUci": [],
+  "arrows": []
+ },
+ {
+  "ply": 0,
+  "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+  "move": "Na3",
+  "expected": "e4",
+  "headline": "Na3 gives away your first-move edge.",
+  "explanation": "It does little for the centre or your development, so Black gets to take the centre instead.",
+  "refutationUci": [],
+  "arrows": []
+ },
+ {
+  "ply": 0,
+  "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+  "move": "h3",
+  "expected": "e4",
+  "headline": "h3 gives away your first-move edge.",
+  "explanation": "It does little for the centre or your development, so Black gets to take the centre instead.",
+  "refutationUci": [],
+  "arrows": []
+ },
+ {
+  "ply": 0,
+  "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+  "move": "g3",
+  "expected": "e4",
+  "headline": "g3 is fine, but it isn't the Scotch.",
+  "explanation": "Every Scotch starts with the king's pawn, which opens lines for your bishop and queen at once.",
+  "refutationUci": [],
+  "arrows": []
+ },
+ {
+  "ply": 0,
+  "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+  "move": "f3",
+  "expected": "e4",
+  "headline": "f3 gives away your first-move edge.",
+  "explanation": "It does little for the centre or your development, so Black gets to take the centre instead.",
+  "refutationUci": [],
+  "arrows": []
+ },
+ {
+  "ply": 0,
+  "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+  "move": "e3",
+  "expected": "e4",
+  "headline": "e3 is fine, but it isn't the Scotch.",
+  "explanation": "Every Scotch starts with the king's pawn, which opens lines for your bishop and queen at once.",
+  "refutationUci": [],
+  "arrows": []
+ },
+ {
+  "ply": 0,
+  "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+  "move": "d3",
+  "expected": "e4",
+  "headline": "d3 gives away your first-move edge.",
+  "explanation": "It does little for the centre or your development, so Black gets to take the centre instead.",
+  "refutationUci": [],
+  "arrows": []
+ },
+ {
+  "ply": 0,
+  "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+  "move": "c3",
+  "expected": "e4",
+  "headline": "c3 is fine, but it isn't the Scotch.",
+  "explanation": "Every Scotch starts with the king's pawn, which opens lines for your bishop and queen at once.",
+  "refutationUci": [],
+  "arrows": []
+ },
+ {
+  "ply": 0,
+  "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+  "move": "b3",
+  "expected": "e4",
+  "headline": "b3 gives away your first-move edge.",
+  "explanation": "It does little for the centre or your development, so Black gets to take the centre instead.",
+  "refutationUci": [],
+  "arrows": []
+ },
+ {
+  "ply": 0,
+  "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+  "move": "a3",
+  "expected": "e4",
+  "headline": "a3 is fine, but it isn't the Scotch.",
+  "explanation": "Every Scotch starts with the king's pawn, which opens lines for your bishop and queen at once.",
+  "refutationUci": [],
+  "arrows": []
+ },
+ {
+  "ply": 0,
+  "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+  "move": "h4",
+  "expected": "e4",
+  "headline": "h4 gives away your first-move edge.",
+  "explanation": "It does little for the centre or your development, so Black gets to take the centre instead.",
+  "refutationUci": [],
+  "arrows": []
+ },
+ {
+  "ply": 0,
+  "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+  "move": "g4",
+  "expected": "e4",
+  "headline": "g4 gives away your first-move edge.",
+  "explanation": "It does little for the centre or your development, so Black gets to take the centre instead.",
+  "refutationUci": [],
+  "arrows": []
+ },
+ {
+  "ply": 0,
+  "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+  "move": "f4",
+  "expected": "e4",
+  "headline": "f4 gives away your first-move edge.",
+  "explanation": "It does little for the centre or your development, so Black gets to take the centre instead.",
+  "refutationUci": [],
+  "arrows": []
+ },
+ {
+  "ply": 0,
+  "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+  "move": "d4",
+  "expected": "e4",
+  "headline": "d4 is fine, but it isn't the Scotch.",
+  "explanation": "Every Scotch starts with the king's pawn, which opens lines for your bishop and queen at once.",
+  "refutationUci": [],
+  "arrows": []
+ },
+ {
+  "ply": 0,
+  "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+  "move": "c4",
+  "expected": "e4",
+  "headline": "c4 is fine, but it isn't the Scotch.",
+  "explanation": "Every Scotch starts with the king's pawn, which opens lines for your bishop and queen at once.",
+  "refutationUci": [],
+  "arrows": []
+ },
+ {
+  "ply": 0,
+  "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+  "move": "b4",
+  "expected": "e4",
+  "headline": "b4 gives away your first-move edge.",
+  "explanation": "It does little for the centre or your development, so Black gets to take the centre instead.",
+  "refutationUci": [],
+  "arrows": []
+ },
+ {
+  "ply": 0,
+  "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+  "move": "a4",
+  "expected": "e4",
+  "headline": "a4 gives away your first-move edge.",
+  "explanation": "It does little for the centre or your development, so Black gets to take the centre instead.",
+  "refutationUci": [],
+  "arrows": []
+ },
+ {
+  "ply": 2,
+  "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+  "move": "Nh3",
+  "expected": "Nf3",
+  "headline": "Nh3 is too slow.",
+  "explanation": "It doesn't attack e5, so Black isn't under any pressure and can carry on with 2...d5.",
+  "refutationUci": [
+   "d7d5"
+  ],
+  "arrows": []
+ },
+ {
+  "ply": 2,
+  "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+  "move": "Ne2",
+  "expected": "Nf3",
+  "headline": "Ne2 is playable, but slow.",
+  "explanation": "It doesn't attack e5, so Black isn't under any pressure and can carry on with 2...Nf6.",
+  "refutationUci": [
+   "g8f6"
+  ],
+  "arrows": []
+ },
+ {
+  "ply": 2,
+  "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+  "move": "Ba6",
+  "expected": "Nf3",
+  "headline": "Ba6 gives away your bishop.",
+  "explanation": "Black's knight on b8 simply takes it with 2...Nxa6. You get nothing for it.",
+  "refutationUci": [
+   "b8a6"
+  ],
+  "arrows": [
+   "b8a6"
+  ]
+ },
+ {
+  "ply": 2,
+  "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+  "move": "Bb5",
+  "expected": "Nf3",
+  "headline": "Bb5 is playable, but slow.",
+  "explanation": "It doesn't attack e5, so Black isn't under any pressure and can carry on with 2...c6.",
+  "refutationUci": [
+   "c7c6"
+  ],
+  "arrows": []
+ },
+ {
+  "ply": 2,
+  "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+  "move": "Bc4",
+  "expected": "Nf3",
+  "headline": "Bc4 is a good move, but not this line.",
+  "explanation": "This is the Bishop's Opening. It aims at f7 but leaves e5 alone, so Black can play 2...Nf6 and attack your pawn on e4.",
+  "refutationUci": [
+   "g8f6"
+  ],
+  "arrows": []
+ },
+ {
+  "ply": 2,
+  "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+  "move": "Bd3",
+  "expected": "Nf3",
+  "headline": "Bd3 is playable, but slow.",
+  "explanation": "It doesn't attack e5, so Black isn't under any pressure and can carry on with 2...Nf6.",
+  "refutationUci": [
+   "g8f6"
+  ],
+  "arrows": []
+ },
+ {
+  "ply": 2,
+  "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+  "move": "Be2",
+  "expected": "Nf3",
+  "headline": "Be2 is playable, but slow.",
+  "explanation": "It doesn't attack e5, so Black isn't under any pressure and can carry on with 2...Nc6.",
+  "refutationUci": [
+   "b8c6"
+  ],
+  "arrows": []
+ },
+ {
+  "ply": 2,
+  "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+  "move": "Ke2",
+  "expected": "Nf3",
+  "headline": "Ke2 gives up castling.",
+  "explanation": "Once the king moves you can't castle, and yours is stuck in the middle while the centre is open. Black continues 2...Nf6.",
+  "refutationUci": [
+   "g8f6"
+  ],
+  "arrows": []
+ },
+ {
+  "ply": 2,
+  "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+  "move": "Qh5",
+  "expected": "Nf3",
+  "headline": "Qh5 brings the queen out too early.",
+  "explanation": "Black defends e5 with 2...Nc6. Later ...Nf6 attacks your queen, so Black develops while you run.",
+  "refutationUci": [
+   "b8c6"
+  ],
+  "arrows": []
+ },
+ {
+  "ply": 2,
+  "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+  "move": "Qg4",
+  "expected": "Nf3",
+  "headline": "Qg4 is too slow.",
+  "explanation": "It doesn't attack e5, so Black isn't under any pressure and can carry on with 2...Nc6.",
+  "refutationUci": [
+   "b8c6"
+  ],
+  "arrows": []
+ },
+ {
+  "ply": 2,
+  "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+  "move": "Qf3",
+  "expected": "Nf3",
+  "headline": "Qf3 is too slow.",
+  "explanation": "It doesn't attack e5, so Black isn't under any pressure and can carry on with 2...Nf6.",
+  "refutationUci": [
+   "g8f6"
+  ],
+  "arrows": []
+ },
+ {
+  "ply": 2,
+  "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+  "move": "Qe2",
+  "expected": "Nf3",
+  "headline": "Qe2 is too slow.",
+  "explanation": "It doesn't attack e5, so Black isn't under any pressure and can carry on with 2...Nc6.",
+  "refutationUci": [
+   "b8c6"
+  ],
+  "arrows": []
+ },
+ {
+  "ply": 2,
+  "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+  "move": "Nc3",
+  "expected": "Nf3",
+  "headline": "Nc3 is a good move, but not this line.",
+  "explanation": "This is the Vienna Game. It develops a piece but puts no pressure on e5, so Black isn't forced to react.",
+  "refutationUci": [],
+  "arrows": []
+ },
+ {
+  "ply": 2,
+  "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+  "move": "Na3",
+  "expected": "Nf3",
+  "headline": "Na3 lets Black wreck your pawns.",
+  "explanation": "The knight belongs near the centre. After 2...Bxa3 3. bxa3 your a-pawns are doubled and Black is ahead in the centre.",
+  "refutationUci": [
+   "f8a3",
+   "b2a3"
+  ],
+  "arrows": [
+   "f8a3"
+  ]
+ },
+ {
+  "ply": 2,
+  "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+  "move": "h3",
+  "expected": "Nf3",
+  "headline": "h3 is playable, but slow.",
+  "explanation": "It doesn't attack e5, so Black isn't under any pressure and can carry on with 2...Nf6.",
+  "refutationUci": [
+   "g8f6"
+  ],
+  "arrows": []
+ },
+ {
+  "ply": 2,
+  "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+  "move": "g3",
+  "expected": "Nf3",
+  "headline": "g3 is too slow.",
+  "explanation": "It doesn't attack e5, so Black isn't under any pressure and can carry on with 2...d5.",
+  "refutationUci": [
+   "d7d5"
+  ],
+  "arrows": []
+ },
+ {
+  "ply": 2,
+  "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+  "move": "f3",
+  "expected": "Nf3",
+  "headline": "f3 is too slow.",
+  "explanation": "It doesn't attack e5, so Black isn't under any pressure and can carry on with 2...Bc5.",
+  "refutationUci": [
+   "f8c5"
+  ],
+  "arrows": []
+ },
+ {
+  "ply": 2,
+  "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+  "move": "d3",
+  "expected": "Nf3",
+  "headline": "d3 is playable, but slow.",
+  "explanation": "It doesn't attack e5, so Black isn't under any pressure and can carry on with 2...Nc6.",
+  "refutationUci": [
+   "b8c6"
+  ],
+  "arrows": []
+ },
+ {
+  "ply": 2,
+  "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+  "move": "c3",
+  "expected": "Nf3",
+  "headline": "c3 is playable, but slow.",
+  "explanation": "It doesn't attack e5, so Black isn't under any pressure and can carry on with 2...d5.",
+  "refutationUci": [
+   "d7d5"
+  ],
+  "arrows": []
+ },
+ {
+  "ply": 2,
+  "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+  "move": "b3",
+  "expected": "Nf3",
+  "headline": "b3 is too slow.",
+  "explanation": "It doesn't attack e5, so Black isn't under any pressure and can carry on with 2...Nf6.",
+  "refutationUci": [
+   "g8f6"
+  ],
+  "arrows": []
+ },
+ {
+  "ply": 2,
+  "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+  "move": "a3",
+  "expected": "Nf3",
+  "headline": "a3 is playable, but slow.",
+  "explanation": "It doesn't attack e5, so Black isn't under any pressure and can carry on with 2...Nf6.",
+  "refutationUci": [
+   "g8f6"
+  ],
+  "arrows": []
+ },
+ {
+  "ply": 2,
+  "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+  "move": "h4",
+  "expected": "Nf3",
+  "headline": "h4 is too slow.",
+  "explanation": "It doesn't attack e5, so Black isn't under any pressure and can carry on with 2...Nf6.",
+  "refutationUci": [
+   "g8f6"
+  ],
+  "arrows": []
+ },
+ {
+  "ply": 2,
+  "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+  "move": "g4",
+  "expected": "Nf3",
+  "headline": "g4 gives Black the better game.",
+  "explanation": "It doesn't attack e5, so Black isn't under any pressure and can carry on with 2...d5.",
+  "refutationUci": [
+   "d7d5"
+  ],
+  "arrows": []
+ },
+ {
+  "ply": 2,
+  "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+  "move": "f4",
+  "expected": "Nf3",
+  "headline": "f4 is a different opening.",
+  "explanation": "This is the King's Gambit. You offer a pawn to open the f-file, but it also loosens your own king.",
+  "refutationUci": [],
+  "arrows": []
+ },
+ {
+  "ply": 2,
+  "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+  "move": "d4",
+  "expected": "Nf3",
+  "headline": "d4 opens the centre one move early.",
+  "explanation": "Black takes with 2...exd4. If your queen takes back, 3...Nc6 attacks it and Black develops for free.",
+  "refutationUci": [
+   "e5d4",
+   "d1d4",
+   "b8c6"
+  ],
+  "arrows": [
+   "e5d4"
+  ]
+ },
+ {
+  "ply": 2,
+  "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+  "move": "c4",
+  "expected": "Nf3",
+  "headline": "c4 is too slow.",
+  "explanation": "It doesn't attack e5, so Black isn't under any pressure and can carry on with 2...Bc5.",
+  "refutationUci": [
+   "f8c5"
+  ],
+  "arrows": []
+ },
+ {
+  "ply": 2,
+  "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+  "move": "b4",
+  "expected": "Nf3",
+  "headline": "b4 gives away a pawn.",
+  "explanation": "Black's bishop on f8 simply takes it with 2...Bxb4. You get nothing for it.",
+  "refutationUci": [
+   "f8b4"
+  ],
+  "arrows": [
+   "f8b4"
+  ]
+ },
+ {
+  "ply": 2,
+  "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+  "move": "a4",
+  "expected": "Nf3",
+  "headline": "a4 is playable, but slow.",
+  "explanation": "It doesn't attack e5, so Black isn't under any pressure and can carry on with 2...Nf6.",
+  "refutationUci": [
+   "g8f6"
+  ],
+  "arrows": []
+ },
+ {
+  "ply": 4,
+  "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+  "move": "Ng5",
+  "expected": "d4",
+  "headline": "Ng5 gives away your knight.",
+  "explanation": "Black's queen on d8 simply takes it with 3...Qxg5. You get nothing for it.",
+  "refutationUci": [
+   "d8g5"
+  ],
+  "arrows": [
+   "d8g5"
+  ]
+ },
+ {
+  "ply": 4,
+  "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+  "move": "Nxe5",
+  "expected": "d4",
+  "headline": "Nxe5 gives away your knight.",
+  "explanation": "Black's knight on c6 simply takes it with 3...Nxe5. You got a pawn for it, which isn't enough.",
+  "refutationUci": [
+   "c6e5"
+  ],
+  "arrows": [
+   "c6e5"
+  ]
+ },
+ {
+  "ply": 4,
+  "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+  "move": "Nh4",
+  "expected": "d4",
+  "headline": "Nh4 gives away your knight.",
+  "explanation": "Black's queen on d8 simply takes it with 3...Qxh4. You get nothing for it.",
+  "refutationUci": [
+   "d8h4"
+  ],
+  "arrows": [
+   "d8h4"
+  ]
+ },
+ {
+  "ply": 4,
+  "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+  "move": "Nd4",
+  "expected": "d4",
+  "headline": "Nd4 gives away your knight.",
+  "explanation": "Black's knight on c6 simply takes it with 3...Nxd4. You get nothing for it.",
+  "refutationUci": [
+   "c6d4"
+  ],
+  "arrows": [
+   "c6d4"
+  ]
+ },
+ {
+  "ply": 4,
+  "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+  "move": "Ng1",
+  "expected": "d4",
+  "headline": "Ng1 is too slow.",
+  "explanation": "It gives Black time for 3...Nf6. The point of the Scotch is to open the centre before Black is ready.",
+  "refutationUci": [
+   "g8f6"
+  ],
+  "arrows": []
+ },
+ {
+  "ply": 4,
+  "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+  "move": "Rg1",
+  "expected": "d4",
+  "headline": "Rg1 is too slow.",
+  "explanation": "It gives Black time for 3...Nf6. The point of the Scotch is to open the centre before Black is ready. You also can't castle on that side any more.",
+  "refutationUci": [
+   "g8f6"
+  ],
+  "arrows": []
+ },
+ {
+  "ply": 4,
+  "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+  "move": "Ba6",
+  "expected": "d4",
+  "headline": "Ba6 gives away your bishop.",
+  "explanation": "Black's pawn on b7 simply takes it with 3...bxa6. You get nothing for it.",
+  "refutationUci": [
+   "b7a6"
+  ],
+  "arrows": [
+   "b7a6"
+  ]
+ },
+ {
+  "ply": 4,
+  "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+  "move": "Bb5",
+  "expected": "d4",
+  "headline": "Bb5 is a good move, but not this line.",
+  "explanation": "This is the Ruy Lopez. It pressures the knight that guards e5. The Scotch opens the centre right away instead.",
+  "refutationUci": [],
+  "arrows": []
+ },
+ {
+  "ply": 4,
+  "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+  "move": "Bc4",
+  "expected": "d4",
+  "headline": "Bc4 is a good move, but not this line.",
+  "explanation": "This is the Italian Game. It aims at f7 and builds up slowly. The Scotch opens the centre right away instead.",
+  "refutationUci": [],
+  "arrows": []
+ },
+ {
+  "ply": 4,
+  "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+  "move": "Bd3",
+  "expected": "d4",
+  "headline": "Bd3 is playable, but slow.",
+  "explanation": "It gives Black time for 3...Nf6. The point of the Scotch is to open the centre before Black is ready.",
+  "refutationUci": [
+   "g8f6"
+  ],
+  "arrows": []
+ },
+ {
+  "ply": 4,
+  "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+  "move": "Be2",
+  "expected": "d4",
+  "headline": "Be2 is playable, but slow.",
+  "explanation": "It gives Black time for 3...Nf6. The point of the Scotch is to open the centre before Black is ready.",
+  "refutationUci": [
+   "g8f6"
+  ],
+  "arrows": []
+ },
+ {
+  "ply": 4,
+  "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+  "move": "Ke2",
+  "expected": "d4",
+  "headline": "Ke2 gives up castling.",
+  "explanation": "Once the king moves you can't castle, and yours is stuck in the middle while the centre is open. Black continues 3...d5.",
+  "refutationUci": [
+   "d7d5"
+  ],
+  "arrows": []
+ },
+ {
+  "ply": 4,
+  "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+  "move": "Qe2",
+  "expected": "d4",
+  "headline": "Qe2 is playable, but slow.",
+  "explanation": "It gives Black time for 3...Bc5. The point of the Scotch is to open the centre before Black is ready.",
+  "refutationUci": [
+   "f8c5"
+  ],
+  "arrows": []
+ },
+ {
+  "ply": 4,
+  "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+  "move": "Nc3",
+  "expected": "d4",
+  "headline": "Nc3 is a good move, but not this line.",
+  "explanation": "This is the Three Knights. It's solid but quiet. The Scotch opens the centre right away instead.",
+  "refutationUci": [],
+  "arrows": []
+ },
+ {
+  "ply": 4,
+  "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+  "move": "Na3",
+  "expected": "d4",
+  "headline": "Na3 lets Black wreck your pawns.",
+  "explanation": "The knight belongs near the centre. After 3...Bxa3 4. bxa3 your a-pawns are doubled and e5 is still solid.",
+  "refutationUci": [
+   "f8a3",
+   "b2a3"
+  ],
+  "arrows": [
+   "f8a3"
+  ]
+ },
+ {
+  "ply": 4,
+  "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+  "move": "h3",
+  "expected": "d4",
+  "headline": "h3 is playable, but slow.",
+  "explanation": "It gives Black time for 3...Nf6. The point of the Scotch is to open the centre before Black is ready.",
+  "refutationUci": [
+   "g8f6"
+  ],
+  "arrows": []
+ },
+ {
+  "ply": 4,
+  "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+  "move": "g3",
+  "expected": "d4",
+  "headline": "g3 is playable, but slow.",
+  "explanation": "It gives Black time for 3...Nf6. The point of the Scotch is to open the centre before Black is ready.",
+  "refutationUci": [
+   "g8f6"
+  ],
+  "arrows": []
+ },
+ {
+  "ply": 4,
+  "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+  "move": "d3",
+  "expected": "d4",
+  "headline": "d3 is playable, but slow.",
+  "explanation": "It gives Black time for 3...Nf6. The point of the Scotch is to open the centre before Black is ready.",
+  "refutationUci": [
+   "g8f6"
+  ],
+  "arrows": []
+ },
+ {
+  "ply": 4,
+  "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+  "move": "c3",
+  "expected": "d4",
+  "headline": "c3 prepares d4 one move too slowly.",
+  "explanation": "This is the Ponziani. It also takes c3 away from your knight, so Black can hit back at once with 3...d5.",
+  "refutationUci": [
+   "d7d5"
+  ],
+  "arrows": []
+ },
+ {
+  "ply": 4,
+  "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+  "move": "b3",
+  "expected": "d4",
+  "headline": "b3 is playable, but slow.",
+  "explanation": "It gives Black time for 3...f5. The point of the Scotch is to open the centre before Black is ready.",
+  "refutationUci": [
+   "f7f5"
+  ],
+  "arrows": []
+ },
+ {
+  "ply": 4,
+  "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+  "move": "a3",
+  "expected": "d4",
+  "headline": "a3 is playable, but slow.",
+  "explanation": "It gives Black time for 3...Nf6. The point of the Scotch is to open the centre before Black is ready.",
+  "refutationUci": [
+   "g8f6"
+  ],
+  "arrows": []
+ },
+ {
+  "ply": 4,
+  "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+  "move": "h4",
+  "expected": "d4",
+  "headline": "h4 is playable, but slow.",
+  "explanation": "It gives Black time for 3...Nf6. The point of the Scotch is to open the centre before Black is ready.",
+  "refutationUci": [
+   "g8f6"
+  ],
+  "arrows": []
+ },
+ {
+  "ply": 4,
+  "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+  "move": "g4",
+  "expected": "d4",
+  "headline": "g4 gives Black the better game.",
+  "explanation": "It gives Black time for 3...Nf6. The point of the Scotch is to open the centre before Black is ready.",
+  "refutationUci": [
+   "g8f6"
+  ],
+  "arrows": []
+ },
+ {
+  "ply": 4,
+  "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+  "move": "c4",
+  "expected": "d4",
+  "headline": "c4 is playable, but slow.",
+  "explanation": "It gives Black time for 3...Bc5. The point of the Scotch is to open the centre before Black is ready.",
+  "refutationUci": [
+   "f8c5"
+  ],
+  "arrows": []
+ },
+ {
+  "ply": 4,
+  "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+  "move": "b4",
+  "expected": "d4",
+  "headline": "b4 gives away a pawn.",
+  "explanation": "Black's bishop on f8 simply takes it with 3...Bxb4. You get nothing for it.",
+  "refutationUci": [
+   "f8b4"
+  ],
+  "arrows": [
+   "f8b4"
+  ]
+ },
+ {
+  "ply": 4,
+  "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+  "move": "a4",
+  "expected": "d4",
+  "headline": "a4 is playable, but slow.",
+  "explanation": "It gives Black time for 3...Nf6. The point of the Scotch is to open the centre before Black is ready.",
+  "refutationUci": [
+   "g8f6"
+  ],
+  "arrows": []
+ },
+ {
+  "ply": 6,
+  "fen": "r1bqkbnr/pppp1ppp/2n5/8/3pP3/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 4",
+  "move": "Ng5",
+  "expected": "Nxd4",
+  "headline": "Ng5 gives Black the better game.",
+  "explanation": "Black is a pawn up, and this doesn't win it back. After 4...Be7 you're still a pawn short.",
+  "refutationUci": [
+   "f8e7"
+  ],
+  "arrows": []
+ },
+ {
+  "ply": 6,
+  "fen": "r1bqkbnr/pppp1ppp/2n5/8/3pP3/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 4",
+  "move": "Ne5",
+  "expected": "Nxd4",
+  "headline": "Ne5 gives away your knight.",
+  "explanation": "Black's knight on c6 simply takes it with 4...Nxe5. You may win a pawn back, but that isn't enough.",
+  "refutationUci": [
+   "c6e5"
+  ],
+  "arrows": [
+   "c6e5"
+  ]
+ },
+ {
+  "ply": 6,
+  "fen": "r1bqkbnr/pppp1ppp/2n5/8/3pP3/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 4",
+  "move": "Nh4",
+  "expected": "Nxd4",
+  "headline": "Nh4 gives away your knight.",
+  "explanation": "Black's queen on d8 simply takes it with 4...Qxh4. You get nothing for it.",
+  "refutationUci": [
+   "d8h4"
+  ],
+  "arrows": [
+   "d8h4"
+  ]
+ },
+ {
+  "ply": 6,
+  "fen": "r1bqkbnr/pppp1ppp/2n5/8/3pP3/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 4",
+  "move": "Nfd2",
+  "expected": "Nxd4",
+  "headline": "Nfd2 gives Black the better game.",
+  "explanation": "Black is a pawn up, and this doesn't win it back. After 4...Nf6 you're still a pawn short.",
+  "refutationUci": [
+   "g8f6"
+  ],
+  "arrows": []
+ },
+ {
+  "ply": 6,
+  "fen": "r1bqkbnr/pppp1ppp/2n5/8/3pP3/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 4",
+  "move": "Ng1",
+  "expected": "Nxd4",
+  "headline": "Ng1 gives Black the better game.",
+  "explanation": "Black is a pawn up, and this doesn't win it back. After 4...d5 you're still a pawn short.",
+  "refutationUci": [
+   "d7d5"
+  ],
+  "arrows": []
+ },
+ {
+  "ply": 6,
+  "fen": "r1bqkbnr/pppp1ppp/2n5/8/3pP3/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 4",
+  "move": "Rg1",
+  "expected": "Nxd4",
+  "headline": "Rg1 gives Black the better game.",
+  "explanation": "Black is a pawn up, and this doesn't win it back. After 4...Bb4+ you're still a pawn short. You also can't castle on that side any more.",
+  "refutationUci": [
+   "f8b4"
+  ],
+  "arrows": []
+ },
+ {
+  "ply": 6,
+  "fen": "r1bqkbnr/pppp1ppp/2n5/8/3pP3/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 4",
+  "move": "Ba6",
+  "expected": "Nxd4",
+  "headline": "Ba6 gives away your bishop.",
+  "explanation": "Black's pawn on b7 simply takes it with 4...bxa6. You may win a pawn back, but that isn't enough.",
+  "refutationUci": [
+   "b7a6"
+  ],
+  "arrows": [
+   "b7a6"
+  ]
+ },
+ {
+  "ply": 6,
+  "fen": "r1bqkbnr/pppp1ppp/2n5/8/3pP3/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 4",
+  "move": "Bb5",
+  "expected": "Nxd4",
+  "headline": "Bb5 is playable, but slow.",
+  "explanation": "Black is a pawn up, and this doesn't win it back. After 4...Bc5 you're still a pawn short.",
+  "refutationUci": [
+   "f8c5"
+  ],
+  "arrows": []
+ },
+ {
+  "ply": 6,
+  "fen": "r1bqkbnr/pppp1ppp/2n5/8/3pP3/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 4",
+  "move": "Bc4",
+  "expected": "Nxd4",
+  "headline": "Bc4 is a good move, but not this line.",
+  "explanation": "This is the Scotch Gambit. You develop first and leave Black's extra pawn on d4 for now. This line wins the pawn back at once.",
+  "refutationUci": [],
+  "arrows": []
+ },
+ {
+  "ply": 6,
+  "fen": "r1bqkbnr/pppp1ppp/2n5/8/3pP3/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 4",
+  "move": "Bd3",
+  "expected": "Nxd4",
+  "headline": "Bd3 is playable, but slow.",
+  "explanation": "Black is a pawn up, and this doesn't win it back. After 4...Bc5 you're still a pawn short.",
+  "refutationUci": [
+   "f8c5"
+  ],
+  "arrows": []
+ },
+ {
+  "ply": 6,
+  "fen": "r1bqkbnr/pppp1ppp/2n5/8/3pP3/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 4",
+  "move": "Be2",
+  "expected": "Nxd4",
+  "headline": "Be2 is too slow.",
+  "explanation": "Black is a pawn up, and this doesn't win it back. After 4...Nf6 you're still a pawn short.",
+  "refutationUci": [
+   "g8f6"
+  ],
+  "arrows": []
+ },
+ {
+  "ply": 6,
+  "fen": "r1bqkbnr/pppp1ppp/2n5/8/3pP3/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 4",
+  "move": "Ke2",
+  "expected": "Nxd4",
+  "headline": "Ke2 gives up castling.",
+  "explanation": "Once the king moves you can't castle, and yours is stuck in the middle while the centre is open. Black continues 4...d5.",
+  "refutationUci": [
+   "d7d5"
+  ],
+  "arrows": []
+ },
+ {
+  "ply": 6,
+  "fen": "r1bqkbnr/pppp1ppp/2n5/8/3pP3/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 4",
+  "move": "Kd2",
+  "expected": "Nxd4",
+  "headline": "Kd2 gives up castling.",
+  "explanation": "Once the king moves you can't castle, and yours is stuck in the middle while the centre is open. Black continues 4...d5.",
+  "refutationUci": [
+   "d7d5"
+  ],
+  "arrows": []
+ },
+ {
+  "ply": 6,
+  "fen": "r1bqkbnr/pppp1ppp/2n5/8/3pP3/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 4",
+  "move": "Qxd4",
+  "expected": "Nxd4",
+  "headline": "Qxd4 loses your queen for a knight.",
+  "explanation": "Black's knight on c6 already guards d4, so 4...Nxd4 takes the queen. You get the knight back, but you're six points down.",
+  "refutationUci": [
+   "c6d4",
+   "f3d4"
+  ],
+  "arrows": [
+   "c6d4"
+  ]
+ },
+ {
+  "ply": 6,
+  "fen": "r1bqkbnr/pppp1ppp/2n5/8/3pP3/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 4",
+  "move": "Qd3",
+  "expected": "Nxd4",
+  "headline": "Qd3 is too slow.",
+  "explanation": "Black is a pawn up, and this doesn't win it back. After 4...Bc5 you're still a pawn short.",
+  "refutationUci": [
+   "f8c5"
+  ],
+  "arrows": []
+ },
+ {
+  "ply": 6,
+  "fen": "r1bqkbnr/pppp1ppp/2n5/8/3pP3/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 4",
+  "move": "Qe2",
+  "expected": "Nxd4",
+  "headline": "Qe2 is too slow.",
+  "explanation": "Black is a pawn up, and this doesn't win it back. After 4...Bc5 you're still a pawn short.",
+  "refutationUci": [
+   "f8c5"
+  ],
+  "arrows": []
+ },
+ {
+  "ply": 6,
+  "fen": "r1bqkbnr/pppp1ppp/2n5/8/3pP3/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 4",
+  "move": "Qd2",
+  "expected": "Nxd4",
+  "headline": "Qd2 gives Black the better game.",
+  "explanation": "Black is a pawn up, and this doesn't win it back. After 4...Nf6 you're still a pawn short.",
+  "refutationUci": [
+   "g8f6"
+  ],
+  "arrows": []
+ },
+ {
+  "ply": 6,
+  "fen": "r1bqkbnr/pppp1ppp/2n5/8/3pP3/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 4",
+  "move": "Bh6",
+  "expected": "Nxd4",
+  "headline": "Bh6 gives away your bishop.",
+  "explanation": "Black's knight on g8 simply takes it with 4...Nxh6. You may win a pawn back, but that isn't enough.",
+  "refutationUci": [
+   "g8h6"
+  ],
+  "arrows": [
+   "g8h6"
+  ]
+ },
+ {
+  "ply": 6,
+  "fen": "r1bqkbnr/pppp1ppp/2n5/8/3pP3/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 4",
+  "move": "Bg5",
+  "expected": "Nxd4",
+  "headline": "Bg5 is too slow.",
+  "explanation": "Black is a pawn up, and this doesn't win it back. After 4...Be7 you're still a pawn short.",
+  "refutationUci": [
+   "f8e7"
+  ],
+  "arrows": []
+ },
+ {
+  "ply": 6,
+  "fen": "r1bqkbnr/pppp1ppp/2n5/8/3pP3/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 4",
+  "move": "Bf4",
+  "expected": "Nxd4",
+  "headline": "Bf4 is too slow.",
+  "explanation": "Black is a pawn up, and this doesn't win it back. After 4...Nf6 you're still a pawn short.",
+  "refutationUci": [
+   "g8f6"
+  ],
+  "arrows": []
+ },
+ {
+  "ply": 6,
+  "fen": "r1bqkbnr/pppp1ppp/2n5/8/3pP3/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 4",
+  "move": "Be3",
+  "expected": "Nxd4",
+  "headline": "Be3 gives away your bishop.",
+  "explanation": "Black's pawn on d4 simply takes it with 4...dxe3. You can take back a pawn, but that isn't enough.",
+  "refutationUci": [
+   "d4e3"
+  ],
+  "arrows": [
+   "d4e3"
+  ]
+ },
+ {
+  "ply": 6,
+  "fen": "r1bqkbnr/pppp1ppp/2n5/8/3pP3/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 4",
+  "move": "Bd2",
+  "expected": "Nxd4",
+  "headline": "Bd2 gives Black the better game.",
+  "explanation": "Black is a pawn up, and this doesn't win it back. After 4...d5 you're still a pawn short.",
+  "refutationUci": [
+   "d7d5"
+  ],
+  "arrows": []
+ },
+ {
+  "ply": 6,
+  "fen": "r1bqkbnr/pppp1ppp/2n5/8/3pP3/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 4",
+  "move": "Nc3",
+  "expected": "Nxd4",
+  "headline": "Nc3 gives away your knight.",
+  "explanation": "Black's pawn on d4 simply takes it with 4...dxc3. You can take back a pawn, but that isn't enough.",
+  "refutationUci": [
+   "d4c3"
+  ],
+  "arrows": [
+   "d4c3"
+  ]
+ },
+ {
+  "ply": 6,
+  "fen": "r1bqkbnr/pppp1ppp/2n5/8/3pP3/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 4",
+  "move": "Na3",
+  "expected": "Nxd4",
+  "headline": "Na3 gives Black the better game.",
+  "explanation": "Black is a pawn up, and this doesn't win it back. After 4...Bb4+ you're still a pawn short.",
+  "refutationUci": [
+   "f8b4"
+  ],
+  "arrows": []
+ },
+ {
+  "ply": 6,
+  "fen": "r1bqkbnr/pppp1ppp/2n5/8/3pP3/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 4",
+  "move": "Nbd2",
+  "expected": "Nxd4",
+  "headline": "Nbd2 is playable, but slow.",
+  "explanation": "Black is a pawn up, and this doesn't win it back. After 4...Nf6 you're still a pawn short.",
+  "refutationUci": [
+   "g8f6"
+  ],
+  "arrows": []
+ },
+ {
+  "ply": 6,
+  "fen": "r1bqkbnr/pppp1ppp/2n5/8/3pP3/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 4",
+  "move": "e5",
+  "expected": "Nxd4",
+  "headline": "e5 is too slow.",
+  "explanation": "Black is a pawn up, and this doesn't win it back. After 4...Bb4+ you're still a pawn short.",
+  "refutationUci": [
+   "f8b4"
+  ],
+  "arrows": []
+ },
+ {
+  "ply": 6,
+  "fen": "r1bqkbnr/pppp1ppp/2n5/8/3pP3/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 4",
+  "move": "h3",
+  "expected": "Nxd4",
+  "headline": "h3 is playable, but slow.",
+  "explanation": "Black is a pawn up, and this doesn't win it back. After 4...Bc5 you're still a pawn short.",
+  "refutationUci": [
+   "f8c5"
+  ],
+  "arrows": []
+ },
+ {
+  "ply": 6,
+  "fen": "r1bqkbnr/pppp1ppp/2n5/8/3pP3/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 4",
+  "move": "g3",
+  "expected": "Nxd4",
+  "headline": "g3 gives Black the better game.",
+  "explanation": "Black is a pawn up, and this doesn't win it back. After 4...Bb4+ you're still a pawn short.",
+  "refutationUci": [
+   "f8b4"
+  ],
+  "arrows": []
+ },
+ {
+  "ply": 6,
+  "fen": "r1bqkbnr/pppp1ppp/2n5/8/3pP3/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 4",
+  "move": "c3",
+  "expected": "Nxd4",
+  "headline": "c3 is a different gambit.",
+  "explanation": "This is the Göring Gambit. After 4...dxc3 you're down a pawn or two in return for quick development.",
+  "refutationUci": [
+   "d4c3"
+  ],
+  "arrows": [
+   "d4c3"
+  ]
+ },
+ {
+  "ply": 6,
+  "fen": "r1bqkbnr/pppp1ppp/2n5/8/3pP3/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 4",
+  "move": "b3",
+  "expected": "Nxd4",
+  "headline": "b3 gives Black the better game.",
+  "explanation": "Black is a pawn up, and this doesn't win it back. After 4...Nf6 you're still a pawn short.",
+  "refutationUci": [
+   "g8f6"
+  ],
+  "arrows": []
+ },
+ {
+  "ply": 6,
+  "fen": "r1bqkbnr/pppp1ppp/2n5/8/3pP3/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 4",
+  "move": "a3",
+  "expected": "Nxd4",
+  "headline": "a3 is playable, but slow.",
+  "explanation": "Black is a pawn up, and this doesn't win it back. After 4...d5 you're still a pawn short.",
+  "refutationUci": [
+   "d7d5"
+  ],
+  "arrows": []
+ },
+ {
+  "ply": 6,
+  "fen": "r1bqkbnr/pppp1ppp/2n5/8/3pP3/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 4",
+  "move": "h4",
+  "expected": "Nxd4",
+  "headline": "h4 gives Black the better game.",
+  "explanation": "Black is a pawn up, and this doesn't win it back. After 4...Bc5 you're still a pawn short.",
+  "refutationUci": [
+   "f8c5"
+  ],
+  "arrows": []
+ },
+ {
+  "ply": 6,
+  "fen": "r1bqkbnr/pppp1ppp/2n5/8/3pP3/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 4",
+  "move": "g4",
+  "expected": "Nxd4",
+  "headline": "g4 gives Black the better game.",
+  "explanation": "Black is a pawn up, and this doesn't win it back. After 4...d5 you're still a pawn short.",
+  "refutationUci": [
+   "d7d5"
+  ],
+  "arrows": []
+ },
+ {
+  "ply": 6,
+  "fen": "r1bqkbnr/pppp1ppp/2n5/8/3pP3/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 4",
+  "move": "c4",
+  "expected": "Nxd4",
+  "headline": "c4 gives Black the better game.",
+  "explanation": "Black is a pawn up, and this doesn't win it back. After 4...Bc5 you're still a pawn short.",
+  "refutationUci": [
+   "f8c5"
+  ],
+  "arrows": []
+ },
+ {
+  "ply": 6,
+  "fen": "r1bqkbnr/pppp1ppp/2n5/8/3pP3/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 4",
+  "move": "b4",
+  "expected": "Nxd4",
+  "headline": "b4 gives away a pawn.",
+  "explanation": "Black's bishop on f8 simply takes it with 4...Bxb4+. You get nothing for it.",
+  "refutationUci": [
+   "f8b4"
+  ],
+  "arrows": [
+   "f8b4"
+  ]
+ },
+ {
+  "ply": 6,
+  "fen": "r1bqkbnr/pppp1ppp/2n5/8/3pP3/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 4",
+  "move": "a4",
+  "expected": "Nxd4",
+  "headline": "a4 is too slow.",
+  "explanation": "Black is a pawn up, and this doesn't win it back. After 4...Bb4+ you're still a pawn short.",
+  "refutationUci": [
+   "f8b4"
+  ],
+  "arrows": []
+ },
+ {
+  "ply": 8,
+  "fen": "r1bqk1nr/pppp1ppp/2n5/2b5/3NP3/8/PPP2PPP/RNBQKB1R w KQkq - 1 5",
+  "move": "Ne6",
+  "expected": "Be3",
+  "headline": "Ne6 gives away your knight.",
+  "explanation": "Black's pawn on d7 simply takes it with 5...dxe6. You get nothing for it.",
+  "refutationUci": [
+   "d7e6"
+  ],
+  "arrows": [
+   "d7e6"
+  ]
+ },
+ {
+  "ply": 8,
+  "fen": "r1bqk1nr/pppp1ppp/2n5/2b5/3NP3/8/PPP2PPP/RNBQKB1R w KQkq - 1 5",
+  "move": "Nxc6",
+  "expected": "Be3",
+  "headline": "Nxc6 is a good move, but not this line.",
+  "explanation": "Trading on c6 is a real Scotch line. Black usually answers 5...Qf6, threatening mate on f2 before taking back. This line keeps the knight in the centre.",
+  "refutationUci": [
+   "d8f6"
+  ],
+  "arrows": []
+ },
+ {
+  "ply": 8,
+  "fen": "r1bqk1nr/pppp1ppp/2n5/2b5/3NP3/8/PPP2PPP/RNBQKB1R w KQkq - 1 5",
+  "move": "Nf5",
+  "expected": "Be3",
+  "headline": "Nf5 sends the knight out alone.",
+  "explanation": "Black plays 5...d5. That opens the bishop on c8, which attacks your knight, and it hits e4 too.",
+  "refutationUci": [
+   "d7d5"
+  ],
+  "arrows": []
+ },
+ {
+  "ply": 8,
+  "fen": "r1bqk1nr/pppp1ppp/2n5/2b5/3NP3/8/PPP2PPP/RNBQKB1R w KQkq - 1 5",
+  "move": "Nb5",
+  "expected": "Be3",
+  "headline": "Nb5 moves the knight a third time.",
+  "explanation": "Black plays 5...Nf6, develops and attacks e4. Your knight can be chased away with ...a6 whenever Black likes.",
+  "refutationUci": [
+   "g8f6"
+  ],
+  "arrows": []
+ },
+ {
+  "ply": 8,
+  "fen": "r1bqk1nr/pppp1ppp/2n5/2b5/3NP3/8/PPP2PPP/RNBQKB1R w KQkq - 1 5",
+  "move": "Nf3",
+  "expected": "Be3",
+  "headline": "Nf3 wastes time.",
+  "explanation": "The knight is safe, but it's back where it came from. Black gets a free move and plays 5...Nf6, attacking e4.",
+  "refutationUci": [
+   "g8f6"
+  ],
+  "arrows": []
+ },
+ {
+  "ply": 8,
+  "fen": "r1bqk1nr/pppp1ppp/2n5/2b5/3NP3/8/PPP2PPP/RNBQKB1R w KQkq - 1 5",
+  "move": "Nb3",
+  "expected": "Be3",
+  "headline": "Nb3 is a good move, but not this line.",
+  "explanation": "The knight gets to safety and hits the bishop on c5. It's sound, but it leaves the centre. This line keeps the knight there.",
+  "refutationUci": [],
+  "arrows": []
+ },
+ {
+  "ply": 8,
+  "fen": "r1bqk1nr/pppp1ppp/2n5/2b5/3NP3/8/PPP2PPP/RNBQKB1R w KQkq - 1 5",
+  "move": "Ne2",
+  "expected": "Be3",
+  "headline": "Ne2 blocks your own pieces.",
+  "explanation": "The knight shuts in your bishop and queen. Black plays 5...Qh4, hitting e4 and threatening Qxf2+.",
+  "refutationUci": [
+   "d8h4"
+  ],
+  "arrows": []
+ },
+ {
+  "ply": 8,
+  "fen": "r1bqk1nr/pppp1ppp/2n5/2b5/3NP3/8/PPP2PPP/RNBQKB1R w KQkq - 1 5",
+  "move": "Rg1",
+  "expected": "Be3",
+  "headline": "Rg1 leaves your knight hanging.",
+  "explanation": "Black attacks d4 twice. You defend it only once, so 5...Bxd4 wins the knight. If your queen takes back, the knight on c6 takes your queen.",
+  "refutationUci": [
+   "c5d4",
+   "d1d4",
+   "c6d4"
+  ],
+  "arrows": [
+   "c5d4",
+   "c6d4"
+  ]
+ },
+ {
+  "ply": 8,
+  "fen": "r1bqk1nr/pppp1ppp/2n5/2b5/3NP3/8/PPP2PPP/RNBQKB1R w KQkq - 1 5",
+  "move": "Ba6",
+  "expected": "Be3",
+  "headline": "Ba6 leaves your knight hanging.",
+  "explanation": "Black attacks d4 twice. You defend it only once, so 5...Bxd4 wins the knight. If your queen takes back, the knight on c6 takes your queen.",
+  "refutationUci": [
+   "c5d4",
+   "d1d4",
+   "c6d4"
+  ],
+  "arrows": [
+   "c5d4",
+   "c6d4"
+  ]
+ },
+ {
+  "ply": 8,
+  "fen": "r1bqk1nr/pppp1ppp/2n5/2b5/3NP3/8/PPP2PPP/RNBQKB1R w KQkq - 1 5",
+  "move": "Bb5",
+  "expected": "Be3",
+  "headline": "Bb5 leaves your knight hanging.",
+  "explanation": "Black attacks d4 twice. You defend it only once, so 5...Bxd4 wins the knight. If your queen takes back, the knight on c6 takes your queen.",
+  "refutationUci": [
+   "c5d4",
+   "d1d4",
+   "c6d4"
+  ],
+  "arrows": [
+   "c5d4",
+   "c6d4"
+  ]
+ },
+ {
+  "ply": 8,
+  "fen": "r1bqk1nr/pppp1ppp/2n5/2b5/3NP3/8/PPP2PPP/RNBQKB1R w KQkq - 1 5",
+  "move": "Bc4",
+  "expected": "Be3",
+  "headline": "Bc4 leaves your knight hanging.",
+  "explanation": "Black attacks d4 twice. You defend it only once, so 5...Bxd4 wins the knight. If your queen takes back, the knight on c6 takes your queen.",
+  "refutationUci": [
+   "c5d4",
+   "d1d4",
+   "c6d4"
+  ],
+  "arrows": [
+   "c5d4",
+   "c6d4"
+  ]
+ },
+ {
+  "ply": 8,
+  "fen": "r1bqk1nr/pppp1ppp/2n5/2b5/3NP3/8/PPP2PPP/RNBQKB1R w KQkq - 1 5",
+  "move": "Bd3",
+  "expected": "Be3",
+  "headline": "Bd3 leaves your knight hanging.",
+  "explanation": "Black attacks d4 twice. You don't defend it at all, so 5...Bxd4 wins the knight.",
+  "refutationUci": [
+   "c5d4"
+  ],
+  "arrows": [
+   "c5d4",
+   "c6d4"
+  ]
+ },
+ {
+  "ply": 8,
+  "fen": "r1bqk1nr/pppp1ppp/2n5/2b5/3NP3/8/PPP2PPP/RNBQKB1R w KQkq - 1 5",
+  "move": "Be2",
+  "expected": "Be3",
+  "headline": "Be2 leaves your knight hanging.",
+  "explanation": "Black attacks d4 twice. You defend it only once, so 5...Bxd4 wins the knight. If your queen takes back, the knight on c6 takes your queen.",
+  "refutationUci": [
+   "c5d4",
+   "d1d4",
+   "c6d4"
+  ],
+  "arrows": [
+   "c5d4",
+   "c6d4"
+  ]
+ },
+ {
+  "ply": 8,
+  "fen": "r1bqk1nr/pppp1ppp/2n5/2b5/3NP3/8/PPP2PPP/RNBQKB1R w KQkq - 1 5",
+  "move": "Ke2",
+  "expected": "Be3",
+  "headline": "Ke2 leaves your knight hanging.",
+  "explanation": "Black attacks d4 twice. You defend it only once, so 5...Bxd4 wins the knight. If your queen takes back, the knight on c6 takes your queen.",
+  "refutationUci": [
+   "c5d4",
+   "d1d4",
+   "c6d4"
+  ],
+  "arrows": [
+   "c5d4",
+   "c6d4"
+  ]
+ },
+ {
+  "ply": 8,
+  "fen": "r1bqk1nr/pppp1ppp/2n5/2b5/3NP3/8/PPP2PPP/RNBQKB1R w KQkq - 1 5",
+  "move": "Kd2",
+  "expected": "Be3",
+  "headline": "Kd2 leaves your knight hanging.",
+  "explanation": "Black attacks d4 twice. You don't defend it at all, so 5...Bxd4 wins the knight.",
+  "refutationUci": [
+   "c5d4"
+  ],
+  "arrows": [
+   "c5d4",
+   "c6d4"
+  ]
+ },
+ {
+  "ply": 8,
+  "fen": "r1bqk1nr/pppp1ppp/2n5/2b5/3NP3/8/PPP2PPP/RNBQKB1R w KQkq - 1 5",
+  "move": "Qh5",
+  "expected": "Be3",
+  "headline": "Qh5 leaves your knight hanging.",
+  "explanation": "Black attacks d4 twice. You don't defend it at all, so 5...Bxd4 wins the knight.",
+  "refutationUci": [
+   "c5d4"
+  ],
+  "arrows": [
+   "c5d4",
+   "c6d4"
+  ]
+ },
+ {
+  "ply": 8,
+  "fen": "r1bqk1nr/pppp1ppp/2n5/2b5/3NP3/8/PPP2PPP/RNBQKB1R w KQkq - 1 5",
+  "move": "Qg4",
+  "expected": "Be3",
+  "headline": "Qg4 leaves your knight hanging.",
+  "explanation": "Black attacks d4 twice. You don't defend it at all, so 5...Bxd4 wins the knight.",
+  "refutationUci": [
+   "c5d4"
+  ],
+  "arrows": [
+   "c5d4",
+   "c6d4"
+  ]
+ },
+ {
+  "ply": 8,
+  "fen": "r1bqk1nr/pppp1ppp/2n5/2b5/3NP3/8/PPP2PPP/RNBQKB1R w KQkq - 1 5",
+  "move": "Qf3",
+  "expected": "Be3",
+  "headline": "Qf3 leaves your knight hanging.",
+  "explanation": "Black attacks d4 twice. You don't defend it at all, so 5...Bxd4 wins the knight.",
+  "refutationUci": [
+   "c5d4"
+  ],
+  "arrows": [
+   "c5d4",
+   "c6d4"
+  ]
+ },
+ {
+  "ply": 8,
+  "fen": "r1bqk1nr/pppp1ppp/2n5/2b5/3NP3/8/PPP2PPP/RNBQKB1R w KQkq - 1 5",
+  "move": "Qd3",
+  "expected": "Be3",
+  "headline": "Qd3 leaves your knight hanging.",
+  "explanation": "Black attacks d4 twice. You defend it only once, so 5...Bxd4 wins the knight. If your queen takes back, the knight on c6 takes your queen.",
+  "refutationUci": [
+   "c5d4",
+   "d3d4",
+   "c6d4"
+  ],
+  "arrows": [
+   "c5d4",
+   "c6d4"
+  ]
+ },
+ {
+  "ply": 8,
+  "fen": "r1bqk1nr/pppp1ppp/2n5/2b5/3NP3/8/PPP2PPP/RNBQKB1R w KQkq - 1 5",
+  "move": "Qe2",
+  "expected": "Be3",
+  "headline": "Qe2 leaves your knight hanging.",
+  "explanation": "Black attacks d4 twice. You don't defend it at all, so 5...Bxd4 wins the knight.",
+  "refutationUci": [
+   "c5d4"
+  ],
+  "arrows": [
+   "c5d4",
+   "c6d4"
+  ]
+ },
+ {
+  "ply": 8,
+  "fen": "r1bqk1nr/pppp1ppp/2n5/2b5/3NP3/8/PPP2PPP/RNBQKB1R w KQkq - 1 5",
+  "move": "Qd2",
+  "expected": "Be3",
+  "headline": "Qd2 leaves your knight hanging.",
+  "explanation": "Black attacks d4 twice. You defend it only once, so 5...Bxd4 wins the knight. If your queen takes back, the knight on c6 takes your queen.",
+  "refutationUci": [
+   "c5d4",
+   "d2d4",
+   "c6d4"
+  ],
+  "arrows": [
+   "c5d4",
+   "c6d4"
+  ]
+ },
+ {
+  "ply": 8,
+  "fen": "r1bqk1nr/pppp1ppp/2n5/2b5/3NP3/8/PPP2PPP/RNBQKB1R w KQkq - 1 5",
+  "move": "Bh6",
+  "expected": "Be3",
+  "headline": "Bh6 gives away your bishop.",
+  "explanation": "Black's knight on g8 simply takes it with 5...Nxh6. You get nothing for it.",
+  "refutationUci": [
+   "g8h6"
+  ],
+  "arrows": [
+   "g8h6"
+  ]
+ },
+ {
+  "ply": 8,
+  "fen": "r1bqk1nr/pppp1ppp/2n5/2b5/3NP3/8/PPP2PPP/RNBQKB1R w KQkq - 1 5",
+  "move": "Bg5",
+  "expected": "Be3",
+  "headline": "Bg5 gives away your bishop.",
+  "explanation": "Black's queen on d8 simply takes it with 5...Qxg5. You get nothing for it.",
+  "refutationUci": [
+   "d8g5"
+  ],
+  "arrows": [
+   "d8g5"
+  ]
+ },
+ {
+  "ply": 8,
+  "fen": "r1bqk1nr/pppp1ppp/2n5/2b5/3NP3/8/PPP2PPP/RNBQKB1R w KQkq - 1 5",
+  "move": "Bf4",
+  "expected": "Be3",
+  "headline": "Bf4 leaves your knight hanging.",
+  "explanation": "Black attacks d4 twice. You defend it only once, so 5...Bxd4 wins the knight. If your queen takes back, the knight on c6 takes your queen.",
+  "refutationUci": [
+   "c5d4",
+   "d1d4",
+   "c6d4"
+  ],
+  "arrows": [
+   "c5d4",
+   "c6d4"
+  ]
+ },
+ {
+  "ply": 8,
+  "fen": "r1bqk1nr/pppp1ppp/2n5/2b5/3NP3/8/PPP2PPP/RNBQKB1R w KQkq - 1 5",
+  "move": "Bd2",
+  "expected": "Be3",
+  "headline": "Bd2 leaves your knight hanging.",
+  "explanation": "Black attacks d4 twice. You don't defend it at all, so 5...Bxd4 wins the knight.",
+  "refutationUci": [
+   "c5d4"
+  ],
+  "arrows": [
+   "c5d4",
+   "c6d4"
+  ]
+ },
+ {
+  "ply": 8,
+  "fen": "r1bqk1nr/pppp1ppp/2n5/2b5/3NP3/8/PPP2PPP/RNBQKB1R w KQkq - 1 5",
+  "move": "Nc3",
+  "expected": "Be3",
+  "headline": "Nc3 leaves your knight hanging.",
+  "explanation": "Black attacks d4 twice. You defend it only once, so 5...Bxd4 wins the knight. If your queen takes back, the knight on c6 takes your queen.",
+  "refutationUci": [
+   "c5d4",
+   "d1d4",
+   "c6d4"
+  ],
+  "arrows": [
+   "c5d4",
+   "c6d4"
+  ]
+ },
+ {
+  "ply": 8,
+  "fen": "r1bqk1nr/pppp1ppp/2n5/2b5/3NP3/8/PPP2PPP/RNBQKB1R w KQkq - 1 5",
+  "move": "Na3",
+  "expected": "Be3",
+  "headline": "Na3 leaves your knight hanging.",
+  "explanation": "Black attacks d4 twice. You defend it only once, so 5...Bxd4 wins the knight. If your queen takes back, the knight on c6 takes your queen.",
+  "refutationUci": [
+   "c5d4",
+   "d1d4",
+   "c6d4"
+  ],
+  "arrows": [
+   "c5d4",
+   "c6d4"
+  ]
+ },
+ {
+  "ply": 8,
+  "fen": "r1bqk1nr/pppp1ppp/2n5/2b5/3NP3/8/PPP2PPP/RNBQKB1R w KQkq - 1 5",
+  "move": "Nd2",
+  "expected": "Be3",
+  "headline": "Nd2 leaves your knight hanging.",
+  "explanation": "Black attacks d4 twice. You don't defend it at all, so 5...Bxd4 wins the knight.",
+  "refutationUci": [
+   "c5d4"
+  ],
+  "arrows": [
+   "c5d4",
+   "c6d4"
+  ]
+ },
+ {
+  "ply": 8,
+  "fen": "r1bqk1nr/pppp1ppp/2n5/2b5/3NP3/8/PPP2PPP/RNBQKB1R w KQkq - 1 5",
+  "move": "e5",
+  "expected": "Be3",
+  "headline": "e5 leaves your knight hanging.",
+  "explanation": "Black attacks d4 twice. You defend it only once, so 5...Bxd4 wins the knight. If your queen takes back, the knight on c6 takes your queen.",
+  "refutationUci": [
+   "c5d4",
+   "d1d4",
+   "c6d4"
+  ],
+  "arrows": [
+   "c5d4",
+   "c6d4"
+  ]
+ },
+ {
+  "ply": 8,
+  "fen": "r1bqk1nr/pppp1ppp/2n5/2b5/3NP3/8/PPP2PPP/RNBQKB1R w KQkq - 1 5",
+  "move": "h3",
+  "expected": "Be3",
+  "headline": "h3 leaves your knight hanging.",
+  "explanation": "Black attacks d4 twice. You defend it only once, so 5...Bxd4 wins the knight. If your queen takes back, the knight on c6 takes your queen.",
+  "refutationUci": [
+   "c5d4",
+   "d1d4",
+   "c6d4"
+  ],
+  "arrows": [
+   "c5d4",
+   "c6d4"
+  ]
+ },
+ {
+  "ply": 8,
+  "fen": "r1bqk1nr/pppp1ppp/2n5/2b5/3NP3/8/PPP2PPP/RNBQKB1R w KQkq - 1 5",
+  "move": "g3",
+  "expected": "Be3",
+  "headline": "g3 leaves your knight hanging.",
+  "explanation": "Black attacks d4 twice. You defend it only once, so 5...Bxd4 wins the knight. If your queen takes back, the knight on c6 takes your queen.",
+  "refutationUci": [
+   "c5d4",
+   "d1d4",
+   "c6d4"
+  ],
+  "arrows": [
+   "c5d4",
+   "c6d4"
+  ]
+ },
+ {
+  "ply": 8,
+  "fen": "r1bqk1nr/pppp1ppp/2n5/2b5/3NP3/8/PPP2PPP/RNBQKB1R w KQkq - 1 5",
+  "move": "f3",
+  "expected": "Be3",
+  "headline": "f3 leaves your knight hanging.",
+  "explanation": "Black attacks d4 twice. You defend it only once, so 5...Bxd4 wins the knight. If your queen takes back, the knight on c6 takes your queen.",
+  "refutationUci": [
+   "c5d4",
+   "d1d4",
+   "c6d4"
+  ],
+  "arrows": [
+   "c5d4",
+   "c6d4"
+  ]
+ },
+ {
+  "ply": 8,
+  "fen": "r1bqk1nr/pppp1ppp/2n5/2b5/3NP3/8/PPP2PPP/RNBQKB1R w KQkq - 1 5",
+  "move": "c3",
+  "expected": "Be3",
+  "headline": "c3 defends the knight, but slowly.",
+  "explanation": "Black plays 5...Nf6 and attacks e4. Your pawn now sits on c3, the square your other knight needs to defend it.",
+  "refutationUci": [
+   "g8f6"
+  ],
+  "arrows": []
+ },
+ {
+  "ply": 8,
+  "fen": "r1bqk1nr/pppp1ppp/2n5/2b5/3NP3/8/PPP2PPP/RNBQKB1R w KQkq - 1 5",
+  "move": "b3",
+  "expected": "Be3",
+  "headline": "b3 leaves your knight hanging.",
+  "explanation": "Black attacks d4 twice. You defend it only once, so 5...Bxd4 wins the knight. If your queen takes back, the knight on c6 takes your queen.",
+  "refutationUci": [
+   "c5d4",
+   "d1d4",
+   "c6d4"
+  ],
+  "arrows": [
+   "c5d4",
+   "c6d4"
+  ]
+ },
+ {
+  "ply": 8,
+  "fen": "r1bqk1nr/pppp1ppp/2n5/2b5/3NP3/8/PPP2PPP/RNBQKB1R w KQkq - 1 5",
+  "move": "a3",
+  "expected": "Be3",
+  "headline": "a3 leaves your knight hanging.",
+  "explanation": "Black attacks d4 twice. You defend it only once, so 5...Bxd4 wins the knight. If your queen takes back, the knight on c6 takes your queen.",
+  "refutationUci": [
+   "c5d4",
+   "d1d4",
+   "c6d4"
+  ],
+  "arrows": [
+   "c5d4",
+   "c6d4"
+  ]
+ },
+ {
+  "ply": 8,
+  "fen": "r1bqk1nr/pppp1ppp/2n5/2b5/3NP3/8/PPP2PPP/RNBQKB1R w KQkq - 1 5",
+  "move": "h4",
+  "expected": "Be3",
+  "headline": "h4 leaves your knight hanging.",
+  "explanation": "Black attacks d4 twice. You defend it only once, so 5...Bxd4 wins the knight. If your queen takes back, the knight on c6 takes your queen.",
+  "refutationUci": [
+   "c5d4",
+   "d1d4",
+   "c6d4"
+  ],
+  "arrows": [
+   "c5d4",
+   "c6d4"
+  ]
+ },
+ {
+  "ply": 8,
+  "fen": "r1bqk1nr/pppp1ppp/2n5/2b5/3NP3/8/PPP2PPP/RNBQKB1R w KQkq - 1 5",
+  "move": "g4",
+  "expected": "Be3",
+  "headline": "g4 leaves your knight hanging.",
+  "explanation": "Black attacks d4 twice. You defend it only once, so 5...Bxd4 wins the knight. If your queen takes back, the knight on c6 takes your queen.",
+  "refutationUci": [
+   "c5d4",
+   "d1d4",
+   "c6d4"
+  ],
+  "arrows": [
+   "c5d4",
+   "c6d4"
+  ]
+ },
+ {
+  "ply": 8,
+  "fen": "r1bqk1nr/pppp1ppp/2n5/2b5/3NP3/8/PPP2PPP/RNBQKB1R w KQkq - 1 5",
+  "move": "f4",
+  "expected": "Be3",
+  "headline": "f4 leaves your knight hanging.",
+  "explanation": "Black attacks d4 twice. You defend it only once, so 5...Bxd4 wins the knight. If your queen takes back, the knight on c6 takes your queen.",
+  "refutationUci": [
+   "c5d4",
+   "d1d4",
+   "c6d4"
+  ],
+  "arrows": [
+   "c5d4",
+   "c6d4"
+  ]
+ },
+ {
+  "ply": 8,
+  "fen": "r1bqk1nr/pppp1ppp/2n5/2b5/3NP3/8/PPP2PPP/RNBQKB1R w KQkq - 1 5",
+  "move": "c4",
+  "expected": "Be3",
+  "headline": "c4 leaves your knight hanging.",
+  "explanation": "Black attacks d4 twice. You defend it only once, so 5...Bxd4 wins the knight. If your queen takes back, the knight on c6 takes your queen.",
+  "refutationUci": [
+   "c5d4",
+   "d1d4",
+   "c6d4"
+  ],
+  "arrows": [
+   "c5d4",
+   "c6d4"
+  ]
+ },
+ {
+  "ply": 8,
+  "fen": "r1bqk1nr/pppp1ppp/2n5/2b5/3NP3/8/PPP2PPP/RNBQKB1R w KQkq - 1 5",
+  "move": "b4",
+  "expected": "Be3",
+  "headline": "b4 leaves your knight hanging.",
+  "explanation": "Black attacks d4 twice. You defend it only once, so 5...Bxd4 wins the knight. If your queen takes back, the knight on c6 takes your queen.",
+  "refutationUci": [
+   "c5d4",
+   "d1d4",
+   "c6d4"
+  ],
+  "arrows": [
+   "c5d4",
+   "c6d4"
+  ]
+ },
+ {
+  "ply": 8,
+  "fen": "r1bqk1nr/pppp1ppp/2n5/2b5/3NP3/8/PPP2PPP/RNBQKB1R w KQkq - 1 5",
+  "move": "a4",
+  "expected": "Be3",
+  "headline": "a4 leaves your knight hanging.",
+  "explanation": "Black attacks d4 twice. You defend it only once, so 5...Bxd4 wins the knight. If your queen takes back, the knight on c6 takes your queen.",
+  "refutationUci": [
+   "c5d4",
+   "d1d4",
+   "c6d4"
+  ],
+  "arrows": [
+   "c5d4",
+   "c6d4"
+  ]
+ },
+ {
+  "ply": 10,
+  "fen": "r1b1k1nr/pppp1ppp/2n2q2/2b5/3NP3/4B3/PPP2PPP/RN1QKB1R w KQkq - 3 6",
+  "move": "Ne6",
+  "expected": "c3",
+  "headline": "Ne6 gives away your knight.",
+  "explanation": "The pawns on d7 and f7 both guard e6. Black can even take your bishop first with 6...Bxe3, and you end up losing a piece for a pawn.",
+  "refutationUci": [
+   "c5e3"
+  ],
+  "arrows": [
+   "c5e3"
+  ]
+ },
+ {
+  "ply": 10,
+  "fen": "r1b1k1nr/pppp1ppp/2n2q2/2b5/3NP3/4B3/PPP2PPP/RN1QKB1R w KQkq - 3 6",
+  "move": "Nxc6",
+  "expected": "c3",
+  "headline": "Nxc6 trades at the wrong moment.",
+  "explanation": "Black takes your bishop first with 6...Bxe3. After 7. fxe3 dxc6 your e-pawns are doubled and isolated.",
+  "refutationUci": [
+   "c5e3",
+   "f2e3",
+   "d7c6"
+  ],
+  "arrows": [
+   "c5e3"
+  ]
+ },
+ {
+  "ply": 10,
+  "fen": "r1b1k1nr/pppp1ppp/2n2q2/2b5/3NP3/4B3/PPP2PPP/RN1QKB1R w KQkq - 3 6",
+  "move": "Nf5",
+  "expected": "c3",
+  "headline": "Nf5 forgets about b2.",
+  "explanation": "The knight was blocking Black's queen. Now 6...Qxb2 wins a pawn and attacks your rook on a1.",
+  "refutationUci": [
+   "f6b2"
+  ],
+  "arrows": [
+   "f6b2"
+  ]
+ },
+ {
+  "ply": 10,
+  "fen": "r1b1k1nr/pppp1ppp/2n2q2/2b5/3NP3/4B3/PPP2PPP/RN1QKB1R w KQkq - 3 6",
+  "move": "Nb5",
+  "expected": "c3",
+  "headline": "Nb5 leaves the centre.",
+  "explanation": "Black trades with 6...Bxe3 7. fxe3, then 7...Qh4+ hits your king and your e4 pawn at once.",
+  "refutationUci": [
+   "c5e3",
+   "f2e3",
+   "f6h4"
+  ],
+  "arrows": [
+   "c5e3"
+  ]
+ },
+ {
+  "ply": 10,
+  "fen": "r1b1k1nr/pppp1ppp/2n2q2/2b5/3NP3/4B3/PPP2PPP/RN1QKB1R w KQkq - 3 6",
+  "move": "Nf3",
+  "expected": "c3",
+  "headline": "Nf3 forgets about b2.",
+  "explanation": "The knight was blocking Black's queen. After 6...Bxe3 7. fxe3 Qxb2 you lose a pawn and your rook is under attack.",
+  "refutationUci": [
+   "c5e3",
+   "f2e3",
+   "f6b2"
+  ],
+  "arrows": [
+   "c5e3"
+  ]
+ },
+ {
+  "ply": 10,
+  "fen": "r1b1k1nr/pppp1ppp/2n2q2/2b5/3NP3/4B3/PPP2PPP/RN1QKB1R w KQkq - 3 6",
+  "move": "Nb3",
+  "expected": "c3",
+  "headline": "Nb3 leaves the centre.",
+  "explanation": "Black trades with 6...Bxe3 7. fxe3, then 7...Qh4+ hits your king and your e4 pawn at once.",
+  "refutationUci": [
+   "c5e3",
+   "f2e3",
+   "f6h4"
+  ],
+  "arrows": [
+   "c5e3"
+  ]
+ },
+ {
+  "ply": 10,
+  "fen": "r1b1k1nr/pppp1ppp/2n2q2/2b5/3NP3/4B3/PPP2PPP/RN1QKB1R w KQkq - 3 6",
+  "move": "Ne2",
+  "expected": "c3",
+  "headline": "Ne2 forgets about b2.",
+  "explanation": "The knight was blocking Black's queen. After 6...Bxe3 7. fxe3 Qxb2 you lose a pawn and your rook is under attack.",
+  "refutationUci": [
+   "c5e3",
+   "f2e3",
+   "f6b2"
+  ],
+  "arrows": [
+   "c5e3"
+  ]
+ },
+ {
+  "ply": 10,
+  "fen": "r1b1k1nr/pppp1ppp/2n2q2/2b5/3NP3/4B3/PPP2PPP/RN1QKB1R w KQkq - 3 6",
+  "move": "Bh6",
+  "expected": "c3",
+  "headline": "Bh6 leaves your knight hanging.",
+  "explanation": "Black attacks d4 three times. You defend it only once, so 6...Bxd4 wins the knight.",
+  "refutationUci": [
+   "c5d4"
+  ],
+  "arrows": [
+   "c5d4",
+   "c6d4",
+   "f6d4"
+  ]
+ },
+ {
+  "ply": 10,
+  "fen": "r1b1k1nr/pppp1ppp/2n2q2/2b5/3NP3/4B3/PPP2PPP/RN1QKB1R w KQkq - 3 6",
+  "move": "Bg5",
+  "expected": "c3",
+  "headline": "Bg5 gives away your bishop.",
+  "explanation": "Black's queen on f6 simply takes it with 6...Qxg5. You get nothing for it.",
+  "refutationUci": [
+   "f6g5"
+  ],
+  "arrows": [
+   "f6g5"
+  ]
+ },
+ {
+  "ply": 10,
+  "fen": "r1b1k1nr/pppp1ppp/2n2q2/2b5/3NP3/4B3/PPP2PPP/RN1QKB1R w KQkq - 3 6",
+  "move": "Bf4",
+  "expected": "c3",
+  "headline": "Bf4 leaves your knight hanging.",
+  "explanation": "Black attacks d4 three times. You defend it only once, so 6...Bxd4 wins the knight.",
+  "refutationUci": [
+   "c5d4"
+  ],
+  "arrows": [
+   "c5d4",
+   "c6d4",
+   "f6d4"
+  ]
+ },
+ {
+  "ply": 10,
+  "fen": "r1b1k1nr/pppp1ppp/2n2q2/2b5/3NP3/4B3/PPP2PPP/RN1QKB1R w KQkq - 3 6",
+  "move": "Bd2",
+  "expected": "c3",
+  "headline": "Bd2 leaves your knight hanging.",
+  "explanation": "Black attacks d4 three times. You don't defend it at all, so 6...Qxd4 wins the knight.",
+  "refutationUci": [
+   "f6d4"
+  ],
+  "arrows": [
+   "c5d4",
+   "c6d4",
+   "f6d4"
+  ]
+ },
+ {
+  "ply": 10,
+  "fen": "r1b1k1nr/pppp1ppp/2n2q2/2b5/3NP3/4B3/PPP2PPP/RN1QKB1R w KQkq - 3 6",
+  "move": "Bc1",
+  "expected": "c3",
+  "headline": "Bc1 leaves your knight hanging.",
+  "explanation": "Black attacks d4 three times. You defend it only once, so 6...Bxd4 wins the knight.",
+  "refutationUci": [
+   "c5d4"
+  ],
+  "arrows": [
+   "c5d4",
+   "c6d4",
+   "f6d4"
+  ]
+ },
+ {
+  "ply": 10,
+  "fen": "r1b1k1nr/pppp1ppp/2n2q2/2b5/3NP3/4B3/PPP2PPP/RN1QKB1R w KQkq - 3 6",
+  "move": "Rg1",
+  "expected": "c3",
+  "headline": "Rg1 leaves your knight hanging.",
+  "explanation": "Black attacks d4 three times. You defend it only twice, so 6...Bxd4 wins the knight. Trade everything on d4 and you end up a piece down.",
+  "refutationUci": [
+   "c5d4",
+   "e3d4",
+   "f6d4"
+  ],
+  "arrows": [
+   "c5d4",
+   "c6d4",
+   "f6d4"
+  ]
+ },
+ {
+  "ply": 10,
+  "fen": "r1b1k1nr/pppp1ppp/2n2q2/2b5/3NP3/4B3/PPP2PPP/RN1QKB1R w KQkq - 3 6",
+  "move": "Ba6",
+  "expected": "c3",
+  "headline": "Ba6 leaves your knight hanging.",
+  "explanation": "Black attacks d4 three times. You defend it only twice, so 6...Bxd4 wins the knight. Trade everything on d4 and you end up a piece down.",
+  "refutationUci": [
+   "c5d4",
+   "e3d4",
+   "f6d4"
+  ],
+  "arrows": [
+   "c5d4",
+   "c6d4",
+   "f6d4"
+  ]
+ },
+ {
+  "ply": 10,
+  "fen": "r1b1k1nr/pppp1ppp/2n2q2/2b5/3NP3/4B3/PPP2PPP/RN1QKB1R w KQkq - 3 6",
+  "move": "Bb5",
+  "expected": "c3",
+  "headline": "Bb5 leaves your knight hanging.",
+  "explanation": "Black attacks d4 three times. You defend it only twice, so 6...Nxd4 wins the knight.",
+  "refutationUci": [
+   "c6d4"
+  ],
+  "arrows": [
+   "c5d4",
+   "c6d4",
+   "f6d4"
+  ]
+ },
+ {
+  "ply": 10,
+  "fen": "r1b1k1nr/pppp1ppp/2n2q2/2b5/3NP3/4B3/PPP2PPP/RN1QKB1R w KQkq - 3 6",
+  "move": "Bc4",
+  "expected": "c3",
+  "headline": "Bc4 leaves your knight hanging.",
+  "explanation": "Black attacks d4 three times. You defend it only twice, so 6...Bxd4 wins the knight. Trade everything on d4 and you end up a piece down.",
+  "refutationUci": [
+   "c5d4",
+   "e3d4",
+   "f6d4"
+  ],
+  "arrows": [
+   "c5d4",
+   "c6d4",
+   "f6d4"
+  ]
+ },
+ {
+  "ply": 10,
+  "fen": "r1b1k1nr/pppp1ppp/2n2q2/2b5/3NP3/4B3/PPP2PPP/RN1QKB1R w KQkq - 3 6",
+  "move": "Bd3",
+  "expected": "c3",
+  "headline": "Bd3 leaves your knight hanging.",
+  "explanation": "Black attacks d4 three times. You defend it only once, so 6...Bxd4 wins the knight. Trade everything on d4 and you end up a piece down.",
+  "refutationUci": [
+   "c5d4",
+   "e3d4",
+   "f6d4"
+  ],
+  "arrows": [
+   "c5d4",
+   "c6d4",
+   "f6d4"
+  ]
+ },
+ {
+  "ply": 10,
+  "fen": "r1b1k1nr/pppp1ppp/2n2q2/2b5/3NP3/4B3/PPP2PPP/RN1QKB1R w KQkq - 3 6",
+  "move": "Be2",
+  "expected": "c3",
+  "headline": "Be2 leaves your knight hanging.",
+  "explanation": "Black attacks d4 three times. You defend it only twice, so 6...Bxd4 wins the knight. Trade everything on d4 and you end up a piece down.",
+  "refutationUci": [
+   "c5d4",
+   "e3d4",
+   "f6d4"
+  ],
+  "arrows": [
+   "c5d4",
+   "c6d4",
+   "f6d4"
+  ]
+ },
+ {
+  "ply": 10,
+  "fen": "r1b1k1nr/pppp1ppp/2n2q2/2b5/3NP3/4B3/PPP2PPP/RN1QKB1R w KQkq - 3 6",
+  "move": "Ke2",
+  "expected": "c3",
+  "headline": "Ke2 leaves your knight hanging.",
+  "explanation": "Black attacks d4 three times. You defend it only twice, so 6...Bxd4 wins the knight. Trade everything on d4 and you end up a piece down.",
+  "refutationUci": [
+   "c5d4",
+   "e3d4",
+   "c6d4"
+  ],
+  "arrows": [
+   "c5d4",
+   "c6d4",
+   "f6d4"
+  ]
+ },
+ {
+  "ply": 10,
+  "fen": "r1b1k1nr/pppp1ppp/2n2q2/2b5/3NP3/4B3/PPP2PPP/RN1QKB1R w KQkq - 3 6",
+  "move": "Kd2",
+  "expected": "c3",
+  "headline": "Kd2 leaves your knight hanging.",
+  "explanation": "Black attacks d4 three times. You defend it only once, so 6...Bxd4 wins the knight. Trade everything on d4 and you end up a piece down.",
+  "refutationUci": [
+   "c5d4",
+   "e3d4",
+   "c6d4"
+  ],
+  "arrows": [
+   "c5d4",
+   "c6d4",
+   "f6d4"
+  ]
+ },
+ {
+  "ply": 10,
+  "fen": "r1b1k1nr/pppp1ppp/2n2q2/2b5/3NP3/4B3/PPP2PPP/RN1QKB1R w KQkq - 3 6",
+  "move": "Qh5",
+  "expected": "c3",
+  "headline": "Qh5 leaves your knight hanging.",
+  "explanation": "Black attacks d4 three times. You defend it only once, so 6...Bxd4 wins the knight. Trade everything on d4 and you end up a piece down.",
+  "refutationUci": [
+   "c5d4",
+   "e3d4",
+   "f6d4"
+  ],
+  "arrows": [
+   "c5d4",
+   "c6d4",
+   "f6d4"
+  ]
+ },
+ {
+  "ply": 10,
+  "fen": "r1b1k1nr/pppp1ppp/2n2q2/2b5/3NP3/4B3/PPP2PPP/RN1QKB1R w KQkq - 3 6",
+  "move": "Qg4",
+  "expected": "c3",
+  "headline": "Qg4 leaves your knight hanging.",
+  "explanation": "Black attacks d4 three times. You defend it only once, so 6...Bxd4 wins the knight. Trade everything on d4 and you end up a piece down.",
+  "refutationUci": [
+   "c5d4",
+   "e3d4",
+   "c6d4"
+  ],
+  "arrows": [
+   "c5d4",
+   "c6d4",
+   "f6d4"
+  ]
+ },
+ {
+  "ply": 10,
+  "fen": "r1b1k1nr/pppp1ppp/2n2q2/2b5/3NP3/4B3/PPP2PPP/RN1QKB1R w KQkq - 3 6",
+  "move": "Qf3",
+  "expected": "c3",
+  "headline": "Qf3 leaves your knight hanging.",
+  "explanation": "Black attacks d4 three times. You defend it only once, so 6...Nxd4 wins the knight.",
+  "refutationUci": [
+   "c6d4"
+  ],
+  "arrows": [
+   "c5d4",
+   "c6d4",
+   "f6d4"
+  ]
+ },
+ {
+  "ply": 10,
+  "fen": "r1b1k1nr/pppp1ppp/2n2q2/2b5/3NP3/4B3/PPP2PPP/RN1QKB1R w KQkq - 3 6",
+  "move": "Qd3",
+  "expected": "c3",
+  "headline": "Qd3 leaves your knight hanging.",
+  "explanation": "Black attacks d4 three times. You defend it only twice, so 6...Bxd4 wins the knight. Trade everything on d4 and you end up a piece down.",
+  "refutationUci": [
+   "c5d4",
+   "e3d4",
+   "f6d4"
+  ],
+  "arrows": [
+   "c5d4",
+   "c6d4",
+   "f6d4"
+  ]
+ },
+ {
+  "ply": 10,
+  "fen": "r1b1k1nr/pppp1ppp/2n2q2/2b5/3NP3/4B3/PPP2PPP/RN1QKB1R w KQkq - 3 6",
+  "move": "Qe2",
+  "expected": "c3",
+  "headline": "Qe2 leaves your knight hanging.",
+  "explanation": "Black attacks d4 three times. You defend it only once, so 6...Bxd4 wins the knight. Trade everything on d4 and you end up a piece down.",
+  "refutationUci": [
+   "c5d4",
+   "e3d4",
+   "f6d4"
+  ],
+  "arrows": [
+   "c5d4",
+   "c6d4",
+   "f6d4"
+  ]
+ },
+ {
+  "ply": 10,
+  "fen": "r1b1k1nr/pppp1ppp/2n2q2/2b5/3NP3/4B3/PPP2PPP/RN1QKB1R w KQkq - 3 6",
+  "move": "Qd2",
+  "expected": "c3",
+  "headline": "Qd2 leaves your knight hanging.",
+  "explanation": "Black attacks d4 three times. You defend it only twice, so 6...Bxd4 wins the knight. Trade everything on d4 and you end up a piece down.",
+  "refutationUci": [
+   "c5d4",
+   "e3d4",
+   "f6d4"
+  ],
+  "arrows": [
+   "c5d4",
+   "c6d4",
+   "f6d4"
+  ]
+ },
+ {
+  "ply": 10,
+  "fen": "r1b1k1nr/pppp1ppp/2n2q2/2b5/3NP3/4B3/PPP2PPP/RN1QKB1R w KQkq - 3 6",
+  "move": "Qc1",
+  "expected": "c3",
+  "headline": "Qc1 leaves your knight hanging.",
+  "explanation": "Black attacks d4 three times. You defend it only once, so 6...Bxd4 wins the knight. Trade everything on d4 and you end up a piece down.",
+  "refutationUci": [
+   "c5d4",
+   "e3d4",
+   "f6d4"
+  ],
+  "arrows": [
+   "c5d4",
+   "c6d4",
+   "f6d4"
+  ]
+ },
+ {
+  "ply": 10,
+  "fen": "r1b1k1nr/pppp1ppp/2n2q2/2b5/3NP3/4B3/PPP2PPP/RN1QKB1R w KQkq - 3 6",
+  "move": "Nc3",
+  "expected": "c3",
+  "headline": "Nc3 leaves your knight hanging.",
+  "explanation": "Black attacks d4 three times. You defend it only twice, so 6...Bxd4 wins the knight.",
+  "refutationUci": [
+   "c5d4"
+  ],
+  "arrows": [
+   "c5d4",
+   "c6d4",
+   "f6d4"
+  ]
+ },
+ {
+  "ply": 10,
+  "fen": "r1b1k1nr/pppp1ppp/2n2q2/2b5/3NP3/4B3/PPP2PPP/RN1QKB1R w KQkq - 3 6",
+  "move": "Na3",
+  "expected": "c3",
+  "headline": "Na3 leaves your knight hanging.",
+  "explanation": "Black attacks d4 three times. You defend it only twice, so 6...Bxd4 wins the knight. Trade everything on d4 and you end up a piece down.",
+  "refutationUci": [
+   "c5d4",
+   "e3d4",
+   "f6d4"
+  ],
+  "arrows": [
+   "c5d4",
+   "c6d4",
+   "f6d4"
+  ]
+ },
+ {
+  "ply": 10,
+  "fen": "r1b1k1nr/pppp1ppp/2n2q2/2b5/3NP3/4B3/PPP2PPP/RN1QKB1R w KQkq - 3 6",
+  "move": "Nd2",
+  "expected": "c3",
+  "headline": "Nd2 leaves your knight hanging.",
+  "explanation": "Black attacks d4 three times. You defend it only once, so 6...Bxd4 wins the knight. Trade everything on d4 and you end up a piece down.",
+  "refutationUci": [
+   "c5d4",
+   "e3d4",
+   "f6d4"
+  ],
+  "arrows": [
+   "c5d4",
+   "c6d4",
+   "f6d4"
+  ]
+ },
+ {
+  "ply": 10,
+  "fen": "r1b1k1nr/pppp1ppp/2n2q2/2b5/3NP3/4B3/PPP2PPP/RN1QKB1R w KQkq - 3 6",
+  "move": "e5",
+  "expected": "c3",
+  "headline": "e5 gives away a pawn.",
+  "explanation": "Black's queen on f6 simply takes it with 6...Qxe5. You get nothing for it.",
+  "refutationUci": [
+   "f6e5"
+  ],
+  "arrows": [
+   "f6e5"
+  ]
+ },
+ {
+  "ply": 10,
+  "fen": "r1b1k1nr/pppp1ppp/2n2q2/2b5/3NP3/4B3/PPP2PPP/RN1QKB1R w KQkq - 3 6",
+  "move": "h3",
+  "expected": "c3",
+  "headline": "h3 leaves your knight hanging.",
+  "explanation": "Black attacks d4 three times. You defend it only twice, so 6...Bxd4 wins the knight. Trade everything on d4 and you end up a piece down.",
+  "refutationUci": [
+   "c5d4",
+   "e3d4",
+   "f6d4"
+  ],
+  "arrows": [
+   "c5d4",
+   "c6d4",
+   "f6d4"
+  ]
+ },
+ {
+  "ply": 10,
+  "fen": "r1b1k1nr/pppp1ppp/2n2q2/2b5/3NP3/4B3/PPP2PPP/RN1QKB1R w KQkq - 3 6",
+  "move": "g3",
+  "expected": "c3",
+  "headline": "g3 leaves your knight hanging.",
+  "explanation": "Black attacks d4 three times. You defend it only twice, so 6...Bxd4 wins the knight. Trade everything on d4 and you end up a piece down.",
+  "refutationUci": [
+   "c5d4",
+   "e3d4",
+   "f6d4"
+  ],
+  "arrows": [
+   "c5d4",
+   "c6d4",
+   "f6d4"
+  ]
+ },
+ {
+  "ply": 10,
+  "fen": "r1b1k1nr/pppp1ppp/2n2q2/2b5/3NP3/4B3/PPP2PPP/RN1QKB1R w KQkq - 3 6",
+  "move": "f3",
+  "expected": "c3",
+  "headline": "f3 leaves your knight hanging.",
+  "explanation": "Black attacks d4 three times. You defend it only twice, so 6...Bxd4 wins the knight. Trade everything on d4 and you end up a piece down.",
+  "refutationUci": [
+   "c5d4",
+   "e3d4",
+   "f6d4"
+  ],
+  "arrows": [
+   "c5d4",
+   "c6d4",
+   "f6d4"
+  ]
+ },
+ {
+  "ply": 10,
+  "fen": "r1b1k1nr/pppp1ppp/2n2q2/2b5/3NP3/4B3/PPP2PPP/RN1QKB1R w KQkq - 3 6",
+  "move": "b3",
+  "expected": "c3",
+  "headline": "b3 leaves your knight hanging.",
+  "explanation": "Black attacks d4 three times. You defend it only twice, so 6...Bxd4 wins the knight. Trade everything on d4 and you end up a piece down.",
+  "refutationUci": [
+   "c5d4",
+   "e3d4",
+   "f6d4"
+  ],
+  "arrows": [
+   "c5d4",
+   "c6d4",
+   "f6d4"
+  ]
+ },
+ {
+  "ply": 10,
+  "fen": "r1b1k1nr/pppp1ppp/2n2q2/2b5/3NP3/4B3/PPP2PPP/RN1QKB1R w KQkq - 3 6",
+  "move": "a3",
+  "expected": "c3",
+  "headline": "a3 leaves your knight hanging.",
+  "explanation": "Black attacks d4 three times. You defend it only twice, so 6...Bxd4 wins the knight. Trade everything on d4 and you end up a piece down.",
+  "refutationUci": [
+   "c5d4",
+   "e3d4",
+   "f6d4"
+  ],
+  "arrows": [
+   "c5d4",
+   "c6d4",
+   "f6d4"
+  ]
+ },
+ {
+  "ply": 10,
+  "fen": "r1b1k1nr/pppp1ppp/2n2q2/2b5/3NP3/4B3/PPP2PPP/RN1QKB1R w KQkq - 3 6",
+  "move": "h4",
+  "expected": "c3",
+  "headline": "h4 leaves your knight hanging.",
+  "explanation": "Black attacks d4 three times. You defend it only twice, so 6...Bxd4 wins the knight. Trade everything on d4 and you end up a piece down.",
+  "refutationUci": [
+   "c5d4",
+   "e3d4",
+   "f6d4"
+  ],
+  "arrows": [
+   "c5d4",
+   "c6d4",
+   "f6d4"
+  ]
+ },
+ {
+  "ply": 10,
+  "fen": "r1b1k1nr/pppp1ppp/2n2q2/2b5/3NP3/4B3/PPP2PPP/RN1QKB1R w KQkq - 3 6",
+  "move": "g4",
+  "expected": "c3",
+  "headline": "g4 leaves your knight hanging.",
+  "explanation": "Black attacks d4 three times. You defend it only twice, so 6...Bxd4 wins the knight.",
+  "refutationUci": [
+   "c5d4"
+  ],
+  "arrows": [
+   "c5d4",
+   "c6d4",
+   "f6d4"
+  ]
+ },
+ {
+  "ply": 10,
+  "fen": "r1b1k1nr/pppp1ppp/2n2q2/2b5/3NP3/4B3/PPP2PPP/RN1QKB1R w KQkq - 3 6",
+  "move": "f4",
+  "expected": "c3",
+  "headline": "f4 leaves your knight hanging.",
+  "explanation": "Black attacks d4 three times. You defend it only twice, so 6...Bxd4 wins the knight.",
+  "refutationUci": [
+   "c5d4"
+  ],
+  "arrows": [
+   "c5d4",
+   "c6d4",
+   "f6d4"
+  ]
+ },
+ {
+  "ply": 10,
+  "fen": "r1b1k1nr/pppp1ppp/2n2q2/2b5/3NP3/4B3/PPP2PPP/RN1QKB1R w KQkq - 3 6",
+  "move": "c4",
+  "expected": "c3",
+  "headline": "c4 leaves your knight hanging.",
+  "explanation": "Black attacks d4 three times. You defend it only twice, so 6...Bxd4 wins the knight. Trade everything on d4 and you end up a piece down.",
+  "refutationUci": [
+   "c5d4",
+   "e3d4",
+   "c6d4"
+  ],
+  "arrows": [
+   "c5d4",
+   "c6d4",
+   "f6d4"
+  ]
+ },
+ {
+  "ply": 10,
+  "fen": "r1b1k1nr/pppp1ppp/2n2q2/2b5/3NP3/4B3/PPP2PPP/RN1QKB1R w KQkq - 3 6",
+  "move": "b4",
+  "expected": "c3",
+  "headline": "b4 leaves your knight hanging.",
+  "explanation": "Black attacks d4 three times. You defend it only twice, so 6...Bxd4 wins the knight. Trade everything on d4 and you end up a piece down.",
+  "refutationUci": [
+   "c5d4",
+   "e3d4",
+   "f6d4"
+  ],
+  "arrows": [
+   "c5d4",
+   "c6d4",
+   "f6d4"
+  ]
+ },
+ {
+  "ply": 10,
+  "fen": "r1b1k1nr/pppp1ppp/2n2q2/2b5/3NP3/4B3/PPP2PPP/RN1QKB1R w KQkq - 3 6",
+  "move": "a4",
+  "expected": "c3",
+  "headline": "a4 leaves your knight hanging.",
+  "explanation": "Black attacks d4 three times. You defend it only twice, so 6...Bxd4 wins the knight. Trade everything on d4 and you end up a piece down.",
+  "refutationUci": [
+   "c5d4",
+   "e3d4",
+   "f6d4"
+  ],
+  "arrows": [
+   "c5d4",
+   "c6d4",
+   "f6d4"
+  ]
+ },
+ {
+  "ply": 12,
+  "fen": "r1b1k2r/ppppnppp/2n2q2/2b5/3NP3/2P1B3/PP3PPP/RN1QKB1R w KQkq - 1 7",
+  "move": "Ne6",
+  "expected": "Bc4",
+  "headline": "Ne6 gives away your knight.",
+  "explanation": "The pawns on d7 and f7 both guard e6. Black can even take your bishop first with 7...Bxe3, and you end up losing a piece for a pawn.",
+  "refutationUci": [
+   "c5e3"
+  ],
+  "arrows": [
+   "c5e3"
+  ]
+ },
+ {
+  "ply": 12,
+  "fen": "r1b1k2r/ppppnppp/2n2q2/2b5/3NP3/2P1B3/PP3PPP/RN1QKB1R w KQkq - 1 7",
+  "move": "Nxc6",
+  "expected": "Bc4",
+  "headline": "Nxc6 moves the knight for no reason.",
+  "explanation": "It stood well in the centre and was guarded three times. Now 7...Bxe3 trades your bishop, and 8. fxe3 leaves your pawns split.",
+  "refutationUci": [
+   "c5e3",
+   "f2e3"
+  ],
+  "arrows": [
+   "c5e3"
+  ]
+ },
+ {
+  "ply": 12,
+  "fen": "r1b1k2r/ppppnppp/2n2q2/2b5/3NP3/2P1B3/PP3PPP/RN1QKB1R w KQkq - 1 7",
+  "move": "Nf5",
+  "expected": "Bc4",
+  "headline": "Nf5 moves the knight for no reason.",
+  "explanation": "It stood well in the centre and was guarded three times. Moving it again gives Black time for 7...d6.",
+  "refutationUci": [
+   "d7d6"
+  ],
+  "arrows": []
+ },
+ {
+  "ply": 12,
+  "fen": "r1b1k2r/ppppnppp/2n2q2/2b5/3NP3/2P1B3/PP3PPP/RN1QKB1R w KQkq - 1 7",
+  "move": "Nb5",
+  "expected": "Bc4",
+  "headline": "Nb5 moves the knight for no reason.",
+  "explanation": "It stood well in the centre and was guarded three times. Now 7...Bxe3 trades your bishop, and 8. fxe3 leaves your pawns split.",
+  "refutationUci": [
+   "c5e3",
+   "f2e3"
+  ],
+  "arrows": [
+   "c5e3"
+  ]
+ },
+ {
+  "ply": 12,
+  "fen": "r1b1k2r/ppppnppp/2n2q2/2b5/3NP3/2P1B3/PP3PPP/RN1QKB1R w KQkq - 1 7",
+  "move": "Nf3",
+  "expected": "Bc4",
+  "headline": "Nf3 moves the knight for no reason.",
+  "explanation": "It stood well in the centre and was guarded three times. Now 7...Bxe3 trades your bishop, and 8. fxe3 leaves your pawns split.",
+  "refutationUci": [
+   "c5e3",
+   "f2e3"
+  ],
+  "arrows": [
+   "c5e3"
+  ]
+ },
+ {
+  "ply": 12,
+  "fen": "r1b1k2r/ppppnppp/2n2q2/2b5/3NP3/2P1B3/PP3PPP/RN1QKB1R w KQkq - 1 7",
+  "move": "Nb3",
+  "expected": "Bc4",
+  "headline": "Nb3 moves the knight for no reason.",
+  "explanation": "It stood well in the centre and was guarded three times. Now 7...Bxe3 trades your bishop, and 8. fxe3 leaves your pawns split.",
+  "refutationUci": [
+   "c5e3",
+   "f2e3"
+  ],
+  "arrows": [
+   "c5e3"
+  ]
+ },
+ {
+  "ply": 12,
+  "fen": "r1b1k2r/ppppnppp/2n2q2/2b5/3NP3/2P1B3/PP3PPP/RN1QKB1R w KQkq - 1 7",
+  "move": "Ne2",
+  "expected": "Bc4",
+  "headline": "Ne2 moves the knight for no reason.",
+  "explanation": "It stood well in the centre and was guarded three times. Now 7...Bxe3 trades your bishop, and 8. fxe3 leaves your pawns split.",
+  "refutationUci": [
+   "c5e3",
+   "f2e3"
+  ],
+  "arrows": [
+   "c5e3"
+  ]
+ },
+ {
+  "ply": 12,
+  "fen": "r1b1k2r/ppppnppp/2n2q2/2b5/3NP3/2P1B3/PP3PPP/RN1QKB1R w KQkq - 1 7",
+  "move": "Nc2",
+  "expected": "Bc4",
+  "headline": "Nc2 moves the knight for no reason.",
+  "explanation": "It stood well in the centre and was guarded three times. Moving it again gives Black time for 7...d6.",
+  "refutationUci": [
+   "d7d6"
+  ],
+  "arrows": []
+ },
+ {
+  "ply": 12,
+  "fen": "r1b1k2r/ppppnppp/2n2q2/2b5/3NP3/2P1B3/PP3PPP/RN1QKB1R w KQkq - 1 7",
+  "move": "Bh6",
+  "expected": "Bc4",
+  "headline": "Bh6 gives away your bishop.",
+  "explanation": "Black's queen on f6 simply takes it with 7...Qxh6. You get nothing for it.",
+  "refutationUci": [
+   "f6h6"
+  ],
+  "arrows": [
+   "f6h6"
+  ]
+ },
+ {
+  "ply": 12,
+  "fen": "r1b1k2r/ppppnppp/2n2q2/2b5/3NP3/2P1B3/PP3PPP/RN1QKB1R w KQkq - 1 7",
+  "move": "Bg5",
+  "expected": "Bc4",
+  "headline": "Bg5 gives away your bishop.",
+  "explanation": "Black's queen on f6 simply takes it with 7...Qxg5. You get nothing for it.",
+  "refutationUci": [
+   "f6g5"
+  ],
+  "arrows": [
+   "f6g5"
+  ]
+ },
+ {
+  "ply": 12,
+  "fen": "r1b1k2r/ppppnppp/2n2q2/2b5/3NP3/2P1B3/PP3PPP/RN1QKB1R w KQkq - 1 7",
+  "move": "Bf4",
+  "expected": "Bc4",
+  "headline": "Bf4 gives away your bishop.",
+  "explanation": "Black's queen on f6 simply takes it with 7...Qxf4. You get nothing for it.",
+  "refutationUci": [
+   "f6f4"
+  ],
+  "arrows": [
+   "f6f4"
+  ]
+ },
+ {
+  "ply": 12,
+  "fen": "r1b1k2r/ppppnppp/2n2q2/2b5/3NP3/2P1B3/PP3PPP/RN1QKB1R w KQkq - 1 7",
+  "move": "Bd2",
+  "expected": "Bc4",
+  "headline": "Bd2 takes a defender off d4.",
+  "explanation": "Black wins a pawn with 7...Nxd4 8. cxd4 Bxd4. That bishop then hits both b2 and f2.",
+  "refutationUci": [
+   "c6d4",
+   "c3d4",
+   "c5d4"
+  ],
+  "arrows": [
+   "c6d4"
+  ]
+ },
+ {
+  "ply": 12,
+  "fen": "r1b1k2r/ppppnppp/2n2q2/2b5/3NP3/2P1B3/PP3PPP/RN1QKB1R w KQkq - 1 7",
+  "move": "Bc1",
+  "expected": "Bc4",
+  "headline": "Bc1 costs you a pawn.",
+  "explanation": "It takes a defender off d4. Black attacks that square three times and you now guard it twice. The trades start with 7...Nxd4 and Black ends up a pawn ahead.",
+  "refutationUci": [
+   "c6d4",
+   "c3d4",
+   "c5d4"
+  ],
+  "arrows": [
+   "c5d4",
+   "c6d4",
+   "f6d4"
+  ]
+ },
+ {
+  "ply": 12,
+  "fen": "r1b1k2r/ppppnppp/2n2q2/2b5/3NP3/2P1B3/PP3PPP/RN1QKB1R w KQkq - 1 7",
+  "move": "Rg1",
+  "expected": "Bc4",
+  "headline": "Rg1 is too slow.",
+  "explanation": "Your knight is well guarded, so nothing drops. But you still need to develop and castle, and 7...d5 gives Black time to catch up. You also can't castle on that side any more.",
+  "refutationUci": [
+   "d7d5"
+  ],
+  "arrows": []
+ },
+ {
+  "ply": 12,
+  "fen": "r1b1k2r/ppppnppp/2n2q2/2b5/3NP3/2P1B3/PP3PPP/RN1QKB1R w KQkq - 1 7",
+  "move": "Ba6",
+  "expected": "Bc4",
+  "headline": "Ba6 gives away your bishop.",
+  "explanation": "Black's pawn on b7 simply takes it with 7...bxa6. You get nothing for it.",
+  "refutationUci": [
+   "b7a6"
+  ],
+  "arrows": [
+   "b7a6"
+  ]
+ },
+ {
+  "ply": 12,
+  "fen": "r1b1k2r/ppppnppp/2n2q2/2b5/3NP3/2P1B3/PP3PPP/RN1QKB1R w KQkq - 1 7",
+  "move": "Bb5",
+  "expected": "Bc4",
+  "headline": "Bb5 is a good move, but not this line.",
+  "explanation": "It's a good square, and it pressures the knight on c6. This line points the bishop at Black's king instead.",
+  "refutationUci": [],
+  "arrows": []
+ },
+ {
+  "ply": 12,
+  "fen": "r1b1k2r/ppppnppp/2n2q2/2b5/3NP3/2P1B3/PP3PPP/RN1QKB1R w KQkq - 1 7",
+  "move": "Bd3",
+  "expected": "Bc4",
+  "headline": "Bd3 costs you a pawn.",
+  "explanation": "It takes a defender off d4. Black attacks that square three times and you now guard it twice. The trades start with 7...Nxd4 and Black ends up a pawn ahead.",
+  "refutationUci": [
+   "c6d4",
+   "c3d4",
+   "c5d4",
+   "e3d4",
+   "f6d4"
+  ],
+  "arrows": [
+   "c5d4",
+   "c6d4",
+   "f6d4"
+  ]
+ },
+ {
+  "ply": 12,
+  "fen": "r1b1k2r/ppppnppp/2n2q2/2b5/3NP3/2P1B3/PP3PPP/RN1QKB1R w KQkq - 1 7",
+  "move": "Be2",
+  "expected": "Bc4",
+  "headline": "Be2 is playable, but not this line.",
+  "explanation": "Your knight is guarded three times, so you have time. This line uses it to develop your last bishop to a more active square.",
+  "refutationUci": [],
+  "arrows": []
+ },
+ {
+  "ply": 12,
+  "fen": "r1b1k2r/ppppnppp/2n2q2/2b5/3NP3/2P1B3/PP3PPP/RN1QKB1R w KQkq - 1 7",
+  "move": "Ke2",
+  "expected": "Bc4",
+  "headline": "Ke2 gives up castling.",
+  "explanation": "Once the king moves you can't castle, and yours is stuck in the middle while the centre is open. Black continues 7...d5.",
+  "refutationUci": [
+   "d7d5"
+  ],
+  "arrows": []
+ },
+ {
+  "ply": 12,
+  "fen": "r1b1k2r/ppppnppp/2n2q2/2b5/3NP3/2P1B3/PP3PPP/RN1QKB1R w KQkq - 1 7",
+  "move": "Kd2",
+  "expected": "Bc4",
+  "headline": "Kd2 costs you a pawn.",
+  "explanation": "It takes a defender off d4. Black attacks that square three times and you now guard it twice. The trades start with 7...Nxd4 and Black ends up a pawn ahead.",
+  "refutationUci": [
+   "c6d4",
+   "c3d4",
+   "c5d4"
+  ],
+  "arrows": [
+   "c5d4",
+   "c6d4",
+   "f6d4"
+  ]
+ },
+ {
+  "ply": 12,
+  "fen": "r1b1k2r/ppppnppp/2n2q2/2b5/3NP3/2P1B3/PP3PPP/RN1QKB1R w KQkq - 1 7",
+  "move": "Qh5",
+  "expected": "Bc4",
+  "headline": "Qh5 costs you a pawn.",
+  "explanation": "It takes a defender off d4. Black attacks that square three times and you now guard it twice. The trades start with 7...Nxd4 and Black ends up a pawn ahead.",
+  "refutationUci": [
+   "c6d4",
+   "c3d4",
+   "c5d4",
+   "e3d4",
+   "f6d4"
+  ],
+  "arrows": [
+   "c5d4",
+   "c6d4",
+   "f6d4"
+  ]
+ },
+ {
+  "ply": 12,
+  "fen": "r1b1k2r/ppppnppp/2n2q2/2b5/3NP3/2P1B3/PP3PPP/RN1QKB1R w KQkq - 1 7",
+  "move": "Qg4",
+  "expected": "Bc4",
+  "headline": "Qg4 walks into an attack.",
+  "explanation": "Black plays 7...d5. That opens the bishop on c8, which hits your queen, and it attacks e4 too.",
+  "refutationUci": [
+   "d7d5"
+  ],
+  "arrows": []
+ },
+ {
+  "ply": 12,
+  "fen": "r1b1k2r/ppppnppp/2n2q2/2b5/3NP3/2P1B3/PP3PPP/RN1QKB1R w KQkq - 1 7",
+  "move": "Qa4",
+  "expected": "Bc4",
+  "headline": "Qa4 is playable, but slow.",
+  "explanation": "Your knight is well guarded, so nothing drops. But you still need to develop and castle, and 7...d6 gives Black time to catch up.",
+  "refutationUci": [
+   "d7d6"
+  ],
+  "arrows": []
+ },
+ {
+  "ply": 12,
+  "fen": "r1b1k2r/ppppnppp/2n2q2/2b5/3NP3/2P1B3/PP3PPP/RN1QKB1R w KQkq - 1 7",
+  "move": "Qf3",
+  "expected": "Bc4",
+  "headline": "Qf3 leads to a messy trade.",
+  "explanation": "It offers a queen swap but unguards d4. After 7...Nxd4 8. Qxf6 Nc2+ your king has to move, so you give up castling just to stay level.",
+  "refutationUci": [
+   "c6d4",
+   "f3f6",
+   "d4c2"
+  ],
+  "arrows": [
+   "c6d4"
+  ]
+ },
+ {
+  "ply": 12,
+  "fen": "r1b1k2r/ppppnppp/2n2q2/2b5/3NP3/2P1B3/PP3PPP/RN1QKB1R w KQkq - 1 7",
+  "move": "Qd3",
+  "expected": "Bc4",
+  "headline": "Qd3 is playable, but slow.",
+  "explanation": "Your knight is well guarded, so nothing drops. But you still need to develop and castle, and 7...Ne5 gives Black time to catch up.",
+  "refutationUci": [
+   "c6e5"
+  ],
+  "arrows": []
+ },
+ {
+  "ply": 12,
+  "fen": "r1b1k2r/ppppnppp/2n2q2/2b5/3NP3/2P1B3/PP3PPP/RN1QKB1R w KQkq - 1 7",
+  "move": "Qb3",
+  "expected": "Bc4",
+  "headline": "Qb3 is too slow.",
+  "explanation": "Your knight is well guarded, so nothing drops. But you still need to develop and castle, and 7...d6 gives Black time to catch up.",
+  "refutationUci": [
+   "d7d6"
+  ],
+  "arrows": []
+ },
+ {
+  "ply": 12,
+  "fen": "r1b1k2r/ppppnppp/2n2q2/2b5/3NP3/2P1B3/PP3PPP/RN1QKB1R w KQkq - 1 7",
+  "move": "Qe2",
+  "expected": "Bc4",
+  "headline": "Qe2 costs you a pawn.",
+  "explanation": "It takes a defender off d4. Black attacks that square three times and you now guard it twice. The trades start with 7...Nxd4 and Black ends up a pawn ahead.",
+  "refutationUci": [
+   "c6d4",
+   "e3d4",
+   "c5d4",
+   "c3d4",
+   "f6d4"
+  ],
+  "arrows": [
+   "c5d4",
+   "c6d4",
+   "f6d4"
+  ]
+ },
+ {
+  "ply": 12,
+  "fen": "r1b1k2r/ppppnppp/2n2q2/2b5/3NP3/2P1B3/PP3PPP/RN1QKB1R w KQkq - 1 7",
+  "move": "Qd2",
+  "expected": "Bc4",
+  "headline": "Qd2 is playable, but not this line.",
+  "explanation": "Your knight is guarded three times, so you have time. This line uses it to finish developing first.",
+  "refutationUci": [],
+  "arrows": []
+ },
+ {
+  "ply": 12,
+  "fen": "r1b1k2r/ppppnppp/2n2q2/2b5/3NP3/2P1B3/PP3PPP/RN1QKB1R w KQkq - 1 7",
+  "move": "Qc2",
+  "expected": "Bc4",
+  "headline": "Qc2 costs you a pawn.",
+  "explanation": "It takes a defender off d4. Black attacks that square three times and you now guard it twice. The trades start with 7...Nxd4 and Black ends up a pawn ahead.",
+  "refutationUci": [
+   "c6d4",
+   "c3d4",
+   "c5d4",
+   "e3d4",
+   "f6d4"
+  ],
+  "arrows": [
+   "c5d4",
+   "c6d4",
+   "f6d4"
+  ]
+ },
+ {
+  "ply": 12,
+  "fen": "r1b1k2r/ppppnppp/2n2q2/2b5/3NP3/2P1B3/PP3PPP/RN1QKB1R w KQkq - 1 7",
+  "move": "Qc1",
+  "expected": "Bc4",
+  "headline": "Qc1 costs you a pawn.",
+  "explanation": "It takes a defender off d4. Black attacks that square three times and you now guard it twice. The trades start with 7...Nxd4 and Black ends up a pawn ahead.",
+  "refutationUci": [
+   "c6d4",
+   "c3d4",
+   "c5d4"
+  ],
+  "arrows": [
+   "c5d4",
+   "c6d4",
+   "f6d4"
+  ]
+ },
+ {
+  "ply": 12,
+  "fen": "r1b1k2r/ppppnppp/2n2q2/2b5/3NP3/2P1B3/PP3PPP/RN1QKB1R w KQkq - 1 7",
+  "move": "Na3",
+  "expected": "Bc4",
+  "headline": "Na3 is playable, but not this line.",
+  "explanation": "Your knight is guarded three times, so you have time. This line uses it to finish developing first.",
+  "refutationUci": [],
+  "arrows": []
+ },
+ {
+  "ply": 12,
+  "fen": "r1b1k2r/ppppnppp/2n2q2/2b5/3NP3/2P1B3/PP3PPP/RN1QKB1R w KQkq - 1 7",
+  "move": "Nd2",
+  "expected": "Bc4",
+  "headline": "Nd2 costs you a pawn.",
+  "explanation": "It takes a defender off d4. Black attacks that square three times and you now guard it twice. The trades start with 7...Nxd4 and Black ends up a pawn ahead.",
+  "refutationUci": [
+   "c6d4",
+   "e3d4",
+   "c5d4",
+   "c3d4",
+   "f6d4"
+  ],
+  "arrows": [
+   "c5d4",
+   "c6d4",
+   "f6d4"
+  ]
+ },
+ {
+  "ply": 12,
+  "fen": "r1b1k2r/ppppnppp/2n2q2/2b5/3NP3/2P1B3/PP3PPP/RN1QKB1R w KQkq - 1 7",
+  "move": "e5",
+  "expected": "Bc4",
+  "headline": "e5 gives away a pawn.",
+  "explanation": "Black's knight on c6 simply takes it with 7...Nxe5. You get nothing for it.",
+  "refutationUci": [
+   "c6e5"
+  ],
+  "arrows": [
+   "c6e5"
+  ]
+ },
+ {
+  "ply": 12,
+  "fen": "r1b1k2r/ppppnppp/2n2q2/2b5/3NP3/2P1B3/PP3PPP/RN1QKB1R w KQkq - 1 7",
+  "move": "c4",
+  "expected": "Bc4",
+  "headline": "c4 leaves your knight hanging.",
+  "explanation": "Black attacks d4 three times. You defend it only twice, so 7...Bxd4 wins the knight. Trade everything on d4 and you end up a piece down.",
+  "refutationUci": [
+   "c5d4",
+   "e3d4",
+   "c6d4"
+  ],
+  "arrows": [
+   "c5d4",
+   "c6d4",
+   "f6d4"
+  ]
+ },
+ {
+  "ply": 12,
+  "fen": "r1b1k2r/ppppnppp/2n2q2/2b5/3NP3/2P1B3/PP3PPP/RN1QKB1R w KQkq - 1 7",
+  "move": "h3",
+  "expected": "Bc4",
+  "headline": "h3 is too slow.",
+  "explanation": "Your knight is well guarded, so nothing drops. But you still need to develop and castle, and 7...d5 gives Black time to catch up.",
+  "refutationUci": [
+   "d7d5"
+  ],
+  "arrows": []
+ },
+ {
+  "ply": 12,
+  "fen": "r1b1k2r/ppppnppp/2n2q2/2b5/3NP3/2P1B3/PP3PPP/RN1QKB1R w KQkq - 1 7",
+  "move": "g3",
+  "expected": "Bc4",
+  "headline": "g3 is playable, but not this line.",
+  "explanation": "Your knight is guarded three times, so you have time. This line uses it to finish developing first.",
+  "refutationUci": [],
+  "arrows": []
+ },
+ {
+  "ply": 12,
+  "fen": "r1b1k2r/ppppnppp/2n2q2/2b5/3NP3/2P1B3/PP3PPP/RN1QKB1R w KQkq - 1 7",
+  "move": "f3",
+  "expected": "Bc4",
+  "headline": "f3 is too slow.",
+  "explanation": "Your knight is well guarded, so nothing drops. But you still need to develop and castle, and 7...d5 gives Black time to catch up.",
+  "refutationUci": [
+   "d7d5"
+  ],
+  "arrows": []
+ },
+ {
+  "ply": 12,
+  "fen": "r1b1k2r/ppppnppp/2n2q2/2b5/3NP3/2P1B3/PP3PPP/RN1QKB1R w KQkq - 1 7",
+  "move": "b3",
+  "expected": "Bc4",
+  "headline": "b3 is too slow.",
+  "explanation": "Your knight is well guarded, so nothing drops. But you still need to develop and castle, and 7...d5 gives Black time to catch up.",
+  "refutationUci": [
+   "d7d5"
+  ],
+  "arrows": []
+ },
+ {
+  "ply": 12,
+  "fen": "r1b1k2r/ppppnppp/2n2q2/2b5/3NP3/2P1B3/PP3PPP/RN1QKB1R w KQkq - 1 7",
+  "move": "a3",
+  "expected": "Bc4",
+  "headline": "a3 is too slow.",
+  "explanation": "Your knight is well guarded, so nothing drops. But you still need to develop and castle, and 7...d5 gives Black time to catch up.",
+  "refutationUci": [
+   "d7d5"
+  ],
+  "arrows": []
+ },
+ {
+  "ply": 12,
+  "fen": "r1b1k2r/ppppnppp/2n2q2/2b5/3NP3/2P1B3/PP3PPP/RN1QKB1R w KQkq - 1 7",
+  "move": "h4",
+  "expected": "Bc4",
+  "headline": "h4 is too slow.",
+  "explanation": "Your knight is well guarded, so nothing drops. But you still need to develop and castle, and 7...d5 gives Black time to catch up.",
+  "refutationUci": [
+   "d7d5"
+  ],
+  "arrows": []
+ },
+ {
+  "ply": 12,
+  "fen": "r1b1k2r/ppppnppp/2n2q2/2b5/3NP3/2P1B3/PP3PPP/RN1QKB1R w KQkq - 1 7",
+  "move": "g4",
+  "expected": "Bc4",
+  "headline": "g4 loosens your own king.",
+  "explanation": "It weakens the side where you want to castle. Black hits back in the centre with 7...d5.",
+  "refutationUci": [
+   "d7d5"
+  ],
+  "arrows": []
+ },
+ {
+  "ply": 12,
+  "fen": "r1b1k2r/ppppnppp/2n2q2/2b5/3NP3/2P1B3/PP3PPP/RN1QKB1R w KQkq - 1 7",
+  "move": "f4",
+  "expected": "Bc4",
+  "headline": "f4 is playable, but slow.",
+  "explanation": "Your knight is well guarded, so nothing drops. But you still need to develop and castle, and 7...Bb6 gives Black time to catch up.",
+  "refutationUci": [
+   "c5b6"
+  ],
+  "arrows": []
+ },
+ {
+  "ply": 12,
+  "fen": "r1b1k2r/ppppnppp/2n2q2/2b5/3NP3/2P1B3/PP3PPP/RN1QKB1R w KQkq - 1 7",
+  "move": "b4",
+  "expected": "Bc4",
+  "headline": "b4 is too slow.",
+  "explanation": "Your knight is well guarded, so nothing drops. But you still need to develop and castle, and 7...Bb6 gives Black time to catch up.",
+  "refutationUci": [
+   "c5b6"
+  ],
+  "arrows": []
+ },
+ {
+  "ply": 12,
+  "fen": "r1b1k2r/ppppnppp/2n2q2/2b5/3NP3/2P1B3/PP3PPP/RN1QKB1R w KQkq - 1 7",
+  "move": "a4",
+  "expected": "Bc4",
+  "headline": "a4 is too slow.",
+  "explanation": "Your knight is well guarded, so nothing drops. But you still need to develop and castle, and 7...d5 gives Black time to catch up.",
+  "refutationUci": [
+   "d7d5"
+  ],
+  "arrows": []
+ }
+]

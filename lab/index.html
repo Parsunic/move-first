@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Move First lab</title>
+<meta name="claude:search" content="A design lab for a chess opening trainer called Move First. Compare six animated logos, five loading screens, four mascots and nine chess piece sets, and see each one live in a phone preview of the app. Like the ones you want and copy the list. Dark page with green and cream chessboard colours.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="brand.css">
+<style>
+:root{color-scheme:dark;--bg:#2B2926;--up:#403D39;--ink:#F5F4F0;--mut:#BAB7AF;--l:#ECECD4;--d:#76975A;--hl:#F5F38B;--hd:#BDCB4E;--bad:#F3A088}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 'Schibsted Grotesk',system-ui,sans-serif;overflow-x:clip;padding-bottom:96px}
+svg text{font-family:inherit}
+section{padding:clamp(36px,5vw,72px) max(5vw,16px)}section>*{max-width:1240px;margin-inline:auto}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(36px,5vw,52px);line-height:1.05;letter-spacing:-.03em}h2{font-size:clamp(28px,3.4vw,36px);line-height:1.1;letter-spacing:-.02em}h3{font-size:20px;line-height:1.25}
+p{color:var(--mut);max-width:62ch;text-wrap:pretty}h2+p{margin-top:10px}
+button{font:inherit;font-weight:600;font-size:16px;color:var(--ink);background:var(--up);border:0;border-radius:10px;min-height:44px;padding:0 16px;cursor:pointer;touch-action:manipulation}
+button:hover{background:#4d4944}button:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--hl);outline-offset:2px}
+.like{flex:none;display:inline-flex;align-items:center;gap:8px}.like::before{content:"";width:12px;height:12px;border:2px solid;border-radius:3px}
+.like[aria-pressed=true]{background:var(--hl);color:#2B2926}.like[aria-pressed=true]::before{background:#2B2926}
+.seg{display:inline-flex;flex-wrap:wrap;gap:4px;background:#211F1D;border-radius:10px;padding:4px}.seg button{background:none;color:var(--mut);border-radius:7px;padding:0 13px;font-size:15px}.seg button[aria-pressed=true]{background:#4A4742;color:var(--ink)}
+.head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:28px}
+.foot{display:flex;gap:14px;align-items:start;justify-content:space-between}.foot p{font-size:15px;margin-top:4px}
+.pick{color:var(--hd);font-size:15px;font-weight:600}
+
+#top{padding-top:clamp(28px,4vw,56px)}#top>div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px clamp(32px,7vw,110px);align-items:center}
+#top .txt>p{margin:16px 0 28px;font-size:18px}.ctl{display:grid;gap:18px}.ctl>div>span{display:block;font-size:15px;color:var(--mut);margin-bottom:6px}
+#note{margin-top:20px;font-size:15px;min-height:3em}
+.stage{width:var(--w,390px);height:calc(var(--h,844px)*1)}
+.phone{width:var(--w);height:var(--h);background:var(--bg);border-radius:34px;overflow:hidden;box-shadow:0 0 0 9px #161513,0 0 0 11px #55514b,0 30px 60px #0007;display:flex;flex-direction:column;position:relative;transform-origin:0 0;transform:scale(var(--k,1));font-size:16px;line-height:1.45}
+.bar{height:60px;flex:none;display:flex;align-items:center;gap:4px;padding:0 12px 0 8px}.bar svg.back{width:44px;height:44px;padding:11px}.bar b{font-size:17px;font-weight:600;flex:1}.bar .masc{width:46px;height:47px}
+.board{position:relative;width:100%;aspect-ratio:1;overflow:hidden;flex:none;user-select:none}.sq{position:absolute;width:12.5%;height:12.5%;font-size:11px;font-weight:700;line-height:1}.sq i,.sq em{position:absolute;font-style:normal}.sq i{left:2px;top:3px}.sq em{right:2px;bottom:2px}
+.pc{position:absolute;left:0;top:0;width:12.5%;height:12.5%;transition:transform .2s ease-out}.pc svg{display:block;width:100%;height:100%}.board>svg.ar{position:absolute;inset:0;pointer-events:none}
+.pan{flex:1;padding:18px 24px 28px;display:flex;flex-direction:column}
+.ml{display:flex;flex-wrap:wrap;column-gap:10px;font-size:19px;line-height:1.62;color:var(--mut)}.ml span{white-space:nowrap}.ml b{color:var(--ink);font-weight:600}.ml u{text-decoration:none;display:inline-block;min-width:52px;border-bottom:2px solid var(--ink);line-height:1.35;color:var(--ink);font-weight:600}.ml u.x{color:var(--bad);border-color:var(--bad);text-decoration:line-through}
+.say{margin-top:14px;display:flex;gap:12px}.say>div{flex:1}.say h4{margin:0;font-size:22px;line-height:1.25;letter-spacing:-.01em;text-wrap:balance}.say p{font-size:16px;line-height:1.45;margin-top:5px}.say .masc{width:74px;height:76px;flex:none}
+.btns{margin-top:auto;display:flex;gap:10px}.btns button{flex:1;height:52px;padding:0}.btns .hot{background:var(--ink);color:var(--bg)}
+.short .bar{height:48px}.short .pan{padding:8px 18px 12px}.short .ml{font-size:16px;line-height:1.5}.short .say{margin-top:6px}.short .say h4{font-size:19px}.short .say p{font-size:14.5px;line-height:1.35;margin-top:2px}.short .btns button{height:46px}
+.home .logo{font-size:30px}.home .top{padding:22px 24px 16px;height:78px}.crop{overflow:hidden;aspect-ratio:8/5;flex:none}.crop .board{margin-top:-25%}.row{display:flex;justify-content:space-between;align-items:baseline;padding:14px 24px 0}.row b{font-size:20px;font-weight:600}.row span{color:var(--mut)}
+.greet{flex:1;display:flex;align-items:center;gap:16px;padding:0 24px}.greet .masc{width:112px;height:114px;flex:none}.greet p{color:var(--ink);font-size:18px;line-height:1.35}.short .greet .masc{width:84px;height:86px}
+
+#logos .g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 20px}
+.plate{height:210px;border-radius:14px;display:grid;place-items:center;width:100%;padding:0;margin-bottom:10px;background:#211F1D;font-weight:500}.plate:hover{background:#211F1D}
+[data-ground=cream] .plate{background:var(--l);color:#2B2926}[data-ground=green] .plate{background:#5c7a44}
+.plate .logo{font-size:clamp(34px,3.7vw,46px)}.sizes{display:flex;align-items:center;gap:12px;margin-bottom:12px;color:var(--ink)}.sizes .mark{overflow:visible}.sizes span{color:var(--mut);font-size:14px;margin-left:auto}
+
+#loads{background:#211F1D}.reel{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(212px,1fr);gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 6px 12px}.reel>div{scroll-snap-align:start}
+.scr{height:380px;border-radius:24px;background:var(--bg);overflow:hidden;position:relative;display:grid;place-items:center;margin-bottom:14px;box-shadow:0 0 0 5px #161513}
+.scr .cap{position:absolute;bottom:26px;left:0;right:0;display:grid;place-items:center}.cap .logo{font-size:21px}
+.lane{position:absolute;inset:0;display:grid;place-items:center}.lane .run{position:absolute;left:50%;top:0;width:192px;margin-left:-96px;transition:transform .42s cubic-bezier(.4,0,.2,1)}.lane .run div{display:grid;grid-template-columns:repeat(3,64px)}.lane .run i{height:64px;transition:background .3s}.lane .who{position:absolute;top:128px;left:50%;margin-left:-32px;width:64px;height:64px}
+.fade{position:absolute;inset:0;background:linear-gradient(var(--bg) 4%,transparent 30% 55%,var(--bg) 80%)}
+.ring{position:relative;width:168px;height:168px;margin-top:-50px;border-radius:6px;overflow:hidden}.ring i{position:absolute;width:56px;height:56px;transition:background .5s}.ring .who{position:absolute;width:56px;height:56px;transition:transform .34s cubic-bezier(.4,0,.2,1)}
+.type{width:176px;margin-top:-70px;min-height:120px;align-content:start}
+.setup{width:200px;margin-top:-50px}.setup .pc{transition:transform .32s cubic-bezier(.3,0,.3,1.25),opacity .2s}
+.walk{width:100%;height:120px;position:relative;margin-top:-30px}.walk .strip{position:absolute;bottom:0;left:50%;margin-left:-112px;display:flex}.walk .strip i{width:56px;height:22px;transition:background .4s}.walk .masc{position:absolute;bottom:14px;left:50%;margin-left:-112px;width:56px;transition:transform .4s cubic-bezier(.4,0,.2,1)}
+.j{animation:jump .42s ease}@keyframes jump{45%{translate:0 -16px}}
+
+#loads .foot{display:block}#loads .foot .like{margin-top:12px}
+#masc{background:var(--l);color:#2B2926}#masc p{color:#55514a}#masc .pick{color:#48662e}#masc .g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px 24px;align-items:start}.fig{height:236px;display:grid;place-items:end center;margin-bottom:12px}.fig .masc{width:100%;max-width:200px;height:220px}
+#masc .foot{display:block}#masc .foot .like{margin-top:12px;color:#F5F4F0}#masc .like[aria-pressed=true]{color:#2B2926;box-shadow:0 0 0 2px #2B2926}
+
+#sets .g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 20px}.tray{display:grid;grid-template-columns:repeat(6,1fr);width:100%;padding:0;border-radius:6px;overflow:hidden;margin-bottom:12px;background:none}.tray>i{aspect-ratio:1;display:block}.tray svg{display:block;width:100%;height:100%}.on .tray{box-shadow:0 0 0 4px var(--hl)}
+
+#tray{position:fixed;inset:auto 0 0;z-index:9;background:#161513;padding:10px max(16px,5vw) calc(10px + env(safe-area-inset-bottom,0px));display:flex;gap:14px;align-items:center;justify-content:space-between}#tray p{font-size:15px;line-height:1.3;color:var(--ink);max-width:none;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}#tray button{flex:none;background:var(--ink);color:var(--bg)}#tray div{display:flex;gap:8px;flex:none}#tray #see{background:var(--up);color:var(--ink)}#tray button:disabled{opacity:.4;cursor:default}
+@media(max-width:1000px){#logos .g,#sets .g,#masc .g{grid-template-columns:repeat(2,minmax(0,1fr))}#top>div{grid-template-columns:minmax(0,1fr)}.stage{margin-inline:auto}}
+@media(max-width:620px){#logos .g,#sets .g{grid-template-columns:minmax(0,1fr)}.plate{height:180px}.plate .logo{font-size:42px}.fig{height:180px}.fig .masc{height:165px}.reel{grid-auto-columns:min(236px,72vw)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<section id="top"><div>
+  <div class="txt">
+    <h1>Move First lab</h1>
+    <p>Everything here is live. Tap a logo, mascot or piece set below and this phone changes to match. Like as many as you want, then copy your picks from the bar at the bottom and paste them in our chat.</p>
+    <div class="ctl">
+      <div><span>Screen</span><div class="seg" id="cScreen"></div></div>
+      <div><span>Mascot goes</span><div class="seg" id="cPlace"></div></div>
+      <div><span>Phone size</span><div class="seg" id="cSize"></div></div>
+    </div>
+    <p id="note" aria-live="polite"></p>
+  </div>
+  <div class="stage" id="stage"><div class="phone" id="phone"></div></div>
+</div></section>
+
+<section id="logos">
+  <div class="head"><div><h2>Logo and name</h2><p>Hover, or tap on a phone, to play each animation. I left out a green pawn and a lone knight, because Chess.com and Lichess already own those.</p></div><div class="seg" id="cGround"></div></div>
+  <div class="g"></div>
+</section>
+
+<section id="loads">
+  <div class="head"><div><h2>Loading screens</h2><p>The app should open in under a second, so each of these also looks right when it is cut short. They use the logo and pieces you have selected.</p></div></div>
+  <div class="reel" tabindex="0" aria-label="Loading screens"></div>
+</section>
+
+<section id="masc">
+  <div class="head"><div><h2>Mascot</h2><p>One of these explains your moves, and later speaks for the AI. Tap a character to put it in the phone. Its eyes follow the square being discussed.</p></div><div class="seg" id="cMood"></div></div>
+  <div class="g"></div>
+</section>
+
+<section id="sets">
+  <div class="head"><div><h2>Pieces</h2><p>Nine new sets, all drawn from scratch for this app, so there are no licence strings. Tap one to load it on the phone board, where size matters most.</p></div></div>
+  <div class="g"></div>
+</section>
+
+<div id="tray"><p id="picks" aria-live="polite"></p><div><button id="see" type="button">See phone</button><button id="copy" type="button">Copy picks</button></div></div>
+
+<script src="pieces.js"></script>
+<script src="brand.js"></script>
+<script>
+{
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const still = matchMedia('(prefers-reduced-motion:reduce)').matches;
+const mine = { logo: 'blank', load: 'ring', mascot: 'pip', pieces: 'club' };
+const st = { logo: 'blank', mascot: 'pip', pieces: 'club', screen: 'wrong', place: 'header', size: 'tall', mood: 'idle', ground: 'dark', likes: [] };
+try { Object.assign(st, JSON.parse(localStorage.getItem('mf-lab') || '{}')); } catch {}
+const LOADS = {
+  ring: { name: 'Knight’s circuit', note: 'A knight visits all eight outer squares and arrives back where it began. Loops cleanly.' },
+  push: { name: 'Pawn push', note: 'The board slides past as the pawn keeps stepping forward.' },
+  type: { name: 'Move line', note: 'The Scotch writes itself, ending on your blank.' },
+  setup: { name: 'Setting up', note: 'Your pieces drop into place, and the app opens on that same board.' },
+  walk: { name: 'Mascot hop', note: 'Your mascot hops along the rank and back.' },
+};
+const NAMES = { logo: Object.fromEntries(Object.entries(Brand.logos).map(([k, v]) => [k, v.name])), load: Object.fromEntries(Object.entries(LOADS).map(([k, v]) => [k, v.name])), mascot: Object.fromEntries(Object.entries(Brand.mascots).map(([k, v]) => [k, v.name])), pieces: Object.fromEntries(Object.entries(PieceSets.sets).map(([k, v]) => [k, v.name])) };
+if (!NAMES.logo[st.logo]) st.logo = 'blank'; if (!NAMES.mascot[st.mascot]) st.mascot = 'pip'; if (!NAMES.pieces[st.pieces]) st.pieces = 'club';
+st.likes = (st.likes || []).filter((x) => { const [k, v] = x.split(':'); return NAMES[k]?.[v]; });
+const save = () => { try { localStorage.setItem('mf-lab', JSON.stringify(st)); } catch {} };
+const likeBtn = (k, v) => `<button type="button" class="like" data-like="${k}:${v}" aria-pressed="false" aria-label="Like ${NAMES[k][v]}">Like</button>`;
+const tag = (k, v) => mine[k] === v ? '<span class="pick">My recommendation</span>' : '';
+
+/* board */
+const sqXY = (s) => [s.charCodeAt(0) - 97, 8 - s[1]];
+const START = {}; [...'rnbqkbnr'].forEach((t, i) => { const f = 'abcdefgh'[i]; START[f + 8] = 'b' + t; START[f + 7] = 'bp'; START[f + 1] = 'w' + t; START[f + 2] = 'wp'; });
+const position = (uci) => { const at = {}; for (const s in START) at[s] = { id: s, p: START[s] }; for (const m of uci) { at[m.slice(2)] = at[m.slice(0, 2)]; delete at[m.slice(0, 2)]; } return at; };
+const squares = (marks = {}) => { let h = ''; for (let y = 0; y < 8; y++) for (let x = 0; x < 8; x++) { const s = 'abcdefgh'[x] + (8 - y), dk = (x + y) % 2, m = marks[s]; h += `<div class="sq" style="left:${x * 12.5}%;top:${y * 12.5}%;background:${m === 'bad' ? '#E88B73' : m ? (dk ? '#BDCB4E' : '#F5F38B') : dk ? '#76975A' : '#ECECD4'};color:${dk ? '#ECECD4' : '#76975A'}">${x ? '' : `<i>${8 - y}</i>`}${y === 7 ? `<em>${'abcdefgh'[x]}</em>` : ''}</div>`; } return h; };
+const arrow = (a, b) => { const [x1, y1] = sqXY(a).map((v) => v + .5), [x2, y2] = sqXY(b).map((v) => v + .5), L = Math.hypot(x2 - x1, y2 - y1), ux = (x2 - x1) / L, uy = (y2 - y1) / L, p = (d, w) => `${x1 + ux * d - uy * w},${y1 + uy * d + ux * w}`, e = L - .12, n = e - .42; return `<path d="M${p(.3, .09)} L${p(n, .09)} L${p(n, .25)} L${p(e, 0)} L${p(n, -.25)} L${p(n, -.09)} L${p(.3, -.09)} Z" fill="#C2492D" fill-opacity=".85"/>`; };
+const board = (uci, o = {}) => { const at = position(uci), last = uci.at(-1), marks = {}; if (last) { marks[last.slice(0, 2)] = 1; marks[last.slice(2)] = o.bad ? 'bad' : 1; }
+  const pcs = Object.entries(at).map(([s, { id, p }]) => { const [x, y] = sqXY(s); return [id, `<div class="pc" data-id="${id}" style="transform:translate(${x * 100}%,${y * 100}%)">${PieceSets.svg(st.pieces, p[1], p[0])}</div>`]; }).sort((a, b) => a[0] < b[0] ? -1 : 1).map((x) => x[1]).join('');
+  return `<div class="board" role="img" aria-label="Chess board, ${o.label || 'Scotch Game'}">${squares(marks)}${pcs}<svg class="ar" viewBox="0 0 8 8">${(o.arrows || []).map((a) => arrow(...a)).join('')}</svg></div>`; };
+
+/* phone */
+const LINE = ['e2e4', 'e7e5', 'g1f3', 'b8c6', 'd2d4', 'e5d4', 'f3d4', 'f8c5'];
+const ML = '<span>1. <b>e4</b> e5</span><span>2. <b>Nf3</b> Nc6</span><span>3. <b>d4</b> exd4</span><span>4. <b>Nxd4</b> Bc5</span>';
+const SCREENS = {
+  loading: { name: 'Loading' }, home: { name: 'Home' },
+  turn: { name: 'Your move', uci: LINE, line: ML + '<span>5. <u>&nbsp;</u></span>', h: 'Black attacks your knight.', p: 'Nxd4 won the pawn back and put a knight in the centre.', b: [['Hint'], ['Show move']], mood: 'idle', look: [0, 0] },
+  wrong: { name: 'Wrong move', uci: [...LINE, 'f1c4'], bad: 1, arrows: [['c6', 'd4'], ['c5', 'd4']], line: ML + '<span>5. <u class="x">Bc4</u></span>', h: 'Bc4 leaves your knight hanging.', p: 'Black attacks d4 twice. You defend it only once, so 5...Bxd4 wins the knight. If your queen takes back, the knight on c6 takes your queen.', b: [['Show me why', 'why'], ['Try again', 'turn', 1]], mood: 'explain', look: [-3, 4] },
+  why: { name: 'Show me why', uci: [...LINE, 'f1c4', 'c5d4'], arrows: [['c6', 'd4']], line: ML + '<span>5. <u class="x">Bc4</u> Bxd4</span>', h: 'Black wins the knight.', p: 'The knight on c6 still guards d4. Take the bishop with your queen and you lose the queen.', b: [['Try again', 'turn', 1]], mood: 'wrong', look: [-3, 4] },
+  right: { name: 'Right move', uci: [...LINE, 'c1e3'], line: ML + '<span>5. <b>Be3</b></span>', h: 'Be3 guards the knight.', p: 'Now you defend d4 twice, and you developed a piece while doing it.', b: [['Next', 'turn', 1]], mood: 'right', look: [0, 0] },
+};
+const NOTES = {
+  header: 'In the top bar the mascot uses space that was already empty, so the board, text and buttons stay exactly where your approved designs put them, even on the smallest phone.',
+  text: 'Beside the text it has more presence, but it takes width from the explanation. On a 375 by 667 phone the longest text would no longer fit.',
+  off: 'The approved design, with no mascot while you train.',
+};
+let shown = '';
+const phone = () => {
+  const el = $('#phone'), s = SCREENS[st.screen], short = st.size === 'short', w = short ? 375 : 390, h = short ? 667 : 844;
+  el.className = 'phone' + (short ? ' short' : ''); const stage = $('#stage'); stage.style.setProperty('--w', w + 'px'); stage.style.setProperty('--h', h + 'px'); fit();
+  const M = (state, look = [0, 0], cls = '') => Brand.mascot(st.mascot, state, cls).replace('viewBox', `style="--lx:${look[0]};--ly:${look[1]}" viewBox`);
+  if (st.screen === 'loading') { el.innerHTML = `<div class="scr" style="height:100%;margin:0;border-radius:0;box-shadow:none" data-load="${likedLoad()}"></div>`; loads.set($('.scr', el), LOAD[likedLoad()]($('.scr', el))); shown = 'loading'; $('#note').textContent = 'Shows the loading screen you liked last, or the one I recommend.'; return; }
+  if (st.screen === 'home') { el.classList.add('home'); el.innerHTML = `<div class="top">${Brand.lockup(st.logo)}</div><div class="crop">${board(LINE.slice(0, 7))}</div><div class="row"><b>Scotch Game</b><span>White, 0 of 72 learned</span></div><div class="greet">${st.place === 'off' ? '' : M('idle') + '<p>Six short lines to start. I’ll show you each one first.</p>'}</div><div class="pan" style="flex:none;padding-top:0"><div class="btns"><button type="button" class="hot" data-go="turn">Practise</button></div></div>`; shown = 'home'; $('#note').textContent = 'With only the Scotch in phase 1, the home screen has room for the mascot to say one useful thing.'; return; }
+  const parts = { bar: `<svg class="back" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 4.5L7 11l6.5 6.5"/></svg><b>Scotch Game, Classical</b>${st.place === 'header' ? M(s.mood, s.look) : ''}`,
+    pan: `<div class="ml">${s.line}</div><div class="say">${st.place === 'text' ? M(s.mood, [s.look[0], -Math.abs(s.look[1])]) : ''}<div><h4>${s.h}</h4><p>${s.p}</p></div></div><div class="btns">${s.b.map(([t, go, hot]) => `<button type="button" class="${hot ? 'hot' : ''}" ${go ? `data-go="${go}"` : `data-hint="${t}"`}>${t}</button>`).join('')}</div>` };
+  if (shown !== 'game') el.innerHTML = `<div class="bar"></div>${board(s.uci)}<div class="pan"></div>`;
+  $('.bar', el).innerHTML = parts.bar; $('.pan', el).innerHTML = parts.pan;
+  // Reuse piece nodes by id so that moves slide.
+  const fresh = document.createElement('div'); fresh.innerHTML = board(s.uci, s); const nb = fresh.firstChild, ob = $('.board', el);
+  $$('.sq', nb).forEach((q, i) => { ob.children[i].style.background = q.style.background; }); $('.ar', ob).innerHTML = $('.ar', nb).innerHTML;
+  const have = Object.fromEntries($$('.pc', ob).map((p) => [p.dataset.id, p])), want = new Set();
+  $$('.pc', nb).forEach((p) => { want.add(p.dataset.id); const o = have[p.dataset.id]; if (o) { o.style.transform = p.style.transform; o.innerHTML = p.innerHTML; } else ob.insertBefore(p, $('.ar', ob)); });
+  for (const id in have) if (!want.has(id)) have[id].remove();
+  shown = 'game'; $('#note').textContent = NOTES[st.place];
+};
+const fit = () => { const stage = $('#stage'), w = st.size === 'short' ? 375 : 390, h = st.size === 'short' ? 667 : 844, k = Math.min(1, (stage.parentElement.clientWidth - 22) / w); stage.style.setProperty('--k', k); stage.style.width = w * k + 'px'; stage.style.height = h * k + 'px'; };
+
+/* loading screens: each returns a step function called every 620ms */
+const likedLoad = () => st.likes.filter((x) => x.startsWith('load:')).at(-1)?.slice(5) || mine.load;
+const cap = () => `<div class="cap">${Brand.lockup(st.logo)}</div>`;
+const sqc = (x, y, on) => on ? ((x + y) % 2 ? '#BDCB4E' : '#F5F38B') : ((x + y) % 2 ? '#76975A' : '#ECECD4');
+const jump = (e) => { e.classList.remove('j'); void e.offsetWidth; e.classList.add('j'); };
+const LOAD = {
+  ring: (el) => { const P = [[0, 0], [1, 2], [2, 0], [0, 1], [2, 2], [1, 0], [0, 2], [2, 1]]; let i = 0;
+    el.innerHTML = `<div class="ring">${[...Array(9)].map((_, k) => `<i style="left:${k % 3 * 56}px;top:${(k / 3 | 0) * 56}px"></i>`).join('')}<div class="who"><div class="in">${PieceSets.svg(st.pieces, 'n', 'w')}</div></div></div>${cap()}`;
+    const draw = () => { const [x, y] = P[i], [px, py] = P[(i + 7) % 8]; $$('.ring>i', el).forEach((q, k) => { const a = k % 3, b = k / 3 | 0; q.style.background = sqc(a, b, (a === x && b === y) || (a === px && b === py)); }); $('.who', el).style.transform = `translate(${x * 56}px,${y * 56}px)`; };
+    draw(); return () => { i = (i + 1) % 8; draw(); jump($('.in', el)); }; },
+  push: (el) => { let i = 0; const N = 14;
+    el.innerHTML = `<div class="lane"><div class="run">${[...Array(N)].map((_, r) => `<div>${[0, 1, 2].map((c) => `<i style="background:${sqc(c, r)}"></i>`).join('')}</div>`).join('')}</div><div class="who">${PieceSets.svg(st.pieces, 'p', 'w')}</div><div class="fade"></div></div>${cap()}`;
+    const run = $('.run', el), rows = $$('.run>div', el), base = -(N - 7) * 64;
+    const draw = () => { const cur = N - 7 + 2 - i; rows.forEach((r, k) => { r.children[1].style.background = sqc(1, k, k === cur || k === cur + 1); }); run.style.transform = `translateY(${base + i * 64}px)`; };
+    draw(); return () => { if (i === 6) { run.style.transition = 'none'; i = 0; draw(); void run.offsetWidth; run.style.transition = ''; } i++; draw(); jump($('.who', el)); }; },
+  type: (el) => { const T = ['e4', 'e5', 'Nf3', 'Nc6', 'd4', 'exd4']; let i = still ? 6 : 0;
+    el.innerHTML = `<div class="ml type"></div>${cap()}`;
+    const draw = () => { let h = ''; for (let n = 0; n <= Math.floor(i / 2) && n < 4; n++) { const a = T[n * 2], b = T[n * 2 + 1]; h += `<span>${n + 1}. ${n * 2 < i ? `<b>${a}</b>` : '<u>&nbsp;</u>'} ${n * 2 + 1 < i ? b : ''}</span>`; } $('.type', el).innerHTML = h; };
+    draw(); return () => { i = i >= 8 ? 0 : i + 1; const k = i; i = Math.min(i, 6); draw(); i = k; }; },
+  setup: (el) => { const O = ['a2', 'b2', 'c2', 'd2', 'e2', 'f2', 'g2', 'h2', 'a1', 'h1', 'b1', 'g1', 'c1', 'f1', 'd1', 'e1']; let i = still ? 6 : 0;
+    el.innerHTML = `<div class="setup">${board([])}</div>${cap()}`; const pc = Object.fromEntries($$('.pc', el).map((p) => [p.dataset.id, p]));
+    const draw = () => O.forEach((s, k) => { const [x, y] = sqXY(s), m = 'abcdefgh'[x] + (s[1] === '2' ? 7 : 8); for (const [id, yy, dir] of [[s, y, -1], [m, 7 - y, -1]]) { const on = k < i * 4; pc[id].style.opacity = on ? 1 : 0; pc[id].style.transitionDelay = on ? (k % 4) * 60 + 'ms' : '0ms'; pc[id].style.transform = `translate(${x * 100}%,${(yy + (on ? 0 : dir * .9)) * 100}%)`; } });
+    draw(); return () => { i = i >= 7 ? 0 : i + 1; draw(); }; },
+  walk: (el) => { const S = [0, 1, 2, 3, 2, 1]; let i = 0;
+    el.innerHTML = `<div class="walk"><div class="strip">${[0, 1, 2, 3].map(() => '<i></i>').join('')}</div>${Brand.mascot(st.mascot, 'idle')}</div>${cap()}`;
+    const draw = () => { $$('.strip i', el).forEach((q, k) => { q.style.background = sqc(k, 0, k === S[i]); }); const m = $('.masc', el); m.style.transform = `translateX(${S[i] * 56}px)`; m.style.setProperty('--lx', i < 3 ? 4 : -4); };
+    draw(); return () => { i = (i + 1) % 6; draw(); jump($('.masc', el)); }; },
+};
+const loads = new Map(), seen = new Set();
+const drawLoads = () => { loads.clear(); $$('.reel .scr').forEach((el) => loads.set(el, LOAD[el.dataset.load](el))); };
+const io = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting ? seen.add(e.target) : seen.delete(e.target)));
+if (!still) setInterval(() => { if (!document.hidden) for (const [el, step] of loads) if (el.isConnected && (seen.has(el) || el.closest('#phone'))) step(); }, 620);
+
+/* logo typing for The blank */
+const typing = new WeakSet();
+const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+const playBlank = async (logo) => { const u = $('.fill', logo); if (!u || typing.has(logo) || still) return; typing.add(logo); u.style.width = u.offsetWidth + 'px'; const put = (t) => { u.textContent = t || '\u00a0'; };
+  for (const w of ['e4', 'd4', 'move first']) { put(''); await wait(130); for (let i = 1; i <= w.length; i++) { put(w.slice(0, i)); await wait(w.length > 2 ? 38 : 90); } if (w.length === 2) await wait(260); }
+  u.style.width = ''; typing.delete(logo); };
+const play = (logo) => { if (logo.classList.contains('logo-blank')) return playBlank(logo); logo.classList.remove('play'); void logo.offsetWidth; logo.classList.add('play'); setTimeout(() => logo.classList.remove('play'), 1300); };
+
+/* sections */
+$('#logos .g').innerHTML = Object.entries(Brand.logos).map(([k, v]) => `<div><button type="button" class="plate" data-set="logo:${k}" aria-label="Play ${v.name} and use it in the phone">${Brand.lockup(k)}</button><div class="sizes">${[48, 28, 16].map((s) => Brand.mark(k).replace('class="mark"', `class="mark" width="${s}" height="${s}"`)).join('')}<span>48, 28 and 16px</span></div><div class="foot"><div><h3>${v.name}</h3>${tag('logo', k)}<p>${v.note}</p></div>${likeBtn('logo', k)}</div></div>`).join('');
+$('.reel').innerHTML = Object.entries(LOADS).map(([k, v]) => `<div><div class="scr" data-load="${k}"></div><div class="foot"><div><h3>${v.name}</h3>${tag('load', k)}<p>${v.note}</p></div>${likeBtn('load', k)}</div></div>`).join('');
+$('#masc .g').innerHTML = Object.entries(Brand.mascots).map(([k, v]) => `<div><button type="button" class="fig" style="background:none;width:100%;padding:0" data-set="mascot:${k}" aria-label="Use ${v.name} in the phone"></button><div class="foot"><h3>${v.name}, ${v.role}</h3>${tag('mascot', k)}<p>${v.note}</p>${likeBtn('mascot', k)}</div></div>`).join('');
+$('#sets .g').innerHTML = Object.entries(PieceSets.sets).map(([k, v]) => `<div data-card="${k}"><button type="button" class="tray" data-set="pieces:${k}" aria-label="Load ${v.name} on the phone board">${['w', 'b'].map((c, r) => [...'kqbnrp'].map((t, i) => `<i style="background:${sqc(i, r)}">${PieceSets.svg(k, t, c)}</i>`).join('')).join('')}</button><div class="foot"><div><h3>${v.name}</h3>${tag('pieces', k)}<p>${v.note}</p></div>${likeBtn('pieces', k)}</div></div>`).join('');
+const figs = () => $$('#masc .fig').forEach((b) => { b.innerHTML = Brand.mascot(b.dataset.set.split(':')[1], st.mood).replace('viewBox', `style="--lx:${st.mood === 'explain' ? -3 : st.mood === 'think' ? 3 : 0};--ly:${st.mood === 'explain' || st.mood === 'think' ? -3 : 0}" viewBox`); });
+
+/* controls */
+const seg = (id, key, opts, after) => { const el = $(id); el.setAttribute('role', 'group'); el.innerHTML = opts.map(([v, t]) => `<button type="button" data-v="${v}">${t}</button>`).join(''); const sync = () => $$('button', el).forEach((b) => b.setAttribute('aria-pressed', b.dataset.v === st[key])); el.onclick = (e) => { const v = e.target.dataset.v; if (!v) return; st[key] = v; save(); sync(); after(); }; sync(); return sync; };
+const syncScreen = seg('#cScreen', 'screen', Object.entries(SCREENS).map(([k, v]) => [k, v.name]), phone);
+seg('#cPlace', 'place', [['header', 'In the top bar'], ['text', 'By the text'], ['off', 'Nowhere']], phone);
+seg('#cSize', 'size', [['tall', '390 × 844'], ['short', '375 × 667']], phone);
+seg('#cMood', 'mood', [['idle', 'Waiting'], ['think', 'Thinking'], ['explain', 'Explaining'], ['wrong', 'Oops'], ['right', 'Well done'], ['rest', 'Resting']], figs);
+const ground = () => { $('#logos').dataset.ground = st.ground; }; seg('#cGround', 'ground', [['dark', 'Dark'], ['cream', 'Cream'], ['green', 'Green']], ground);
+const summary = () => { const lab = { logo: 'Logo', load: 'Loading', mascot: 'Mascot', pieces: 'Pieces' }; return Object.keys(lab).map((k) => { const v = st.likes.filter((x) => x.startsWith(k + ':')).map((x) => NAMES[k][x.split(':')[1]]); return v.length ? `${lab[k]}: ${v.join(', ')}` : ''; }).filter(Boolean).join('. '); };
+const sync = () => { $$('.like').forEach((b) => { const on = st.likes.includes(b.dataset.like); b.setAttribute('aria-pressed', on); b.textContent = on ? 'Liked' : 'Like'; }); $$('[data-card]').forEach((c) => c.classList.toggle('on', c.dataset.card === st.pieces)); $('#picks').textContent = summary() || 'Nothing liked yet.'; $('#copy').disabled = !st.likes.length; };
+const use = (k, v) => { st[k] = v; shown = ''; phone(); drawLoads(); sync(); save(); };
+document.addEventListener('click', (e) => { const t = e.target.closest('button'); if (!t) return;
+  if (t.dataset.set) { const [k, v] = t.dataset.set.split(':'); use(k, v); if (k === 'logo') play($('.logo', t)); }
+  if (t.dataset.like) { const x = t.dataset.like, [k, v] = x.split(':'), i = st.likes.indexOf(x); if (i < 0) { st.likes.push(x); if (k !== 'load') return use(k, v); } else st.likes.splice(i, 1); if (st.screen === 'loading') phone(); sync(); save(); }
+  if (t.dataset.go) { st.screen = t.dataset.go; save(); syncScreen(); phone(); }
+  if (t.dataset.hint) { const s = $('#phone .say'), show = t.dataset.hint === 'Show move'; if (show) { st.screen = 'right'; syncScreen(); phone(); return; } $('h4', s).textContent = 'Count the guards on d4.'; $('p', s).textContent = 'Black attacks it twice. You defend it once.'; const m = $('#phone .masc'); if (m) m.setAttribute('class', 'masc s-think'); }
+});
+document.addEventListener('pointerenter', (e) => { if (e.pointerType !== 'touch' && e.target.classList?.contains('logo-blank')) playBlank(e.target); }, true);
+$('#see').onclick = () => $('#stage').scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'start' });
+$('#copy').onclick = async () => { const b = $('#copy'); try { await navigator.clipboard.writeText('My picks. ' + summary()); b.textContent = 'Copied'; } catch { const r = document.createRange(); r.selectNodeContents($('#picks')); getSelection().removeAllRanges(); getSelection().addRange(r); b.textContent = 'Press copy'; } setTimeout(() => { b.textContent = 'Copy picks'; }, 1800); };
+const ro = new ResizeObserver(fit); ro.observe($('#top>div'));
+ground(); figs(); phone(); drawLoads(); sync(); $$('.reel .scr').forEach((el) => io.observe(el));
+}
+</script>
+</body>
+</html>

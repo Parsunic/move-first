@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Scotch Game lines</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; display: flex; flex-direction: column; background: #2B2926; color: #F5F4F0; font-family: 'Schibsted Grotesk', system-ui, sans-serif">
+<header style="height: 60px; flex: none; display: flex; align-items: center; gap: 4px; padding: 0 8px">
+<a href="Home.dc.html" aria-label="Back to openings" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: #F5F4F0">
+<svg aria-hidden="true" width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13.5 4.5L7 11l6.5 6.5"></path></svg>
+</a>
+<h1 style="margin: 0; font-size: 20px; font-weight: 700; letter-spacing: -0.01em">Scotch Game</h1>
+</header>
+<div role="group" aria-label="Level" style="margin: 8px 24px 0; padding: 4px; border-radius: 10px; background: #211F1D; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px">
+<sc-for list="{{ levels }}" as="l" hint-placeholder-count="3">
+<button type="button" onClick="{{ l.pick }}" aria-pressed="{{ l.on }}" style="height: 44px; border: 0; border-radius: 7px; background: {{ l.bg }}; color: {{ l.color }}; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer">{{ l.name }}</button>
+</sc-for>
+</div>
+<div style="flex: 1; min-height: 0; overflow-y: auto; margin-top: 8px">
+<sc-for list="{{ groups }}" as="g" hint-placeholder-count="2">
+<section style="padding: 16px 24px 0">
+<div style="display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 8px">
+<h2 style="margin: 0; font-size: 17px; font-weight: 700">{{ g.name }}</h2>
+<span style="font-size: 15px; color: #BAB7AF">{{ g.count }}</span>
+</div>
+<sc-for list="{{ g.rows }}" as="r" hint-placeholder-count="4">
+<a href="{{ g.href }}" style="min-height: 52px; border-top: 1px solid #45423D; display: grid; grid-template-columns: 82px minmax(0, 1fr) auto; align-items: center; column-gap: 8px; color: #F5F4F0; text-decoration: none; font-size: 16px">
+<span style="font-weight: 600; color: {{ g.tint }}">{{ r.move }}</span>
+<span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{ r.name }}</span>
+<span style="font-size: 15px; color: #BAB7AF">{{ r.when }}</span>
+</a>
+</sc-for>
+</section>
+</sc-for>
+</div>
+<div style="padding: 16px 24px 28px">
+<a href="Main.dc.html" style="height: 52px; border-radius: 10px; background: #F5F4F0; color: #2B2926; font-size: 16px; font-weight: 600; text-decoration: none; display: flex; align-items: center; justify-content: center">Train 4 due lines</a>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+const DATA = {
+  Beginner: [6, 17, [['4...Bc5', 'Classical setup', 'Due'], ['4...Nf6', 'Four Knights setup', 'Due'], ['4...Nxd4', 'Knights traded', '2 days'], ['3...d6', 'Black supports e5', 'New']],
+    [['5...Nf6', 'Discovered attack', 'Due'], ['5...Be7', 'Queen hits g7', 'Due'], ['3...h6', 'Wasted pawn move', '3 days'], ['3...f6', 'Weak diagonal', 'New'], ['5...c5', 'Hole on d5', 'New']]],
+  Intermediate: [11, 15, [['7...Ne5', 'Main tabiya', 'New'], ['4...Qh4', 'Steinitz', 'New'], ['6...Qg6', 'Early queen shift', 'New'], ['7...d5', 'Central break', 'New']],
+    [['7...Qg6', 'Double attack', 'New'], ['5...g6', 'Mating trap', 'New'], ['5...d6', 'Broken pawns', 'New'], ['10...h6', 'Loose d5 pawn', 'New'], ['7...Qxg2', 'Greedy queen', 'New']]],
+  Advanced: [9, 14, [['9...g6', 'Mieses', 'New'], ['9...O-O-O', 'Mieses', 'New'], ['11...f5', 'Classical', 'New'], ['5...dxc6', 'Early endgame', 'New']],
+    [['9...Qxe4', 'Greedy queen', 'New'], ['9...Bxd4', 'Loose knight', 'New'], ['9...Qe6', 'Broken pin', 'New'], ['3...f5', 'Countergambit', 'New'], ['10...d4', 'Free e4 square', 'New']]]
+};
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { level: 'Beginner' }; }
+  renderVals() {
+    const rows = (xs) => xs.map(([move, name, when]) => ({ move, name, when }));
+    const d = DATA[this.state.level];
+    return {
+      levels: Object.keys(DATA).map((name) => { const on = name === this.state.level; return { name, on, bg: on ? '#4A4742' : 'transparent', color: on ? '#F5F4F0' : '#BAB7AF', pick: () => this.setState({ level: name }) }; }),
+      groups: [
+        { name: 'Main lines', count: d[0] + ' lines', href: 'Main.dc.html', tint: '#F5F4F0', rows: rows(d[2]) },
+        { name: 'Punish mistakes', count: d[1] + ' lines', href: 'Punish.dc.html', tint: '#F3A088', rows: rows(d[3]) }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>
