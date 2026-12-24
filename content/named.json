@@ -1,0 +1,7 @@
+[
+  { "after": "", "moves": { "d4": "Queen's Pawn Opening", "c4": "English Opening", "Nf3": "Réti Opening", "Nc3": "Van Geet Opening", "g3": "King's Fianchetto", "b3": "Larsen's Opening", "f4": "Bird's Opening", "b4": "Polish Opening" } },
+  { "after": "e4 e5", "moves": { "Bc4": "Bishop's Opening", "Nc3": "Vienna Game", "f4": "King's Gambit", "d4": "Centre Game" } },
+  { "after": "e4 e5 Nf3 Nc6", "moves": { "Bb5": "Ruy Lopez", "Bc4": "Italian Game", "Nc3": "Three Knights", "c3": "Ponziani" } },
+  { "after": "e4 e5 Nf3 Nc6 d4 exd4", "moves": { "Bc4": "Scotch Gambit", "c3": "Göring Gambit" } },
+  { "after": "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Bc5", "moves": { "Nxc6": "Intermezzo Variation", "Nb3": "Potter Variation" } }
+]

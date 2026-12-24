@@ -1,0 +1,5 @@
+[
+  { "after": "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nf6", "wanted": "Nc3", "move": "Nxc6", "name": "Mieses Variation", "headline": "Nxc6 is a good move, but not this line.", "text": "Trading on c6 leads to the Mieses Variation, where you follow up with e5 and chase the knight. This line develops with a knight move first." },
+  { "after": "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nf6", "wanted": "Nxc6", "move": "Nc3", "name": "Scotch Four Knights", "headline": "Nc3 is a good move, but not this line.", "text": "It guards e4 and leads to the Scotch Four Knights. This line is the Mieses, which trades on c6 first so your e-pawn can advance." },
+  { "after": "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Bc5", "wanted": "Nxc6", "move": "Be3", "name": "Classical Variation", "headline": "Be3 is a good move, but not this line.", "text": "It guards the knight on d4 and is the main Classical Variation. This line trades the knight on c6 instead." }
+]
