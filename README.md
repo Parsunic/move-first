@@ -2,6 +2,8 @@
 
 An open source, mobile-first trainer for learning a chess opening, and for punishing the mistakes people make against it. It starts with the Scotch Game: 72 lines, 26 where Black plays well and 46 where Black goes wrong.
 
+Try it at [move-first.vercel.app](https://move-first.vercel.app).
+
 ## Run it
 
 ```bash

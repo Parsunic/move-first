@@ -126,7 +126,8 @@ export function explain(ctx: Context): Explanation {
   };
 
   // Passing up a free piece matters more than the pawn that drops afterwards.
-  const overlooked = bestEnd - now >= 3 && bestEnd - now > lost;
+  const backed = (n: number) => loss >= Math.min(n * 50, 400);
+  const overlooked = bestEnd - now >= 3 && bestEnd - now > lost && backed(bestEnd - now);
   if (lost > 0 && loss > 30 && R && !overlooked) {
     /* the opponent's reply takes something */
     if (R.captured) {
@@ -171,6 +172,7 @@ export function explain(ctx: Context): Explanation {
         const why = uncovered ? `Your ${NAME[M.piece]} was guarding ${s}.` : '';
         return out(lost > 2 ? 'loses' : 'undefended', `${san} costs you ${debt(lost)}.`, [why, `${reply} takes the pawn on ${s}${back.length || pinNote ? '' : ', and you can\'t take back'}.`, pinNote, hangsAfter(b, s), lost > 1 ? `You end up ${debt(lost)} down.` : '', castleNote()], back.length || lost > 1 ? Math.min(made.length - 1, 4) : 1, arrows);
       }
+      if (direct && key === 1 && 'qr'.includes(V) && gain > 0 && VALUE[R.piece] < VALUE[V]) return out('undefended', `${san} loses your ${noun} for a ${NAME[R.piece]}.`, [`${reply} takes your ${noun} on ${s}.`, `You can take the ${NAME[R.piece]} back, but that's a bad trade.`, castleNote()], made[2]?.to === s ? 2 : 1, arrows);
       if (direct) return out('undefended', `${san} costs you ${debt(lost)}.`, [uncovered ? `It takes a defender off ${s}.` : '', `${Foe} attacks ${s} ${times(nA)} and you guard it ${nD ? times(nD) : 'not at all'}.`, `The trades start with ${reply} and ${Foe} ends up ${debt(lost)} ahead.`, castleNote()], Math.min(made.length - 1, 5), arrows);
       // A trade first, then the real gain on another square.
       if (key > 1) return out('loses', `${san} costs you ${debt(lost)}.`, [`${Foe} ${made[2]?.captured && made[2].to === s ? 'trades' : 'takes'} on ${s} first with ${reply}.`, winClause(), castleNote()], key, [R.from + R.to, made[key].from + made[key].to]);
@@ -200,11 +202,12 @@ export function explain(ctx: Context): Explanation {
       return out('recapture', `${san} doesn't take back.`, [`${Foe} just took your ${NAME[took]} on ${ctx.last!.to}.`, R ? `After ${reply} you're still ${debt(down > 0 ? down : missed)} down.` : '', castleNote()], 1, [wanted.to].map(() => (R ? R.from + R.to : '')).filter(Boolean));
     }
     const prize = bestMade.find((m, i) => i % 2 === 0 && m.captured && settledGain(bestMade, i, now, me) > 0);
-    if (prize) {
+    // A piece "there to be won" that costs little to miss wasn't really free.
+    if (prize && backed(VALUE[prize.captured!])) {
       const still = p.get(prize.to)?.color === foe && p.get(prize.to)?.type === prize.captured;
       const what = still ? `${Foe}'s ${NAME[prize.captured!]} on ${prize.to}` : `${prize.captured === 'p' ? 'A pawn' : `A ${NAME[prize.captured!]}`}`;
       const s1 = end > now ? `You win ${debt(end - now)}, but there was more to take.` : `${what} was there to be won.`;
-      return out('missed', ctx.punishing ? `${san} lets ${Foe} off the hook.` : `${san} misses a chance.`, [s1, feature() || '', R ? replyClause('Now') : '', castleNote()], 1, R ? threatArrows() : []);
+      return out('missed', ctx.punishing ? `${san} lets ${Foe} off the hook.` : `${san} misses a chance.`, [s1, feature().includes(`on ${prize.to}`) ? '' : feature(), R ? replyClause('Now') : '', castleNote()], 1, R ? threatArrows() : []);
     }
   }
 
@@ -331,7 +334,7 @@ export function explain(ctx: Context): Explanation {
     if (R.piece === 'r') return `${start} and brings the rook into play.`;
     const more = b.pieces(me).filter((x) => x.type !== 'k' && guards(b, x.square, foe).length > guards(a, x.square, foe).length)[0];
     if (more) return `${start} and puts more pressure on ${more.square}.`;
-    if (R.piece === 'p' && 'gh'.includes(R.to[0])) return `${start} and gains space on the kingside.`;
+    if (R.piece === 'p' && 'gh'.includes(R.to[0]) && '45'.includes(R.to[1])) return `${start} and gains space on the kingside.`;
     if (R.piece === 'p') return `${start}, which answers your move without any trouble.`;
     const homeward = foe === 'b' ? +R.to[1] > +R.from[1] : +R.to[1] < +R.from[1];
     if (homeward) return `${start} and keeps the ${NAME[R.piece]} safe.`;
