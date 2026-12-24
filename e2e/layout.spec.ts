@@ -28,12 +28,22 @@ const good = (m: Awaited<ReturnType<typeof measure>>, board: number[]) => expect
 
 for (const [width, height] of SIZES) test.describe(`${width}x${height}`, () => {
   test.use({ viewport: { width, height }, hasTouch: true, contextOptions: { reducedMotion: 'reduce' } });
+  test('no title pushes the board aside', async ({ page }) => {
+    // The shape of the page depends on the title, not the position, so the longest titles are enough.
+    for (const line of book.lines.filter((l) => l.kind === 'main').sort((a, b) => b.title.length - a.title.length).slice(0, 4)) {
+      await open(page, `/scotch/line/${line.id}`);
+      await expect(page.locator('h1')).toContainText(line.title);
+      const box = (await page.locator('.train').evaluate((el) => [...el.children].map((c) => { const r = c.getBoundingClientRect(); return [r.left, r.right]; }))).flat();
+      expect(Math.min(...box)).toBeGreaterThanOrEqual(0); expect(Math.max(...box)).toBeLessThanOrEqual(width);
+    }
+  });
   hardest.forEach((c, i) => test(`nothing scrolls or moves, case ${i + 1}: ${c.san} in ${c.line.id}`, async ({ page }) => {
     await seed(page, [c.line as Line]);
     await open(page, `/scotch/line/${c.line.id}`);
     await page.locator('.board').waitFor();
     const { board } = await measure(page);
     expect(board[2]).toBe(width < 900 ? width : 640);
+    if (width < 900) expect(board[0]).toBe(0);
     const from = c.line.kind === 'punish' ? c.line.mistakePly! : 5;
     test.skip(c.ply < from, 'This position comes before the drill starts.');
     await playTo(page, c.line as Line, from, c.ply); await myTurn(page);

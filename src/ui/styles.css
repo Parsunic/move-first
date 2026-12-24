@@ -16,7 +16,7 @@ h1,h2,p{margin:0}a{color:inherit;text-decoration:none}button{font:inherit;color:
 @media(hover:hover){.buttons button:not(:disabled):hover{background:#4A4742}.buttons .main:hover,.main:hover{background:#fff!important}}
 
 /* training */
-.train{position:fixed;inset:0;height:100dvh;overflow:hidden;display:grid;grid-template-rows:auto auto minmax(0,1fr);background:var(--bg);user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.train{position:fixed;inset:0;height:100dvh;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr);background:var(--bg);user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 .head{display:flex;align-items:center;gap:4px;height:calc(var(--head) + var(--sat));padding:var(--sat) 12px 0 8px;flex:none}
 .head h1{font-size:17px;font-weight:600;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .page>.head h1{font-size:20px;font-weight:700;letter-spacing:-.01em}

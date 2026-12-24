@@ -84,6 +84,6 @@ export function makeRun(book: Book, line: Line, p: Progress, session: string, mi
     if (mixed && p.solvedTwice(line)) return { ...base, mode: 'drill', stage: 'hidden', start: p.start(line), title: book.title };
     return { ...base, mode: 'drill', stage: 'announced', start: line.mistakePly!, title: `Punish ${line.trigger}` };
   }
-  if (!p.seen(line)) return { ...base, mode: 'learn', start: p.start(line), title: `${book.title}, ${line.title}` };
-  return { ...base, mode: 'drill', start: p.start(line), title: mixed ? book.title : `${book.title}, ${line.title}` };
+  if (!p.seen(line)) return { ...base, mode: 'learn', start: p.start(line), title: line.title };
+  return { ...base, mode: 'drill', start: p.start(line), title: mixed ? book.title : line.title };
 }

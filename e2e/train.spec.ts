@@ -157,6 +157,7 @@ test('settings change the pieces and the mascot, and are remembered', async ({ p
 });
 
 test('all three loading screens turn up', async ({ page }) => {
+  await page.route('**/scotch-*.js', () => {}); // never answers, so the loading screen stays
   for (const [r, id] of [[0, 'push'], [0.5, 'knight'], [0.9, 'bishop']] as const) {
     await page.addInitScript((v) => { Math.random = () => v; }, r);
     await page.goto('about:blank'); await page.goto('/', { waitUntil: 'commit' });
