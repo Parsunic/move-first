@@ -57,5 +57,5 @@ The app shows only the Scotch for now, so this part needs code:
 
 - `src/ui/App.tsx` loads `scotch.json` and has the `/scotch` addresses.
 - `src/ui/Pages.tsx` draws the one card on the home screen.
-- `OPENING` in `src/core/progress.ts` is where Scotch drills start, after 3.d4. The Ponziani shares moves 1 and 2 but plays 3.c3, so the same number works.
+- `src/core/path.ts` sets the teaching order. `OPENING` is how many half-moves every line shares. The Scotch's 5 also suits the Ponziani, after 3.c3. `TRUNK` is where the big branches start, after 3...exd4 4.Nxd4 in the Scotch. The Ponziani branches on Black's third move, so it needs 5 there. Both are fixed numbers for now, so make them depend on the opening.
 - `tests/helpers.ts` reads the Scotch data. Point it at the new file as well, so every line and explanation is tested.

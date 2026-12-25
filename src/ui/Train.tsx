@@ -19,13 +19,14 @@ interface Props {
   /** "3 of 8" in a practice session */
   count?: string;
   nextLabel: string;
+  repeatLabel?: string;
   onAttempt: (a: Attempt) => void;
   onRepeat: () => void;
   onNext: () => void;
   back: string;
 }
 
-export function Train({ book, run, count, nextLabel, onAttempt, onRepeat, onNext, back }: Props) {
+export function Train({ book, run, count, nextLabel, repeatLabel = 'Repeat', onAttempt, onRepeat, onNext, back }: Props) {
   const settings = useSettings(), step = useMemo(() => reducer(book), [book]);
   const [s, send] = useReducer(step, run, begin);
   const { line } = run, fens = fensOf(line), moves = uciOf(line), side = line.side;
@@ -83,7 +84,7 @@ export function Train({ book, run, count, nextLabel, onAttempt, onRepeat, onNext
 
   const words = say(book, s), slip = punishPly(line) - 1;
   const tokens: Token[] = line.moves.slice(0, at).map((san, i) => ({ san, mine: (i % 2 === 0) === (side === 'white'), ...(s.revealed && i === slip ? { bad: true, mark: line.mark } : {}) }));
-  const mood: Mood = s.phase === 'done' || s.phase === 'solved' || verdict === 'accepted' ? 'right' : why >= 0 || teach ? 'explain' : verdict === 'miss' ? 'wrong' : verdict || s.hint ? 'think' : 'idle';
+  const mood: Mood = s.phase === 'done' || s.phase === 'solved' || verdict === 'accepted' ? 'right' : s.phase === 'intro' || why >= 0 || teach ? 'explain' : verdict === 'miss' ? 'wrong' : verdict || s.hint ? 'think' : 'idle';
   const spoken = s.ply > 0 && s.phase === 'you' && !s.shown && !s.hint ? `${side === 'white' ? 'Black' : 'White'} played ${line.moves[s.ply - 1]}. ` : '';
   const say_ = useFit(words.headline + words.text + tokens.length + why);
 
@@ -110,8 +111,8 @@ export function Train({ book, run, count, nextLabel, onAttempt, onRepeat, onNext
           {quiet && run.mode === 'drill' && <><button type="button" onClick={hint} disabled={s.shown}>Hint</button><button type="button" onClick={show} disabled={s.shown}>Show move</button></>}
           {verdict === 'miss' && <>{proof.length > 0 ? <button type="button" onClick={() => setWhy(0)}>{why >= proof.length ? 'Play it again' : 'Show me why'}</button> : <button type="button" onClick={show}>Show move</button>}<button type="button" className="main" onClick={retry}>Try again</button></>}
           {(verdict === 'named' || verdict === 'sound') && <><button type="button" onClick={show}>Show move</button><button type="button" className="main" onClick={retry}>Try again</button></>}
-          {(verdict === 'accepted' || s.phase === 'solved') && <button type="button" className="main" onClick={() => send({ type: 'next' })}>Continue</button>}
-          {s.phase === 'done' && <><button type="button" onClick={onRepeat}>Repeat</button><button type="button" className="main" onClick={onNext}>{nextLabel}</button></>}
+          {(verdict === 'accepted' || s.phase === 'solved' || s.phase === 'intro') && <button type="button" className="main" onClick={() => send({ type: 'next' })}>{s.phase === 'intro' && run.mode === 'drill' ? 'Start' : 'Continue'}</button>}
+          {s.phase === 'done' && <><button type="button" onClick={onRepeat}>{repeatLabel}</button><button type="button" className="main" onClick={onNext}>{nextLabel}</button></>}
         </div>
       </main>
     </div>

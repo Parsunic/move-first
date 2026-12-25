@@ -1,6 +1,7 @@
 import type { Book } from '../core/book';
+import { chapters, nextLesson } from '../core/path';
 import { LEVELS, type Progress } from '../core/progress';
-import type { Level, Line } from '../core/types';
+import type { Level } from '../core/types';
 import { Board } from './Board';
 import { Logo, Mascot, MASCOTS } from './Brand';
 import { PIECE_SETS } from './pieces';
@@ -11,6 +12,7 @@ export const levelName = (l: Level) => l[0].toUpperCase() + l.slice(1);
 
 export function Home({ book, progress }: { book: Book; progress: Progress }) {
   const { pieces, level, mascot } = useSettings(), next = progress.suggest(book);
+  const lesson = nextLesson(book, level, progress), taught = book.lines.some((l) => l.level === level && progress.taught(l));
   return (
     <div className="page home">
       <header className="top"><h1><Logo size={30} /></h1>
@@ -19,14 +21,23 @@ export function Home({ book, progress }: { book: Book; progress: Progress }) {
       <div className="body">
         <a className="card" href="#/scotch"><div className="crop"><div><Board decorative set={pieces} fen="r1bqkbnr/pppp1ppp/2n5/8/3NP3/8/PPP2PPP/RNBQKB1R b KQkq - 0 4" last="f3d4" /></div></div>
           <div className="row"><h2>{book.title}</h2><span>White, {progress.count(book.lines)} of {book.lines.length} learned</span></div></a>
-        <div className="greet"><Mascot id={mascot} mood="idle" size={64} look={[-2, -1]} /><p>{next && next !== level ? `You know most of the ${LEVELS[LEVELS.indexOf(next) - 1]} lines. ${levelName(next)} is a good next step.` : progress.attempts.length ? `Practising ${level} lines. Change the level inside the Scotch Game.` : 'Start with a few beginner lines. I’ll show you each one first.'}</p></div>
+        <div className="greet"><Mascot id={mascot} mood="idle" size={64} look={[-2, -1]} /><p>{lesson
+          ? taught ? `Next up: ${lesson.kind === 'punish' ? `how to punish ${lesson.trigger}` : `${lesson.title}, ${lesson.trigger}`}.` : 'I’ll show you each line first. Then you play it from memory.'
+          : next && next !== level ? `You know most of the ${level} lines. ${levelName(next)} is a good next step.` : `You’ve seen every ${level} line. Practise them until they stick.`}</p></div>
       </div>
-      <div className="foot"><a className="main" href="#/scotch/practise">Practise</a></div>
+      <Foot lesson={!!lesson} taught={taught} />
     </div>
   );
 }
 
-const byTrigger = (a: Line, b: Line) => Number(a.id.split('-').at(-1)) - Number(b.id.split('-').at(-1));
+/** Learning comes first. Practising appears once there is something to practise. */
+function Foot({ lesson, taught }: { lesson: boolean; taught: boolean }) {
+  return <div className="foot">
+    {taught && <a className={lesson ? '' : 'main'} href="#/scotch/practise">Practise</a>}
+    {lesson && <a className="main" href="#/scotch/learn">{taught ? 'Learn next line' : 'Start learning'}</a>}
+  </div>;
+}
+
 export function Lines({ book, progress }: { book: Book; progress: Progress }) {
   const { level } = useSettings(), here = book.lines.filter((l) => l.level === level);
   return (
@@ -34,13 +45,13 @@ export function Lines({ book, progress }: { book: Book; progress: Progress }) {
       <header className="head"><Back to="/" label="Back to openings" /><h1>{book.title}</h1></header>
       <div className="tabs" role="group" aria-label="Level">{LEVELS.map((l) => <button key={l} type="button" aria-pressed={l === level} onClick={() => setSettings({ level: l })}>{levelName(l)}</button>)}</div>
       <div className="body">
-        {(['main', 'punish'] as const).map((kind) => { const rows = here.filter((l) => l.kind === kind).sort(byTrigger); return (
-          <section key={kind} className={`group-${kind}`}>
-            <div className="row"><h2>{kind === 'main' ? 'Main lines' : 'Punish mistakes'}</h2><span>{rows.length} lines</span></div>
-            {rows.map((l) => <a key={l.id} href={`#/scotch/line/${l.id}`}><b>{l.trigger}</b><span>{l.title}</span><small>{progress.learned(l) ? 'Learned' : progress.seen(l) ? 'Started' : 'New'}</small></a>)}
-          </section>); })}
+        {chapters(book, level).map((c) => (
+          <section key={c.title}>
+            <div className="row"><h2>{c.title}</h2><span>{c.lines.length === 1 ? '1 line' : `${c.lines.length} lines`}</span></div>
+            {c.lines.map((l) => <a key={l.id} className={`is-${l.kind}`} href={`#/scotch/line/${l.id}`}><b>{l.trigger}</b><span>{l.title}</span><small>{progress.learned(l) ? 'Learned' : progress.taught(l) ? 'Practising' : 'New'}</small></a>)}
+          </section>))}
       </div>
-      <div className="foot"><a className="main" href="#/scotch/practise">Practise {level} lines</a></div>
+      <Foot lesson={!!nextLesson(book, level, progress)} taught={here.some((l) => progress.taught(l))} />
     </div>
   );
 }

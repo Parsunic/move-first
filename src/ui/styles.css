@@ -10,8 +10,8 @@ h1,h2,p{margin:0}a{color:inherit;text-decoration:none}button{font:inherit;color:
 
 /* buttons */
 .buttons{display:flex;gap:10px}
-.buttons button,.main{flex:1;height:52px;border-radius:10px;background:var(--raised);color:var(--ink);font-size:16px;font-weight:600;display:flex;align-items:center;justify-content:center;transition:background .15s}
-.buttons .main,.main{background:var(--ink);color:var(--bg)}
+.buttons button,.foot a,.main{flex:1;height:52px;border-radius:10px;background:var(--raised);color:var(--ink);font-size:16px;font-weight:600;display:flex;align-items:center;justify-content:center;transition:background .15s}
+.buttons .main,.foot .main,.main{background:var(--ink);color:var(--bg)}
 .buttons button:disabled{color:#8d8a83;cursor:default}
 @media(hover:hover){.buttons button:not(:disabled):hover{background:#4A4742}.buttons .main:hover,.main:hover{background:#fff!important}}
 
@@ -64,7 +64,7 @@ h1,h2,p{margin:0}a{color:inherit;text-decoration:none}button{font:inherit;color:
 /* pages */
 .page{height:100dvh;display:flex;flex-direction:column;max-width:560px;margin-inline:auto}
 .page .body{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain}
-.page .foot{padding:16px var(--pad) calc(28px + var(--sab))}
+.page .foot{display:flex;gap:10px;padding:16px var(--pad) calc(28px + var(--sab))}
 .row{display:flex;justify-content:space-between;align-items:baseline;gap:12px}.row span{color:var(--muted);font-size:16px}
 .top{display:flex;align-items:center;justify-content:space-between;padding:calc(20px + var(--sat)) 12px 14px var(--pad)}
 .logo{white-space:nowrap;font-weight:700;letter-spacing:-.035em;line-height:1;display:inline-flex;gap:.22em;align-items:baseline}
@@ -75,7 +75,7 @@ h1,h2,p{margin:0}a{color:inherit;text-decoration:none}button{font:inherit;color:
 .tabs button{height:44px;border-radius:7px;color:var(--muted);font-size:15px;font-weight:600}.tabs button[aria-pressed=true]{background:#4A4742;color:var(--ink)}
 section{padding:24px var(--pad) 0}section .row{padding-bottom:8px}section h2{font-size:17px;font-weight:700}section .row span{font-size:15px}
 section>a{min-height:52px;border-top:1px solid var(--rule);display:grid;grid-template-columns:minmax(82px,auto) minmax(0,1fr) auto;align-items:center;column-gap:8px;font-size:16px}
-section>a b{font-weight:600}.group-punish>a b{color:var(--miss)}section>a span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}section>a small{font-size:15px;color:var(--muted)}
+section>a b{font-weight:600}.page section>a.is-punish b{color:var(--miss)}section>a span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}section>a small{font-size:15px;color:var(--muted)}
 .settings h2{margin-bottom:12px}.settings{padding-bottom:28px}
 .choices{display:grid;gap:10px}.choices.five{grid-template-columns:repeat(3,minmax(0,1fr))}.choices.two{grid-template-columns:repeat(2,minmax(0,1fr))}
 .choices button{display:grid;justify-items:center;gap:8px;padding:10px 6px 12px;border-radius:10px;background:var(--well);font-size:15px;font-weight:600;color:var(--muted);line-height:1.2}

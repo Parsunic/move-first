@@ -6,16 +6,45 @@ const main = book.lines.find((l) => l.id === 'scotch-beginner-main-01')!;
 const punish = book.lines.find((l) => l.kind === 'punish' && l.moves[8] === 'Be3' && l.moves[9] === 'Nf6')!;
 const headline = (p: Page) => p.locator('.say h2');
 
-test('learn a line by tapping, then see the lesson', async ({ page }) => {
+const press = (p: Page, name: string) => p.getByRole('button', { name, exact: true }).click();
+
+test('a new line is shown first, then asked for from memory', async ({ page }) => {
   await open(page, `/scotch/line/${main.id}`);
+  await expect(page.locator('.count')).toHaveText('Learn');
+  await press(page, 'Continue');
   await expect(headline(page)).toHaveText('Play e4.');
   await playTo(page, main, 0, main.moves.length);
   await expect(headline(page)).toHaveText('That is the whole line.');
   await expect(page.locator('.say p')).toHaveText(main.lesson);
+  await press(page, 'Now you try');
+  await expect(page.locator('.count')).toHaveText('From memory');
+  await press(page, 'Start');
+  await expect(headline(page)).toHaveText('You have White.');
+  await playTo(page, main, 0, main.moves.length);
+  await press(page, 'Back to lines');
+  // Rows look like rows, whichever kind they are.
+  expect(new Set(await page.locator('section > a').evaluateAll((els) => els.map((e) => getComputedStyle(e).backgroundColor))).size).toBe(1);
+  await expect(page.locator(`a[href="#/scotch/line/${main.id}"] small`)).toHaveText('Practising');
+});
+
+test('a new player starts with how the Scotch starts, then goes down the first branch', async ({ page }) => {
+  await open(page);
+  await expect(page.getByRole('link', { name: 'Practise' })).toHaveCount(0);
+  await page.getByRole('link', { name: 'Start learning' }).click();
+  await expect(headline(page)).toHaveText('How the Scotch Game starts.');
+  for (const go of ['Continue', 'Start']) {
+    await press(page, go); await playTo(page, main, 0, 5);
+    await expect(headline(page)).toHaveText('That is the whole line.');
+    await press(page, go === 'Continue' ? 'Now you try' : 'Next line');
+  }
+  await expect(headline(page)).toHaveText('Carry on from move 3.');
+  await expect(page.locator('.say p')).toContainText('3...exd4');
+  await press(page, 'Continue'); await myTurn(page);
+  await expect(headline(page)).toHaveText('Play Nxd4.');
 });
 
 test('a piece can be dragged with a finger, and lifts above it', async ({ page, browserName }) => {
-  await open(page, `/scotch/line/${main.id}`);
+  await open(page, `/scotch/line/${main.id}`); await press(page, 'Continue');
   const box = async (s: string) => { const b = (await sq(page, s).boundingBox())!; return { x: b.x + b.width / 2, y: b.y + b.height / 2 }; };
   const a = await box('e2'), b = await box('e4'), path = Array.from({ length: 8 }, (_, i) => ({ x: a.x, y: a.y + ((b.y - a.y) * (i + 1)) / 8 }));
   // Chromium can be sent real touches. Elsewhere, send the pointer events a finger makes.
@@ -58,9 +87,15 @@ test('hint selects the piece, show move points at the square', async ({ page }) 
   await expect(headline(page)).toHaveText('Play Nxd4.');
 });
 
-test('an announced mistake carries its mark, and solving it explains both sides', async ({ page }) => {
-  await open(page, `/scotch/line/${punish.id}`);
+test('a mistake is taught from the last fork, then asked with its mark, and explained', async ({ page }) => {
+  await seed(page, [main]); await open(page, `/scotch/line/${punish.id}`);
   await expect(page.locator('h1')).toHaveText('Punish 5...Nf6');
+  await expect(headline(page)).toHaveText('Back to move 5.');
+  await expect(page.locator('.say p')).toHaveText('You know what to do against 5...Qf6. This time Black plays 5...Nf6, which is a mistake.');
+  await press(page, 'Continue');
+  await expect(headline(page)).toHaveText('Punish Nf6 with Nxc6.');
+  await playTo(page, punish, 10, punish.moves.length);
+  await press(page, 'Now you try'); await press(page, 'Start');
   await expect(headline(page)).toHaveText('Nf6 is a mistake. Punish it.');
   await expect(page.locator('.line .bad')).toHaveText('Nf6' + punish.mark);
   await tapMove(page, 'd4c6');
@@ -115,7 +150,7 @@ test('a hidden mistake looks exactly like a normal drill until I move', async ({
 });
 
 test('named openings and slow moves are not misses', async ({ page }) => {
-  await open(page, `/scotch/line/${main.id}`);
+  await open(page, `/scotch/line/${main.id}`); await press(page, 'Continue');
   await tapMove(page, 'e2e4'); await myTurn(page);
   await expect(page.locator('.line')).toContainText('e5');
   await tapMove(page, 'f2f4');

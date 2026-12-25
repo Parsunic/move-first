@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import { buildQueue, makeRun, OPENING, Progress } from '../src/core/progress';
+import { chapters, lesson, nextLesson, OPENING, pathOf } from '../src/core/path';
+import { buildQueue, makeRun, Progress } from '../src/core/progress';
 import { narrate } from '../src/core/narrate';
-import { begin, fensOf, punishPly, reducer, say, uciOf, type Attempt } from '../src/core/trainer';
+import { begin, fensOf, punishPly, reducer, say, uciOf, type Attempt, type Run } from '../src/core/trainer';
 import type { Line } from '../src/core/types';
 import { book, find } from './helpers';
 
@@ -77,7 +78,52 @@ describe('the practice queue', () => {
     const count = (q: Progress) => { let c = 0; for (let i = 0; i < 300; i++) c += buildQueue(lines, q).filter((x) => x === punish.id).length; return c; };
     expect(count(p)).toBeGreaterThan(count(all));
   });
-  it('introduces at most three new lines at a time', () => {
-    for (let i = 0; i < 50; i++) expect(new Set(buildQueue(lines, new Progress([]))).size).toBeLessThanOrEqual(3);
+  it('never asks about a line I have not been taught', () => {
+    expect(buildQueue(lines, new Progress([]))).toEqual([]);
+    const two = [main, punish], p = new Progress(two.flatMap((l) => drill(l, 1)));
+    for (let i = 0; i < 50; i++) { const q = buildQueue(lines, p); expect(q.length).toBeGreaterThan(1); for (const id of q) expect(p.taught(find((l) => l.id === id))).toBe(true); }
+  });
+});
+
+describe('teaching', () => {
+  const play = (run: Run): { attempts: Attempt[]; first: string; asked: string[] } => {
+    let s = begin(run); const first = say(book, s).headline, asked: string[] = [];
+    while (s.phase !== 'done') {
+      if (s.phase === 'you') asked.push(say(book, s).headline);
+      s = step(s, s.phase === 'opponent' ? { type: 'reply' } : s.phase === 'you' ? { type: 'play', uci: uciOf(run.line)[s.ply], ms: 1, at: 1 } : { type: 'next' });
+    }
+    return { attempts: s.attempts, first, asked };
+  };
+  const levels = ['beginner', 'intermediate', 'advanced'] as const;
+
+  it('covers every line once, starting with how the opening starts', () => {
+    for (const level of levels) expect(pathOf(book, level).map((l) => l.id).sort()).toEqual(book.lines.filter((l) => l.level === level).map((l) => l.id).sort());
+    expect(nextLesson(book, 'beginner', new Progress([]))!.moves).toEqual(['e4', 'e5', 'Nf3', 'Nc6', 'd4']);
+  });
+  it('goes down the usual line first, then comes back to each other choice', () => {
+    expect(chapters(book, 'beginner').map((c) => c.title)).toEqual(['If Black plays 4...Bc5', 'If Black plays 4...Nf6', 'If Black plays 4...Nxd4', 'If Black plays 4...d6', 'If Black plays 4...Ne5', 'If Black skips 3...exd4']);
+    expect(pathOf(book, 'beginner')[0].id).toBe('scotch-beginner-main-01');
+  });
+  it('shows every move before asking for it, on the whole course', () => {
+    const done: Attempt[] = [];
+    for (const level of levels) for (;;) {
+      const p = new Progress(done), line = nextLesson(book, level, p);
+      if (!line) break;
+      const shown = lesson(book, line, p, 's', 'learn'), learn = play(shown);
+      expect(learn.asked.every((h) => /^(Play|Castle|Punish) .+\.$/.test(h)), learn.asked.join(' | ')).toBe(true);
+      const recall = lesson(book, line, p, 's', 'recall', shown.start);
+      expect(recall.start).toBe(shown.start);
+      // The moves before the start are ones I already know.
+      const known = new Set([...done, ...learn.attempts].map((a) => a.key + a.played));
+      for (let i = 0; i < line.moves.length; i += 2) expect(known.has(fensOf(line)[i].split(' ').slice(0, 4).join(' ') + line.moves[i]), `${line.id} move ${i}`).toBe(true);
+      if (line.kind === 'punish') expect(shown.start).toBeLessThanOrEqual(line.mistakePly!);
+      done.push(...learn.attempts, ...play(recall).attempts);
+      expect(new Progress(done).taught(line)).toBe(true);
+    }
+    expect(book.lines.every((l) => new Progress(done).taught(l))).toBe(true);
+  });
+  it('being shown a mistake does not count as solving it', () => {
+    const p = new Progress([1, 2, 3].flatMap(() => play(lesson(book, punish, new Progress([]), 's', 'learn')).attempts));
+    expect(p.taught(punish)).toBe(true); expect(p.solvedTwice(punish)).toBe(false);
   });
 });

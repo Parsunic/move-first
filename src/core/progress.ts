@@ -1,6 +1,7 @@
 /** Everything derived from the saved attempts. */
 import type { Book } from './book';
 import { keyOf } from './graph';
+import { OPENING } from './path';
 import { fensOf, punishPly, type Attempt, type Run } from './trainer';
 import type { Level, Line } from './types';
 
@@ -10,19 +11,21 @@ export const LEVELS: Level[] = ['beginner', 'intermediate', 'advanced'];
 
 export class Progress {
   private byPosition = new Map<string, Attempt[]>();
-  private walked = new Set<string>();
-  private tried = new Set<string>();
   constructor(readonly attempts: Attempt[]) {
     for (const a of attempts) {
       const k = a.key + '|' + a.wanted;
       this.byPosition.set(k, [...(this.byPosition.get(k) ?? []), a]);
-      (a.mode === 'learn' ? this.walked : this.tried).add(a.line);
     }
   }
   private at(line: Line, ply: number) { return this.byPosition.get(keyOf(fensOf(line)[ply]) + '|' + line.moves[ply]) ?? []; }
   private mine(line: Line) { return line.moves.flatMap((_, i) => ((i % 2 === 0) === (line.side === 'white') ? [i] : [])); }
 
-  seen(line: Line) { return this.walked.has(line.id) || this.tried.has(line.id); }
+  /** I have been shown the whole line, or have already played all of it right. Nothing else is ever asked. */
+  taught(line: Line) {
+    const all = this.mine(line);
+    return this.at(line, all.at(-1)!).some((a) => a.mode === 'learn' && a.line === line.id)
+      || all.every((p) => this.at(line, p).some((a) => a.mode === 'drill' && a.attempt === 1 && !a.hint && RIGHT.has(a.result)));
+  }
   /** Answered right first time, without help, on two different days. */
   positionLearned(line: Line, ply: number) {
     const days = new Set(this.at(line, ply).filter((a) => a.mode === 'drill' && a.attempt === 1 && !a.hint && RIGHT.has(a.result)).map((a) => day(a.at)));
@@ -31,7 +34,7 @@ export class Progress {
   learned(line: Line) { return this.mine(line).every((p) => this.positionLearned(line, p)); }
   /** The announced stage ends once the mistake has been punished twice in a row. */
   solvedTwice(line: Line) {
-    const first = this.at(line, punishPly(line)).filter((a) => a.attempt === 1 && a.line === line.id);
+    const first = this.at(line, punishPly(line)).filter((a) => a.mode === 'drill' && a.attempt === 1 && a.line === line.id);
     return first.length >= 2 && first.slice(-2).every((a) => RIGHT.has(a.result) && !a.hint);
   }
   /** Lines with positions I get wrong come up more often. */
@@ -50,24 +53,20 @@ export class Progress {
     return null;
   }
 }
-/** Half-moves every Scotch line shares: 1.e4 e5 2.Nf3 Nc6 3.d4. */
-export const OPENING = 5;
 
-const MISTAKES = 0.4, LENGTH = 8, NEW = 3;
-/** Line ids for a mixed drill: about 60% sound play and 40% mistakes, never the same order as last time. */
-export function buildQueue(lines: Line[], p: Progress, last: string[] = [], rng = Math.random): string[] {
+const MISTAKES = 0.4, LENGTH = 8;
+/** Line ids for a mixed drill of lines I have been taught: about 60% sound play and 40% mistakes, never the same order as last time. */
+export function buildQueue(all: Line[], p: Progress, last: string[] = [], rng = Math.random): string[] {
+  const lines = all.filter((l) => p.taught(l)), length = Math.min(LENGTH, lines.length * 2);
   const make = () => {
     const out: Line[] = [];
-    let fresh = 0;
-    for (let i = 0; i < LENGTH; i++) {
+    for (let i = 0; i < length; i++) {
       const kind = rng() < MISTAKES ? 'punish' : 'main';
-      const known = (l: Line) => p.seen(l) || out.includes(l);
-      const free = lines.filter((l) => l.kind === kind && l !== out.at(-1) && (known(l) || fresh < NEW));
+      const rest = lines.filter((l) => l !== out.at(-1)), same = rest.filter((l) => l.kind === kind), free = same.length ? same : rest;
       const unused = free.filter((l) => !out.includes(l)), pool = unused.length ? unused : free;
       if (!pool.length) continue;
       let r = rng() * pool.reduce((s, l) => s + p.weight(l), 0);
       const pick = pool.find((l) => (r -= p.weight(l)) < 0) ?? pool.at(-1)!;
-      if (!known(pick)) fresh++;
       out.push(pick);
     }
     return out.map((l) => l.id);
@@ -77,13 +76,12 @@ export function buildQueue(lines: Line[], p: Progress, last: string[] = [], rng 
   return q;
 }
 
-/** How a line is trained next. `mixed` is a practice session, where a known mistake stays hidden. */
+/** How a line I have been taught is trained next. `mixed` is a practice session, where a known mistake stays hidden. */
 export function makeRun(book: Book, line: Line, p: Progress, session: string, mixed: boolean): Run {
   const base = { line, session };
   if (line.kind === 'punish') {
     if (mixed && p.solvedTwice(line)) return { ...base, mode: 'drill', stage: 'hidden', start: p.start(line), title: book.title };
     return { ...base, mode: 'drill', stage: 'announced', start: line.mistakePly!, title: `Punish ${line.trigger}` };
   }
-  if (!p.seen(line)) return { ...base, mode: 'learn', start: p.start(line), title: line.title };
   return { ...base, mode: 'drill', start: p.start(line), title: mixed ? book.title : line.title };
 }

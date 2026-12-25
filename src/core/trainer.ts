@@ -8,7 +8,10 @@ import type { Line } from './types';
 
 export type Mode = 'learn' | 'drill';
 export type Stage = 'announced' | 'hidden';
-export interface Run { line: Line; mode: Mode; stage?: Stage; start: number; title: string; session: string }
+export interface Words { headline: string; text: string }
+/** Said before the first move: where we are and what happens next. */
+export type Intro = Words;
+export interface Run { line: Line; mode: Mode; stage?: Stage; start: number; title: string; session: string; intro?: Intro }
 
 /** Everything phase 2 needs to set a first schedule. */
 export interface Attempt {
@@ -28,7 +31,7 @@ export interface Attempt {
   session: string;
 }
 
-export type Phase = 'opponent' | 'you' | 'feedback' | 'solved' | 'done';
+export type Phase = 'intro' | 'opponent' | 'you' | 'feedback' | 'solved' | 'done';
 export interface Tried { san: string; uci: string; fen: string; verdict: Verdict; move?: BookMove }
 export interface State {
   run: Run;
@@ -76,7 +79,10 @@ const at = (s: State, ply: number): State => ({
   ...s, ply, tried: undefined, answers: 0, hint: false, shown: false, clean: true,
   phase: ply >= s.run.line.moves.length ? 'done' : mine(s.run.line, ply) ? 'you' : 'opponent',
 });
-export const begin = (run: Run): State => at({ run, ply: 0, phase: 'you', answers: 0, hint: false, shown: false, revealed: run.stage === 'announced', clean: true, attempts: [] }, run.start);
+export const begin = (run: Run): State => {
+  const s = at({ run, ply: 0, phase: 'you', answers: 0, hint: false, shown: false, revealed: run.stage === 'announced', clean: true, attempts: [] }, run.start);
+  return run.intro ? { ...s, phase: 'intro' } : s;
+};
 
 /** After my move is on the board: pause to explain a punished mistake, otherwise carry on. */
 const advance = (s: State): State => (s.ply === punishPly(s.run.line) ? { ...s, ply: s.ply + 1, phase: 'solved', revealed: true, tried: undefined } : at(s, s.ply + 1));
@@ -105,13 +111,13 @@ export const reducer = (book: Book) => function step(s: State, a: Action): State
     }
     case 'retry': return s.phase === 'feedback' && s.tried!.verdict !== 'accepted' ? { ...s, phase: 'you', tried: undefined } : s;
     case 'next':
+      if (s.phase === 'intro') return at(s, s.ply);
       if (s.phase === 'solved') return at(s, s.ply);
       return s.phase === 'feedback' && s.tried!.verdict === 'accepted' ? advance(s) : s;
   }
 };
 
 /* ---- what to say ---- */
-export interface Words { headline: string; text: string }
 const reason = (book: Book, line: Line, ply: number) => book.positions[keyOf(fensOf(line)[ply])]?.reasons[line.moves[ply]] ?? '';
 
 export function say(book: Book, s: State): Words {
@@ -120,6 +126,7 @@ export function say(book: Book, s: State): Words {
   const Me = line.side === 'white' ? 'White' : 'Black', Foe = line.side === 'white' ? 'Black' : 'White';
   const lastMine = s.ply - (mine(line, s.ply) ? 2 : 1);
   const lastReason = lastMine >= 0 ? reason(book, line, lastMine) : '';
+  if (s.phase === 'intro') return s.run.intro!;
   if (s.phase === 'done') return { headline: 'That is the whole line.', text: line.lesson };
   if (s.phase === 'solved') {
     const n = book.punish[line.id];
@@ -130,7 +137,7 @@ export function say(book: Book, s: State): Words {
     if (t.verdict === 'accepted') return { headline: `${t.san} works too.`, text: `This line plays ${wanted}. ${reason(book, line, s.ply)}` };
     return { headline: t.move!.headline, text: t.move!.text };
   }
-  if (s.phase === 'you' && (mode === 'learn' || s.shown)) return { headline: wanted.startsWith('O-O') ? `Castle with ${wanted}.` : `Play ${wanted}.`, text: reason(book, line, s.ply) };
+  if (s.phase === 'you' && (mode === 'learn' || s.shown)) return { headline: s.ply === punished && s.revealed ? `Punish ${bad} with ${wanted}.` : wanted.startsWith('O-O') ? `Castle with ${wanted}.` : `Play ${wanted}.`, text: reason(book, line, s.ply) };
   if (s.phase === 'you' && s.ply === punished && s.revealed) return { headline: `${bad} is a mistake. Punish it.`, text: 'Look at what it left behind, then find the move that uses it.' };
   if (s.ply === 0) return { headline: `You have ${Me}.`, text: 'Start the game.' };
   if (s.phase === 'opponent') return { headline: `${Foe} to move.`, text: lastReason };

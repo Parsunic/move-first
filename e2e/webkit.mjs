@@ -28,6 +28,8 @@ try {
   await call('POST', `${P}/window/rect`, { width: 390, height: 900 });
   await call('POST', `${P}/url`, { url: `${BASE}/#/scotch/line/scotch-beginner-main-01` });
   console.log('engine:', await js('return navigator.userAgent'));
+  await until('the introduction', 'return !!document.querySelector(".panel .main")');
+  await js('document.querySelector(".panel .main").click()');
   await until('the board', 'return !!document.querySelector(".board.live")');
   await js('window.seen=[];addEventListener("pointerdown",e=>seen.push(e.pointerType),true)');
 
