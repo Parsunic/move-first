@@ -30,12 +30,12 @@ export function Train({ book, run, count, nextLabel, repeatLabel = 'Repeat', onA
   const settings = useSettings(), step = useMemo(() => reducer(book), [book]);
   const [s, send] = useReducer(step, run, begin);
   const { line } = run, fens = fensOf(line), moves = uciOf(line), side = line.side;
-  const [why, setWhy] = useState(-1), [view, setView] = useState<number | null>(null);
+  const [view, setView] = useState<number | null>(null);
   const since = useRef(performance.now()), saved = useRef(0);
   const stamp = useCallback(() => ({ ms: performance.now() - since.current, at: Date.now() }), []);
 
   useEffect(() => { for (; saved.current < s.attempts.length; saved.current++) onAttempt(s.attempts[saved.current]); }, [s.attempts, onAttempt]);
-  useEffect(() => { since.current = performance.now(); setView(null); setWhy(-1); }, [s.ply, s.phase]);
+  useEffect(() => { since.current = performance.now(); setView(null); }, [s.ply, s.phase]);
   useEffect(() => {
     if (s.phase !== 'opponent') return;
     const t = setTimeout(() => send({ type: 'reply' }), REPLY_MS);
@@ -44,16 +44,7 @@ export function Train({ book, run, count, nextLabel, repeatLabel = 'Repeat', onA
 
   /* the refutation, one move at a time */
   const tried = s.tried, refutation = tried?.move?.line;
-  const proof = useMemo(() => {
-    if (!tried) return [];
-    const c = new Chess(tried.fen);
-    return (refutation ?? []).map((u) => { const m = c.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] }); return { san: m.san, uci: u, fen: m.after }; });
-  }, [tried, refutation]);
-  useEffect(() => {
-    if (why < 0 || why >= proof.length) return;
-    const t = setTimeout(() => setWhy(why + 1), why === 0 ? WHY_FIRST : WHY_NEXT);
-    return () => clearTimeout(t);
-  }, [why, proof.length]);
+  const { proof, why, setWhy, whyAt } = useProof(tried?.fen, refutation);
 
   const play = (uci: string) => { haptic.move(); send({ type: 'play', uci, ...stamp() }); };
   const verdict = tried?.verdict;
@@ -77,7 +68,7 @@ export function Train({ book, run, count, nextLabel, repeatLabel = 'Repeat', onA
 
   /* what the board shows */
   const teach = s.phase === 'you' && (run.mode === 'learn' || s.shown), wanted = moves[s.ply];
-  const at = view ?? s.ply, whyAt = Math.min(why, proof.length);
+  const at = view ?? s.ply;
   const board = tried
     ? whyAt > 0 ? { fen: proof[whyAt - 1].fen, last: proof[whyAt - 1].uci } : { fen: tried.fen, last: tried.uci, bad: verdict === 'miss', arrows: verdict === 'miss' ? tried.move?.arrows : undefined }
     : { fen: view === null ? fenAt(s) : fens[at], last: moves[at - 1] };
@@ -119,8 +110,25 @@ export function Train({ book, run, count, nextLabel, repeatLabel = 'Repeat', onA
   );
 }
 
+/** Plays out the reply to a wrong move, one move at a time. `why` is -1 until I ask. */
+export function useProof(fen: string | undefined, line: string[] | undefined) {
+  const [why, setWhy] = useState(-1);
+  const proof = useMemo(() => {
+    if (!fen) return [];
+    const c = new Chess(fen);
+    return (line ?? []).map((u) => { const m = c.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] }); return { san: m.san, uci: u, fen: m.after }; });
+  }, [fen, line]);
+  useLayoutEffect(() => { setWhy(-1); }, [proof]);
+  useEffect(() => {
+    if (why < 0 || why >= proof.length) return;
+    const t = setTimeout(() => setWhy(why + 1), why === 0 ? WHY_FIRST : WHY_NEXT);
+    return () => clearTimeout(t);
+  }, [why, proof.length]);
+  return { proof, why, setWhy, whyAt: Math.min(why, proof.length) };
+}
+
 /** Steps the text size down until it fits, so the panel never scrolls and the board never moves. */
-function useFit(content: string) {
+export function useFit(content: string) {
   const ref = useRef<HTMLDivElement>(null);
   useLayoutEffect(() => {
     const el = ref.current!;

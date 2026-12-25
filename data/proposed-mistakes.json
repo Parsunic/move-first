@@ -1,0 +1,247 @@
+[
+ {
+  "opening": "scotch",
+  "from": "scotch-beginner-main-01",
+  "before": [
+   "e4",
+   "e5",
+   "Nf3"
+  ],
+  "mistake": "2...Bc5",
+  "games": 10582,
+  "share": 3,
+  "cost": 166,
+  "forYou": 191,
+  "after": [
+   "3. Nxe5",
+   "3...d6",
+   "4. Nf3",
+   "4...Nf6",
+   "5. d4"
+  ]
+ },
+ {
+  "opening": "scotch",
+  "from": "scotch-beginner-main-01",
+  "before": [
+   "e4",
+   "e5",
+   "Nf3"
+  ],
+  "mistake": "2...d5",
+  "games": 6999,
+  "share": 2,
+  "cost": 81,
+  "forYou": 106,
+  "after": [
+   "3. exd5",
+   "3...e4",
+   "4. Qe2",
+   "4...Nf6",
+   "5. Nc3"
+  ]
+ },
+ {
+  "opening": "scotch",
+  "from": "scotch-beginner-main-01",
+  "before": [
+   "e4",
+   "e5",
+   "Nf3"
+  ],
+  "mistake": "2...Qf6",
+  "games": 6709,
+  "share": 2,
+  "cost": 100,
+  "forYou": 125,
+  "after": [
+   "3. Nc3",
+   "3...Nc6",
+   "4. Bc4",
+   "4...d6",
+   "5. d4"
+  ]
+ },
+ {
+  "opening": "scotch",
+  "from": "scotch-beginner-main-03",
+  "before": [
+   "e4",
+   "e5",
+   "Nf3",
+   "Nc6",
+   "d4",
+   "exd4",
+   "Nxd4",
+   "Nxd4",
+   "Qxd4"
+  ],
+  "mistake": "5...Nf6",
+  "games": 2076,
+  "share": 23,
+  "cost": 137,
+  "forYou": 207,
+  "after": [
+   "6. e5",
+   "6...c5",
+   "7. Qe3",
+   "7...Nd5",
+   "8. Qf3"
+  ]
+ },
+ {
+  "opening": "scotch",
+  "from": "scotch-beginner-main-02",
+  "before": [
+   "e4",
+   "e5",
+   "Nf3",
+   "Nc6",
+   "d4",
+   "exd4",
+   "Nxd4",
+   "Nf6",
+   "Nc3"
+  ],
+  "mistake": "5...Nxd4",
+  "games": 1621,
+  "share": 41,
+  "cost": 111,
+  "forYou": 120,
+  "after": [
+   "6. Qxd4",
+   "6...d6",
+   "7. Bf4",
+   "7...Be7",
+   "8. O-O-O"
+  ]
+ },
+ {
+  "opening": "scotch",
+  "from": "scotch-beginner-main-03",
+  "before": [
+   "e4",
+   "e5",
+   "Nf3",
+   "Nc6",
+   "d4",
+   "exd4",
+   "Nxd4",
+   "Nxd4",
+   "Qxd4"
+  ],
+  "mistake": "5...b6",
+  "games": 782,
+  "share": 9,
+  "cost": 83,
+  "forYou": 153,
+  "after": [
+   "6. Nc3",
+   "6...Bb7",
+   "7. Bf4",
+   "7...Nf6",
+   "8. f3"
+  ]
+ },
+ {
+  "opening": "caro-kann",
+  "from": "caro-main-05",
+  "before": [
+   "e4",
+   "c6",
+   "d4",
+   "d5",
+   "Nc3",
+   "dxe4"
+  ],
+  "mistake": "4. f3",
+  "games": 431,
+  "share": 7,
+  "cost": 92,
+  "forYou": 73,
+  "after": [
+   "4...exf3",
+   "5. Nxf3",
+   "5...Nf6",
+   "6. h3",
+   "6...Bf5"
+  ]
+ },
+ {
+  "opening": "scotch",
+  "from": "scotch-beginner-main-05",
+  "before": [
+   "e4",
+   "e5",
+   "Nf3",
+   "Nc6",
+   "d4",
+   "d6",
+   "d5"
+  ],
+  "mistake": "4...Nd4",
+  "games": 312,
+  "share": 19,
+  "cost": 144,
+  "forYou": 237,
+  "after": [
+   "5. Nxd4",
+   "5...exd4",
+   "6. Qxd4",
+   "6...Nf6",
+   "7. Bb5+"
+  ]
+ },
+ {
+  "opening": "scotch",
+  "from": "scotch-beginner-main-03",
+  "before": [
+   "e4",
+   "e5",
+   "Nf3",
+   "Nc6",
+   "d4",
+   "exd4",
+   "Nxd4",
+   "Nxd4",
+   "Qxd4"
+  ],
+  "mistake": "5...Qe7",
+  "games": 240,
+  "share": 3,
+  "cost": 107,
+  "forYou": 177,
+  "after": [
+   "6. Nc3",
+   "6...Qc5",
+   "7. Qd3",
+   "7...Nf6",
+   "8. Be3"
+  ]
+ },
+ {
+  "opening": "scotch",
+  "from": "scotch-beginner-punish-02",
+  "before": [
+   "e4",
+   "e5",
+   "Nf3",
+   "Nc6",
+   "d4",
+   "Nf6",
+   "d5"
+  ],
+  "mistake": "4...Nd4",
+  "games": 162,
+  "share": 31,
+  "cost": 429,
+  "forYou": 579,
+  "after": [
+   "5. Nxe5",
+   "5...d6",
+   "6. Nc4",
+   "6...c5",
+   "7. Bd3"
+  ]
+ }
+]

@@ -5,10 +5,12 @@ import { findLine, lesson, nextLesson, type Step } from '../core/path';
 import { buildQueue, levelIn, makeRun, Progress, reviewQueue } from '../core/progress';
 import type { Attempt, Run } from '../core/trainer';
 import type { Line } from '../core/types';
+import { startSync, syncSoon } from '../store/sync';
 import { getValue, keepData, loadAttempts, saveAttempt, setValue } from '../store/db';
 import { still } from './Brand';
 import { Loader, LOADERS } from './Loader';
 import { Home, Lines, ProgressPage, SettingsPage } from './Pages';
+import { Play } from './Play';
 import { go } from './Screen';
 import { setSettings, useSettings } from './settings';
 import { Train } from './Train';
@@ -31,9 +33,10 @@ export function App() {
     Promise.all(Object.values(DATA).map((get) => get())).then((all) => setBooks(all.map((m) => m.default as Book)), () => setFailed(true));
     loadAttempts().then(setAttempts);
     const t = setTimeout(() => setReady(true), still() ? 0 : LOADER_MS);
-    return () => clearTimeout(t);
+    const stop = startSync(() => { void loadAttempts().then(setAttempts); });
+    return () => { clearTimeout(t); stop(); };
   }, []);
-  const add = useCallback((a: Attempt) => { setAttempts((x) => [...(x ?? []), a]); void saveAttempt(a); keepData(); }, []);
+  const add = useCallback((a: Attempt) => { setAttempts((x) => [...(x ?? []), a]); void saveAttempt(a).then(syncSoon); keepData(); }, []);
   // Reading the clock again on every page keeps fading honest when the app stays open for days.
   const progress = useMemo(() => new Progress(attempts ?? []), [attempts, route]);
 
@@ -43,6 +46,7 @@ export function App() {
   if (route === '/settings') return <SettingsPage />;
   if (route === '/progress') return <ProgressPage books={books} progress={progress} />;
   if (route === '/review') return <Review books={books} progress={progress} onAttempt={add} />;
+  if (route === '/play') return <Play books={books} />;
   if (book) {
     const to = { book, progress, onAttempt: add }, line = page === 'line' && id && findLine(book, id);
     if (line) return <Single key={line.id} {...to} id={line.id} />;

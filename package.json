@@ -13,14 +13,18 @@
     "repertoire": "tsx scripts/build-repertoire.ts",
     "test": "vitest run",
     "e2e": "playwright test",
-    "e2e:webkit": "node e2e/webkit.mjs"
+    "e2e:webkit": "node e2e/webkit.mjs",
+    "play-data": "tsx scripts/build-play.ts",
+    "propose": "tsx scripts/propose-mistakes.ts"
   },
   "dependencies": {
     "@fontsource-variable/schibsted-grotesk": "^5.3.1",
+    "@supabase/supabase-js": "^2.121.0",
     "chess.js": "^1.4.0",
     "idb": "^8.0.4",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
+    "stockfish": "^19.0.2",
     "ts-fsrs": "^5.4.2"
   },
   "devDependencies": {
@@ -29,7 +33,6 @@
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.4.0",
-    "stockfish": "^19.0.2",
     "tsx": "^4.23.16",
     "typescript": "^7.1.2",
     "vite": "^8.4.6",

@@ -69,3 +69,17 @@ ponziani: () => import('../data/ponziani.json'),
 ```
 
 The home screen, teaching order, reviews and unit tests pick it up from there. Run `npm test` and `npm run e2e` before you push.
+
+## 6. Put the common replies first (optional)
+
+The app teaches the reply amateurs play most before the others, and shows how often each one happens. That needs a few hundred thousand Lichess games. `scripts/count-games.cc` explains how to get them. Then run:
+
+```bash
+npm run play-data -- games
+```
+
+```bash
+npm run repertoire -- ponziani
+```
+
+Without this step the branches keep the order of the lines in `data/repertoire.json`.

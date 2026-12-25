@@ -34,4 +34,6 @@ export interface Book {
   lines: Line[];
   positions: Record<string, BookPosition>;
   punish: Record<string, PunishNote>;
+  /** how often amateurs play each move where the big branches start, in percent */
+  replies: Record<string, number>;
 }

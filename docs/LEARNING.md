@@ -12,7 +12,7 @@ What the research says, what the app does about it, and where we are only guessi
 | Finish a session by getting it right | A line you miss in a review or practice session comes back once at the end. | Relearning to one correct answer, as in the same study |
 | Reviews spread out | Each position has its own schedule from [FSRS][fsrs]. You see it again when your chance of remembering it falls to about 90%. | [Kang 2014][kang] (abstract): growing gaps matched equal gaps on the final test, and kept recall higher all through training |
 | Mastery fades | A line goes from Learned to Fading when one of its positions is due. A review brings it back. | Follows from the schedule |
-| Main line first, then branches | You go down one line, then return to the last fork you know. | Common advice in opening courses. We found no study that compares orders |
+| Main line first, then branches | You go down one line, then return to the last fork you know. The reply amateurs play most is taught first. | Common advice in opening courses. We found no study that compares orders. How often each reply is played is counted from Lichess games |
 | Mix it up later | Reviews shuffle lines, openings and mistakes. | [Carvalho 2014][carvalho]: mixing helps to tell similar things apart. It isn't about chess, so this is a guess that it carries over |
 | A reason for every move | One sentence per move, and a specific reason for every wrong one. | Coaches agree on this. "Why" questions are also among the techniques in Dunlosky 2013 |
 | Names for lines | Every line has a name. | [Lupyan 2007][lupyan] (abstract): labels helped people learn new categories, even nonsense labels. Not about chess |
@@ -39,7 +39,6 @@ Nicknames are shown in quotes so nobody mistakes them for theory. They live in `
 ## Ideas not built yet
 
 - Asking for the plan as well as the move: "What is White trying to do here?"
-- Ordering branches by how often they happen in real games. This needs Lichess data, and its opening explorer now asks for a login.
 - A limit on new lines per day, if reviews start to pile up.
 
 [dunlosky]: https://doi.org/10.1177/1529100612453266

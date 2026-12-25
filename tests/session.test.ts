@@ -165,9 +165,10 @@ describe('teaching', () => {
     expect(nextLesson(books[1], 'core', new Progress([]))!.moves).toEqual(['e4', 'c6', 'd4', 'd5']);
   });
   it('goes down the usual line first, then comes back to each other choice', () => {
-    expect(chapters(book, 'beginner').map((c) => c.title)).toEqual(['If Black plays 4...Bc5', 'If Black plays 4...Nf6', 'If Black plays 4...Nxd4', 'If Black plays 4...d6', 'If Black plays 4...Ne5', 'If Black skips 3...exd4']);
+    expect(chapters(book, 'beginner').map((c) => c.title)).toEqual(['If Black plays 4...Nxd4', 'If Black plays 4...Bc5', 'If Black plays 4...Nf6', 'If Black plays 4...d6', 'If Black plays 4...Ne5', 'If Black skips 3...exd4']);
     expect(chapters(books[1], 'core').map((c) => c.title)).toEqual(['If White plays 3. e5', 'If White plays 3. exd5', 'If White plays 3. Nc3', 'If White plays 3. f3', 'If White skips 2. d4']);
-    expect(pathOf(book, 'beginner')[0].id).toBe('scotch-beginner-main-01');
+    // The order follows real games: what people play most is taught first.
+    for (const b of books) for (const level of levelsOf(b)) { const s = chapters(b, level).flatMap((c) => c.share ?? []); expect(s).toEqual([...s].sort((x, y) => y - x)); }
   });
   it.each(books.map((b) => [b.title, b] as const))('shows every move before asking for it, on the whole course: %s', (_, book) => {
     const done: Attempt[] = [];

@@ -71,6 +71,9 @@ h1,h2,p{margin:0}a{color:inherit;text-decoration:none}button{font:inherit;color:
 .logo i{font-style:normal;font-weight:400;opacity:.62}.logo u{text-decoration:none;display:inline-block;min-width:1.2em;min-height:1em;border-bottom:.07em solid;padding-bottom:.1em}
 .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 14px;padding:4px var(--pad) 0}.card{display:block}.card .board{border-radius:4px;overflow:hidden}.card h2{font-size:18px;font-weight:600;padding-top:12px}.card span{color:var(--muted);font-size:15px;line-height:1.4}
 .more{display:flex;align-items:center;min-height:44px;margin:0 var(--pad);font-size:16px;font-weight:600;text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--muted)}
+.links{display:flex;gap:28px;margin:0 var(--pad)}.links .more{margin:0}
+.tabs.flat{margin:0}.tabs.four{grid-template-columns:repeat(4,minmax(0,1fr))}.settings>.note:first-child{padding-bottom:0}.note a{text-decoration:underline;text-underline-offset:3px}
+.foot button.main{flex:1}.foot button:disabled{opacity:.5}
 .note{padding:20px var(--pad);color:var(--muted);font-size:15px;line-height:1.45;text-wrap:pretty}section .note{padding-inline:0}
 .strength{display:block;height:3px;border-radius:2px;background:var(--raised);overflow:hidden}.strength i{display:block;height:100%;border-radius:2px;background:var(--dark)}small .strength{margin-top:4px}
 .stat{padding:12px 0;border-top:1px solid var(--rule)}
@@ -88,6 +91,7 @@ section>a b{font-weight:600}.page section>a.is-punish b{color:var(--miss)}sectio
 .toggle{width:100%;min-height:52px;display:flex;align-items:center;justify-content:space-between;gap:16px;text-align:left}.toggle b{display:block;font-size:17px}.toggle small{font-size:15px;color:var(--muted);line-height:1.4}
 .toggle i{flex:none;width:52px;height:32px;border-radius:16px;background:var(--raised);position:relative;transition:background .2s}.toggle i:after{content:'';position:absolute;left:4px;top:4px;width:24px;height:24px;border-radius:50%;background:var(--ink);transition:transform .2s}
 .toggle[aria-checked=true] i{background:var(--dark)}.toggle[aria-checked=true] i:after{transform:translateX(20px)}
+.account{display:grid;gap:12px;color:var(--muted);font-size:15px;line-height:1.45}.account input{height:52px;padding:0 14px;border-radius:10px;border:1px solid #8d8a83;background:var(--well);color:var(--ink);font:inherit;font-size:16px}.account input::placeholder{color:var(--muted)}.account button{height:52px;border-radius:10px;background:var(--raised);color:var(--ink);font-size:16px;font-weight:600}.account .main{background:var(--ink);color:var(--bg)}.account button:disabled{opacity:.6}
 .problem{justify-content:center;padding:24px;gap:20px}.problem .main{flex:none}
 
 /* loading */

@@ -18,7 +18,8 @@ export function startLine(book: Book): Line {
 }
 export const findLine = (book: Book, id: string) => (id === startId(book) ? startLine(book) : book.lines.find((l) => l.id === id));
 
-export interface Chapter { title: string; lines: Line[] }
+/** `share` is how often amateurs choose this branch, in percent. */
+export interface Chapter { title: string; lines: Line[]; share?: number }
 /** Lines grouped by the opponent's choice. In each group a main line comes first, then the mistakes that leave it, last fork first. */
 export function chapters(book: Book, level: Level): Chapter[] {
   const here = book.lines.filter((l) => l.level === level), { shared: OPENING, trunk: TRUNK } = OPENINGS[book.opening], trunk = book.lines[0].moves.slice(0, TRUNK);
@@ -34,9 +35,9 @@ export function chapters(book: Book, level: Level): Chapter[] {
     return [...out, ...[...left].sort((a, b) => order(a) - order(b))];
   };
   return [...groups].map(([k, all]) => ({ k, all, main: Math.min(...all.filter((l) => l.kind === 'main').map(order)) }))
-    // The usual way on comes before other third moves, and branches with a main line before branches that are only mistakes.
-    .sort((a, b) => Number(!a.k) - Number(!b.k) || (a.main === b.main ? 0 : a.main - b.main))
-    .map(({ k, all }) => ({ title: k ? `If ${Foe} plays ${numbered(TRUNK, k)}` : `If ${Foe} skips ${numbered(OPENING, trunk[OPENING])}`, lines: sort(k, all) }));
+    // The usual way on comes before leaving it early, and the reply people play most comes first.
+    .sort((a, b) => Number(!a.k) - Number(!b.k) || (book.replies[b.k] ?? 0) - (book.replies[a.k] ?? 0) || (a.main === b.main ? 0 : a.main - b.main))
+    .map(({ k, all }) => ({ title: k ? `If ${Foe} plays ${numbered(TRUNK, k)}` : `If ${Foe} skips ${numbered(OPENING, trunk[OPENING])}`, lines: sort(k, all), share: book.replies[k] }));
 }
 export const pathOf = (book: Book, level: Level) => chapters(book, level).flatMap((c) => c.lines);
 

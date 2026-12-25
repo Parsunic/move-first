@@ -140,6 +140,12 @@ if (unchecked) (partial ? warnings : errors).push(`${unchecked} positions still 
 warnings.forEach((w) => console.warn('warning:', w));
 if (errors.length) { errors.slice(0, 40).forEach((e) => console.error('error:', e)); console.error(`${errors.length} errors, nothing written.`); process.exit(1); }
 mkdirSync('src/data', { recursive: true });
-const book: Book = { opening, title: OPENINGS[opening].title, lines: named, positions, punish };
+/* How often amateurs pick each branch. The most common one is taught first. */
+const fork = new Chess(); lines[0].moves.slice(0, OPENINGS[opening].trunk).forEach((m) => fork.move(m));
+const counted = (JSON.parse(readFileSync('data/amateur-replies.json', 'utf8')) as Record<string, { moves: Record<string, number[]> }>)[keyOf(fork.fen())]?.moves ?? {};
+const total = Object.values(counted).flat().reduce((s, n) => s + n, 0), branches = new Set(lines.map((l) => l.moves[OPENINGS[opening].trunk]));
+const replies = Object.fromEntries(Object.entries(counted).filter(([m]) => branches.has(m)).map(([m, n]) => [m, Math.round((n.reduce((s, x) => s + x, 0) / total) * 1000) / 10]));
+if (!total) console.log('note: no amateur counts for this opening yet, so branches keep the order of the lines');
+const book: Book = { opening, title: OPENINGS[opening].title, lines: named, positions, punish, replies };
 writeFileSync(`src/data/${opening}.json`, JSON.stringify(book));
 console.log(`${Object.keys(positions).length} positions, ${count} moves explained.`);

@@ -6,11 +6,19 @@ import { Chess, type Color, type Square } from 'chess.js';
 import { describe, expect, it } from 'vitest';
 import { exchange, Board } from '../src/core/facts';
 import { explain } from '../src/core/explain';
+import { verdict } from '../src/core/play';
 import { book, books } from './helpers';
+import free from './free-play.json';
 
 const TYPE: Record<string, string> = { pawn: 'p', knight: 'n', bishop: 'b', rook: 'r', queen: 'q', king: 'k' };
 const COUNT = ['not at all', 'once', 'twice', 'three times', 'four times', 'five times'];
-const all = books.flatMap((b) => Object.values(b.positions)).flatMap((p) => Object.entries(p.moves).map(([san, m]) => ({ fen: p.fen, san, m })));
+/** Slips from simulated free play games, in positions nobody prepared. */
+const unprepared = free.map((x) => {
+  const c = new Chess(), fens = [c.fen()]; for (const m of x.moves) { c.move(m); fens.push(c.fen()); }
+  const { uci } = x.move, san = c.move({ from: uci.slice(0, 2), to: uci.slice(2, 4), promotion: uci[4] }).san, s = verdict(fens, x.moves, x.move, x.best, x.before).slip!;
+  return { fen: x.fen, san, m: { loss: x.best.cp - x.move.cp, category: '', name: undefined as string | undefined, headline: s.headline, text: s.text.replace(/ \d+\.(\.\.| )\S+ was better\.$/, ''), line: s.line, arrows: s.arrows } };
+});
+const all = [...unprepared, ...books.flatMap((b) => Object.values(b.positions)).flatMap((p) => Object.entries(p.moves).map(([san, m]) => ({ fen: p.fen, san, m: { ...m, category: m.category as string } })))];
 const failures = (check: (x: (typeof all)[number]) => string | false | undefined) => all.flatMap((x) => { const f = check(x); return f ? [`${x.fen} ${x.san}: ${f} :: ${x.m.headline} ${x.m.text}`] : []; }).slice(0, 12);
 /** Legal captures on a square, as if it were `color`'s turn. Pins count. */
 const strikers = (fen: string, sq: string, color: Color) => {
