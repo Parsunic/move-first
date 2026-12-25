@@ -79,10 +79,10 @@ export function explain(ctx: Context): Explanation {
   const loss = best.cp - move.cp;
   const line = (n: number) => made.slice(1, 1 + n).map((m) => m.from + m.to + (m.promotion ?? ''));
     const out = (category: Category, headline: string, sentences: string[], moves: number, arrows: string[] = []): Explanation => {
-    // Keep the leading sentences that fit. The first always stays.
+    // Keep the leading sentences that fit, and a fourth only if it stays short. The first always stays.
     const said: string[] = [];
     const lost = sentences.some((s) => s.startsWith('You also can\'t castle'));
-    for (const s of sentences.filter((s) => s && !(lost && s === 'Your king still needs to castle.'))) if (!said.length || words([...said, s].join(' ')) <= LIMIT) said.push(s);
+    for (const s of sentences.filter((s) => s && !(lost && s === 'Your king still needs to castle.'))) if (!said.length || words([...said, s].join(' ')) <= (said.length < 3 ? LIMIT : 30)) said.push(s);
     return { category, headline, text: said.join(' '), line: line(moves), arrows: [...new Set(arrows)] };
   };
   const the = (sq: Sq, c: Board = a) => { const x = c.get(sq)!; return `${x.color === me ? 'your' : `${Foe}'s`} ${NAME[x.type]} on ${sq}`; };
