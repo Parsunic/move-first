@@ -4,3 +4,5 @@ import { App } from './ui/App';
 import './ui/styles.css';
 
 createRoot(document.getElementById('root')!).render(<App />);
+
+if (import.meta.env.PROD && 'serviceWorker' in navigator) addEventListener('load', () => { void navigator.serviceWorker.register('/sw.js').catch(() => undefined); });

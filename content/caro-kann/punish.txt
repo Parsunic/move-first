@@ -1,0 +1,5 @@
+# After you solve a punish position: why White's move was bad | what your reply exploited.
+caro-punish-01: 5.dxe5 grabs a pawn while no f-pawn protects White's king. | Qh4+ uses the open diagonal. Blocking with g3 loses e4 with check, so the king has to walk.
+caro-punish-02: 2.Qh5 brings the queen out before any other piece. | Nf6 develops and attacks it, so White has to move it again.
+caro-punish-03: 2.Bc4 puts the bishop where your d-pawn can hit it. | d5 attacks the bishop and e4 together, so you gain time.
+caro-punish-04: 4.Bc4 leaves you with the e4 pawn. | Nf6 guards that extra pawn, and White has to spend more moves to win it back.

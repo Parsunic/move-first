@@ -9,7 +9,9 @@ export interface Line {
   side: Side;
   level: Level;
   kind: Kind;
+  /** the opening's real name, or a nickname of ours when it has none */
   title: string;
+  nick?: true;
   trigger: string;
   startPly: number;
   moves: string[];
@@ -20,3 +22,6 @@ export interface Line {
   mistakeCostCp?: number;
   mark?: '?!' | '?' | '??';
 }
+
+/** Nicknames are in quotes, so they can't be mistaken for real opening names. */
+export const nameOf = (l: Line) => (l.nick ? `“${l.title}”` : l.title);

@@ -4,9 +4,9 @@ import type { MascotId } from './Brand';
 import { setHaptics } from './haptics';
 import type { PieceSetId } from './pieces';
 
-export interface Settings { pieces: PieceSetId; mascot: MascotId; haptics: boolean; level: Level }
+export interface Settings { pieces: PieceSetId; mascot: MascotId; haptics: boolean; level: Level; opening: string }
 const KEY = 'move-first-settings', listeners = new Set<() => void>();
-let value: Settings = { pieces: 'club', mascot: 'effie', haptics: true, level: 'beginner' };
+let value: Settings = { pieces: 'club', mascot: 'effie', haptics: true, level: 'beginner', opening: 'scotch' };
 try { value = { ...value, ...JSON.parse(localStorage.getItem(KEY) ?? '{}') }; } catch { /* storage blocked: keep the defaults */ }
 // Mascots saved by earlier versions no longer exist.
 if (value.mascot !== 'skye') value.mascot = 'effie';

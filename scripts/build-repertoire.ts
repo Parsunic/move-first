@@ -11,11 +11,11 @@ import { Graph, keyOf } from '../src/core/graph';
 import { explain, gain, type Scored } from '../src/core/explain';
 import { words } from '../src/core/text';
 import type { Book, BookMove, BookPosition } from '../src/core/book';
+import { OPENINGS } from '../src/core/openings';
 import type { Line } from '../src/core/types';
 import type { EvalCache } from './evaluate-types';
 
 const opening = process.argv[2] ?? 'scotch', partial = process.argv.includes('--partial');
-const TITLES: Record<string, string> = { scotch: 'Scotch Game', 'caro-kann': 'Caro-Kann' };
 const dir = `content/${opening}`;
 const read = (f: string) => readFileSync(f, 'utf8');
 const lines = (JSON.parse(read('data/repertoire.json')).lines as Line[]).filter((l) => l.opening === opening);
@@ -48,6 +48,21 @@ for (const raw of read(`${dir}/punish.txt`).split('\n')) {
   if (l) punish[l.id] = { why: m[2].trim(), exploit: m[3].trim() };
 }
 for (const l of lines) if (l.kind === 'punish' && !punish[l.id]) errors.push(`punish.txt: no note for ${l.id}`);
+
+/* ---- line names: real ones are checked against data/opening-names.tsv, the rest are our nicknames ---- */
+const real = new Map<string, Set<string>>();
+for (const row of read('data/opening-names.tsv').trim().split('\n').slice(1)) {
+  const [, name, pgn] = row.split('\t'), c = new Chess(); c.loadPgn(pgn);
+  real.set(name, (real.get(name) ?? new Set()).add(keyOf(c.fen())));
+}
+const given = JSON.parse(read(`${dir}/names.json`)) as Record<string, { name: string; book?: string }>;
+const named = lines.map((l): Line => {
+  const n = given[l.id] ?? given[l.id.replace(/^[a-z]+-/, '')];
+  if (!n) { errors.push(`names.json: no name for ${l.id}`); return l; }
+  if (n.book && !graph.fens.get(l.id)!.some((f) => real.get(n.book!)?.has(keyOf(f)))) errors.push(`names.json: ${l.id} never reaches the ${n.book}`);
+  return { ...l, title: n.name, ...(n.book ? {} : { nick: true as const }) };
+});
+if (new Set(named.map((l) => l.title)).size < named.length) errors.push('names.json: two lines share a name');
 
 const names = new Map<string, string>();
 for (const e of JSON.parse(read(`${dir}/named.json`)) as { after: string; moves: Record<string, string> }[]) for (const [san, name] of Object.entries(e.moves)) names.set(keyAfter(e.after) + '|' + san, name);
@@ -125,6 +140,6 @@ if (unchecked) (partial ? warnings : errors).push(`${unchecked} positions still 
 warnings.forEach((w) => console.warn('warning:', w));
 if (errors.length) { errors.slice(0, 40).forEach((e) => console.error('error:', e)); console.error(`${errors.length} errors, nothing written.`); process.exit(1); }
 mkdirSync('src/data', { recursive: true });
-const book: Book = { opening, title: TITLES[opening] ?? opening, lines, positions, punish };
+const book: Book = { opening, title: OPENINGS[opening].title, lines: named, positions, punish };
 writeFileSync(`src/data/${opening}.json`, JSON.stringify(book));
 console.log(`${Object.keys(positions).length} positions, ${count} moves explained.`);

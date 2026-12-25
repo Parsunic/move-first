@@ -1,0 +1,6 @@
+[
+  { "after": "e4", "moves": { "e5": "King's Pawn Game", "c5": "Sicilian Defense", "e6": "French Defense", "d5": "Scandinavian Defense", "Nf6": "Alekhine Defense", "d6": "Pirc Defense", "g6": "Modern Defense", "Nc6": "Nimzowitsch Defense", "b6": "Owen Defense" } },
+  { "after": "e4 c6 d4 d5 e5", "moves": { "c5": "Botvinnik-Carls Defense" } },
+  { "after": "e4 c6 d4 d5 Nc3 dxe4 Nxe4", "moves": { "Nd7": "Karpov Variation" } },
+  { "after": "e4 c6 d4 d5 exd5 cxd5 c4 Nf6 Nc3", "moves": { "Nc6": "Panov, Modern Defense", "g6": "Panov, Fianchetto Defense" } }
+]

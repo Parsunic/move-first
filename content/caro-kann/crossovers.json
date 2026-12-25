@@ -1,0 +1,4 @@
+[
+  { "after": "e4 c6 d4 d5 f3", "wanted": "e6", "move": "dxe4", "name": "“The King’s Walk”", "headline": "dxe4 is a good move, but not this line.", "text": "Taking on e4 and then playing e5 is the sharp way, and you have a line for it. This line keeps the centre closed with e6." },
+  { "after": "e4 c6 d4 d5 f3", "wanted": "dxe4", "move": "e6", "name": "Maróczy Variation", "headline": "e6 is a good move, but not this line.", "text": "It holds d5 and keeps the centre closed. This line takes on e4 first, so White's f-pawn leaves the king." }
+]

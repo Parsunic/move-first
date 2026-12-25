@@ -81,7 +81,8 @@ export function explain(ctx: Context): Explanation {
     const out = (category: Category, headline: string, sentences: string[], moves: number, arrows: string[] = []): Explanation => {
     // Keep the leading sentences that fit. The first always stays.
     const said: string[] = [];
-    for (const s of sentences.filter(Boolean)) if (!said.length || words([...said, s].join(' ')) <= LIMIT) said.push(s);
+    const lost = sentences.some((s) => s.startsWith('You also can\'t castle'));
+    for (const s of sentences.filter((s) => s && !(lost && s === 'Your king still needs to castle.'))) if (!said.length || words([...said, s].join(' ')) <= LIMIT) said.push(s);
     return { category, headline, text: said.join(' '), line: line(moves), arrows: [...new Set(arrows)] };
   };
   const the = (sq: Sq, c: Board = a) => { const x = c.get(sq)!; return `${x.color === me ? 'your' : `${Foe}'s`} ${NAME[x.type]} on ${sq}`; };
@@ -128,7 +129,9 @@ export function explain(ctx: Context): Explanation {
 
   // Passing up a free piece matters more than the pawn that drops afterwards.
   const overlooked = bestEnd - now >= 2 && bestEnd - now > lost && backed(bestEnd - now);
-  if (lost > 0 && loss > 30 && R && !overlooked) {
+  // Taking something of equal value is a trade, unless the score says more goes wrong.
+  const swap = !!M.captured && !!R?.captured && R.to === M.to && VALUE[M.captured] >= VALUE[R.captured];
+  if (lost > 0 && loss > 30 && R && !overlooked && !(swap && loss <= 100)) {
     /* the opponent's reply takes something */
     if (R.captured) {
       const s = R.to, V = R.captured, attackers = guards(a, s, foe), arrows = attackers.map((x) => x + s);
@@ -136,11 +139,17 @@ export function explain(ctx: Context): Explanation {
       const back = takers(b, s, me);
       const gain = exchange(b, s, me);
       const movedThere = M.to === s;
-      if (movedThere) {
+      // A fair trade isn't what loses the material: the loss comes later in the line.
+      const fair = gain > 0 && (lost >= 3 || V === 'q') && VALUE[R.piece] >= VALUE[V];
+      if (movedThere && fair && key === 1) {
+        const after = b.shift(back[0], s), more = hanging(after, me).find((t) => t.square !== s && after.get(t.square)!.type !== 'p' && exchange(after, t.square, foe) > 0);
+        return out('loses', `${san} costs you ${debt(lost)}.`, [`${Foe} takes your ${NAME[V]} with ${reply}.`, more ? `If you take back, ${the(more.square, b)} falls next.` : '', more ? `You end up ${debt(lost)} down.` : `You can take back, but you still end up ${debt(lost)} down.`, castleNote()], Math.min(made.length - 1, 4), [R.from + s, ...(more ? guards(after, more.square, foe).map((x) => x + more.square) : [])]);
+      }
+      if (movedThere && !fair) {
         const verb = V === 'p' ? 'takes it' : 'simply takes it';
         if (V === 'q' && gain > 0) return out('hangs', `${san} loses your queen for a ${NAME[R.piece]}.`, [`${taker} guards ${s}, so ${reply} takes the queen.`, `You get the ${NAME[R.piece]} back, but that's a bad trade.`], 2, arrows);
         const free = !back.length;
-        const tail = M.captured ? `You got a ${NAME[M.captured]} for it, which isn't enough.`
+        const tail = M.captured ? `You got a ${NAME[M.captured]} for it, ${swap ? 'but you lose more after that' : 'which isn\'t enough'}.`
           : gain > 0 ? `You can take back ${R.piece === 'p' ? 'a pawn' : `the ${NAME[R.piece]}`}, but that isn't enough.`
           : !free ? `You can't take back on ${s} without losing more.`
           : lost < VALUE[V] ? 'You win a little back later, but it isn\'t enough.' : 'You get nothing for it.';
@@ -163,7 +172,7 @@ export function explain(ctx: Context): Explanation {
       }
       const pinned = p.get(s) || a.get(s) ? a.attackers(s, me).filter((x) => a.get(x)!.type !== 'k' && !defenders.includes(x) && !takers(b, s, me).includes(x))[0] : undefined;
       const pinNote = pinned && !back.length ? `Your ${NAME[a.get(pinned)!.type]} on ${pinned} is pinned, so it can't take back.` : '';
-      const direct = key === 1 || (key > 1 && made[key].to === s);
+      const direct = !(movedThere && fair) && (key === 1 || (key > 1 && made[key].to === s));
       if (V !== 'p' && full && direct) {
         if (nA > nD) return out('undefended', `${san} leaves your ${noun} hanging.`, [count, pinNote || trap, castleNote()], trap ? 3 : 1, arrows);
         return out('undefended', `${san} loses ${`your ${noun}`}.`, [`${reply} takes it on ${s}.`, pinNote || (back.length ? `Even if you take back, you end up ${debt(lost)} down.` : 'You can\'t take back.'), castleNote()], Math.min(made.length - 1, 4), arrows);
@@ -274,7 +283,7 @@ export function explain(ctx: Context): Explanation {
     if (M.captured) {
       const rec = R && R.to === M.to;
       if (rec && M.captured === 'p' && M.piece !== 'p') return raw > 0 ? `You give up your ${noun} for a pawn, and you don't get enough for it.` : `You give up your ${noun} for a pawn. The material comes back, but ${loss > 30 ? 'your edge doesn\'t' : `${Foe} is fine`}.`;
-      if (rec) return `You trade your ${noun} for a ${NAME[M.captured]}, and ${Foe} takes back with the ${NAME[R!.piece]}.`;
+      if (rec) return `You trade ${noun === NAME[M.captured] ? `${noun}s` : `your ${noun} for a ${NAME[M.captured]}`}, and ${Foe} takes back with the ${NAME[R!.piece]}.`;
       return `You take the ${NAME[M.captured]} on ${M.to}.`;
     }
     if (M.san.includes('+')) return 'The check looks active, but it is easy to meet.';
@@ -318,7 +327,7 @@ export function explain(ctx: Context): Explanation {
       const rec = made[2] && made[2].to === R.to ? made[2] : null;
       if (rec) {
         const f3 = new Board(rec.after), dbl = doubled(f3, rec.to);
-        return `${L}${Foe} trades with ${reply} ${numbered(ply + 2, rec.san)}${dbl && rec.piece === 'p' ? `, and your ${rec.to[0]}-pawns are doubled` : ''}.`;
+        return `${L}${Foe} trades with ${reply} ${ply % 2 ? rec.san : numbered(ply + 2, rec.san)}${dbl && rec.piece === 'p' ? `, and your ${rec.to[0]}-pawns are doubled` : ''}.`;
       }
       return M.to === R.to ? '' : `${start}, taking your ${NAME[R.captured]}.`;
     }

@@ -1,0 +1,71 @@
+# One reason per move you play. Format: line id, then "ply SAN: reason".
+# Only the first line to reach a position needs an entry. The build checks that every move is covered.
+caro-main-01
+1 c6: c6 gets ready for d5, so a pawn can take back if White trades there.
+3 d5: d5 hits e4 and claims your share of the centre.
+5 Bf5: Bf5 brings the bishop out before e6 would shut it in.
+7 e6: e6 backs up d5 and opens the way for your f8 bishop.
+9 Nd7: Nd7 develops and helps prepare c5, which attacks White's centre.
+11 Ne7: Ne7 develops the last knight and gives the f5 bishop another guard.
+caro-main-02
+7 h5: h5 covers g4, so White can't chase your bishop with the g-pawn.
+9 Bxd3: Bxd3 trades the light bishops. Your pawns stand on light squares, so you won't miss yours.
+11 Qa5+: Qa5+ gives check and brings your queen to the side where you'll play.
+13 e6: e6 backs up d5 and lets the f8 bishop out.
+caro-main-03
+7 e6: e6 backs up d5 and gives your f8 bishop a way out.
+9 Bg6: Bg6 steps away from the g4 pawn and stays on the same diagonal.
+11 c5: White is busy on the kingside, so c5 hits the centre at d4.
+13 h5: h5 stops White's h-pawn from advancing and trapping your bishop.
+caro-main-04
+5 cxd5: cxd5 takes back with a pawn. That is why you played c6 first.
+7 Nc6: Nc6 develops and attacks the pawn on d4.
+9 Nf6: Nf6 develops your other knight and watches e4.
+11 Bg4: Bg4 gets the bishop out before e6 closes its diagonal.
+13 Qd7: White's queen attacks b7, and Qd7 guards it.
+15 e6: With the bishop already outside, e6 backs up d5 and frees the f8 bishop.
+caro-main-05
+5 dxe4: dxe4 takes the pawn, and your bishop will hit the knight that takes back.
+7 Bf5: Bf5 develops and attacks the knight on e4.
+9 Bg6: Bg6 steps away from the knight on g3.
+11 h6: White wants h5 to trap your bishop. h6 gives it a home on h7.
+13 Nd7: Nd7 develops and keeps White's knight out of e5.
+15 Bh7: Bh7 steps back from the h5 pawn.
+17 Bxd3: Bxd3 trades the light bishops, so White loses a strong attacker.
+19 e6: Your light bishop is gone, so e6 shuts nothing in. It also lets the f8 bishop out.
+caro-main-06
+7 Nf6: Nf6 develops and gives d5 a second guard.
+9 e6: e6 gives d5 another guard and opens the way for the f8 bishop.
+11 Bb4: Bb4 pins the c3 knight to the king.
+13 Nxd5: Nxd5 takes back and puts a knight in front of White's lonely d-pawn.
+15 Nc6: Nc6 develops and attacks the pawn on d4.
+caro-main-07
+3 d5: d5 hits e4 and claims your share of the centre.
+5 Bg4: Bg4 pins the f3 knight to the queen.
+7 Bxf3: Bxf3 trades your bishop for the knight, so your pawns can never shut it in.
+9 e6: e6 backs up d5 and opens the way for your f8 bishop.
+11 Nf6: Nf6 develops and attacks e4 a second time.
+caro-main-08
+5 e6: e6 holds d5 firmly. White's f-pawn has taken the best square from the g1 knight.
+7 Bb4: Bb4 pins the c3 knight, which guards e4.
+9 Ne7: Ne7 develops and gives d5 another guard.
+11 b6: b6 gets ready for Ba6, which would hit White's queen.
+caro-punish-01
+5 dxe4: dxe4 makes White take back with the f-pawn, and that opens a line to the king.
+7 e5: e5 hits d4 and clears the way for your queen to reach h4.
+9 Qh4+: Qh4+ checks along the diagonal that White's f-pawn used to block.
+11 Qg5+: Qg5+ checks again, so White's king can't settle.
+caro-punish-02
+3 Nf6: Nf6 develops and attacks the queen.
+5 d6: d6 hits the queen with a pawn, so it has to move again.
+7 e5: e5 hits the queen once more and takes the centre.
+caro-punish-03
+3 d5: d5 hits the bishop and the e4 pawn at once.
+5 cxd5: cxd5 takes back and hits the bishop again.
+7 Nf6: Nf6 develops and guards d5, which the b3 bishop attacks.
+9 Nc6: Nc6 develops and attacks the pawn on d4.
+11 Bg4: Bg4 pins the f3 knight, which guards d4.
+caro-punish-04
+7 Nf6: Nf6 develops and guards your extra pawn on e4.
+9 b5: b5 hits the bishop, so White has to spend a move on it.
+11 e6: e6 blocks the b3 bishop's line to f7 and lets your f8 bishop out.

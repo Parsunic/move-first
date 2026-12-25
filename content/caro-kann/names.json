@@ -1,0 +1,14 @@
+{
+  "main-01": {"name": "Short Variation", "book": "Caro-Kann Defense: Advance Variation, Short Variation"},
+  "main-02": {"name": "Tal Variation", "book": "Caro-Kann Defense: Advance Variation, Tal Variation"},
+  "main-03": {"name": "Van der Wiel Attack", "book": "Caro-Kann Defense: Advance Variation, Van der Wiel Attack"},
+  "main-04": {"name": "Exchange Variation", "book": "Caro-Kann Defense: Exchange Variation"},
+  "main-05": {"name": "Classical Variation", "book": "Caro-Kann Defense: Classical Variation"},
+  "main-06": {"name": "Panov Attack", "book": "Caro-Kann Defense: Panov Attack"},
+  "main-07": {"name": "Two Knights Attack", "book": "Caro-Kann Defense: Two Knights Attack"},
+  "main-08": {"name": "Maróczy Variation", "book": "Caro-Kann Defense: Maróczy Variation"},
+  "punish-01": {"name": "The King’s Walk"},
+  "punish-02": {"name": "The Queen Chase"},
+  "punish-03": {"name": "Hillbilly Attack", "book": "Caro-Kann Defense: Hillbilly Attack"},
+  "punish-04": {"name": "von Hennig Gambit", "book": "Caro-Kann Defense: von Hennig Gambit"}
+}

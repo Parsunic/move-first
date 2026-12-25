@@ -32,18 +32,27 @@ The last number is how many Stockfish processes to run. Expect about 20 seconds 
 
 ## 3. Write the text
 
-Make a folder `content/ponziani` with four files. Copy the format from `content/scotch`:
+Make a folder `content/ponziani` with five files. Copy the format from `content/scotch`:
 
 - `reasons.txt`: one reason for each move you play.
 - `punish.txt`: for each punish line, why the opponent's move was bad and what your reply exploited.
 - `named.json`: other openings a learner might play by accident. These are never counted as mistakes.
+- `names.json`: a name for every line, 24 letters at most. Add `book` with the full name from `data/opening-names.tsv` if it's a real one, and the build checks it. Leave `book` out for a nickname, and the app shows it in quotes.
 - `crossovers.json`: positions where two of your lines want different moves. Use `[]` if there are none.
 
 Explanations for wrong moves are generated. You don't write those.
 
 ## 4. Build and check
 
-Add the display name to `TITLES` in `scripts/build-repertoire.ts`, then run:
+Add an entry to `src/core/openings.ts`. For the Ponziani:
+
+- `title`, `side` (`white`), and the two short texts for the first lesson.
+- `shared: 5`: every line shares five half-moves, 1.e4 e5 2.Nf3 Nc6 3.c3. Drills start there.
+- `lesson: 5`: the first lesson shows those same moves.
+- `trunk: 5`: the big branches start with Black's third move.
+- `card`: the position on the home screen, and its last move.
+
+Then run:
 
 ```bash
 npm run repertoire -- ponziani
@@ -53,9 +62,10 @@ It stops with a list of problems if a move is illegal, a line's move loses more 
 
 ## 5. Show it in the app
 
-The app shows only the Scotch for now, so this part needs code:
+Add one line to `DATA` at the top of `src/ui/App.tsx`:
 
-- `src/ui/App.tsx` loads `scotch.json` and has the `/scotch` addresses.
-- `src/ui/Pages.tsx` draws the one card on the home screen.
-- `src/core/path.ts` sets the teaching order. `OPENING` is how many half-moves every line shares. The Scotch's 5 also suits the Ponziani, after 3.c3. `TRUNK` is where the big branches start, after 3...exd4 4.Nxd4 in the Scotch. The Ponziani branches on Black's third move, so it needs 5 there. Both are fixed numbers for now, so make them depend on the opening.
-- `tests/helpers.ts` reads the Scotch data. Point it at the new file as well, so every line and explanation is tested.
+```ts
+ponziani: () => import('../data/ponziani.json'),
+```
+
+The home screen, teaching order, reviews and unit tests pick it up from there. Run `npm test` and `npm run e2e` before you push.

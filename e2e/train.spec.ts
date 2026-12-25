@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import { book, myTurn, open, playTo, seed, sq, tapMove, uciOf } from './helpers';
+import { book, caro, mine, myTurn, open, playTo, seed, sq, tapMove, uciOf } from './helpers';
 
 test.use({ viewport: { width: 390, height: 844 }, hasTouch: true, contextOptions: { reducedMotion: 'reduce' } });
 const main = book.lines.find((l) => l.id === 'scotch-beginner-main-01')!;
@@ -14,7 +14,7 @@ test('a new line is shown first, then asked for from memory', async ({ page }) =
   await press(page, 'Continue');
   await expect(headline(page)).toHaveText('Play e4.');
   await playTo(page, main, 0, main.moves.length);
-  await expect(headline(page)).toHaveText('That is the whole line.');
+  await expect(headline(page)).toHaveText('That was the Classical Variation.');
   await expect(page.locator('.say p')).toHaveText(main.lesson);
   await press(page, 'Now you try');
   await expect(page.locator('.count')).toHaveText('From memory');
@@ -24,7 +24,7 @@ test('a new line is shown first, then asked for from memory', async ({ page }) =
   await press(page, 'Back to lines');
   // Rows look like rows, whichever kind they are.
   expect(new Set(await page.locator('section > a').evaluateAll((els) => els.map((e) => getComputedStyle(e).backgroundColor))).size).toBe(1);
-  await expect(page.locator(`a[href="#/scotch/line/${main.id}"] small`)).toHaveText('Practising');
+  await expect(page.locator(`a[href="#/scotch/line/${main.id}"] small`)).toHaveText('Learning');
 });
 
 test('a new player starts with how the Scotch starts, then goes down the first branch', async ({ page }) => {
@@ -34,7 +34,7 @@ test('a new player starts with how the Scotch starts, then goes down the first b
   await expect(headline(page)).toHaveText('How the Scotch Game starts.');
   for (const go of ['Continue', 'Start']) {
     await press(page, go); await playTo(page, main, 0, 5);
-    await expect(headline(page)).toHaveText('That is the whole line.');
+    await expect(headline(page)).toHaveText('That is how it starts.');
     await press(page, go === 'Continue' ? 'Now you try' : 'Next line');
   }
   await expect(headline(page)).toHaveText('Carry on from move 3.');
@@ -89,7 +89,7 @@ test('hint selects the piece, show move points at the square', async ({ page }) 
 
 test('a mistake is taught from the last fork, then asked with its mark, and explained', async ({ page }) => {
   await seed(page, [main]); await open(page, `/scotch/line/${punish.id}`);
-  await expect(page.locator('h1')).toHaveText('Punish 5...Nf6');
+  await expect(page.locator('h1')).toHaveText('“The Trapdoor”');
   await expect(headline(page)).toHaveText('Back to move 5.');
   await expect(page.locator('.say p')).toHaveText('You know what to do against 5...Qf6. This time Black plays 5...Nf6, which is a mistake.');
   await press(page, 'Continue');
@@ -192,7 +192,7 @@ test('settings change the pieces and the mascot, and are remembered', async ({ p
 });
 
 test('all three loading screens turn up', async ({ page }) => {
-  await page.route('**/scotch-*.js', () => {}); // never answers, so the loading screen stays
+  await page.route('**/assets/scotch-*.js', () => {}); // never answers, so the loading screen stays
   for (const [r, id] of [[0, 'push'], [0.5, 'knight'], [0.9, 'bishop']] as const) {
     await page.addInitScript((v) => { Math.random = () => v; }, r);
     await page.goto('about:blank'); await page.goto('/', { waitUntil: 'commit' });
@@ -202,5 +202,66 @@ test('all three loading screens turn up', async ({ page }) => {
 
 test('progress survives a reload', async ({ page }) => {
   await seed(page, book.lines.filter((l) => l.level === 'beginner').slice(0, 2));
-  await expect(page.locator('.card')).toContainText('White, 2 of 72 learned');
+  await expect(page.locator('.card').first()).toContainText('White, 2 of 72 learned');
+});
+
+test('the Caro-Kann is played from Black’s side', async ({ page }) => {
+  await open(page);
+  await page.locator('.card', { hasText: 'Caro-Kann' }).click();
+  await expect(page.getByRole('group', { name: 'Level' })).toHaveCount(0);
+  await page.getByRole('link', { name: 'Start learning' }).click();
+  await expect(headline(page)).toHaveText('How the Caro-Kann starts.');
+  await press(page, 'Continue'); await myTurn(page);
+  await expect(headline(page)).toHaveText('Play c6.');
+  const [a, h] = await Promise.all(['a8', 'h1'].map((s) => sq(page, s).boundingBox()));
+  expect(a!.y).toBeGreaterThan(h!.y); // Black at the bottom
+  const line = caro.lines[0];
+  await playTo(page, line, 0, 4); await press(page, 'Now you try'); await press(page, 'Start');
+  await playTo(page, line, 0, 4); await press(page, 'Next line');
+  await expect(page.locator('.say p')).toContainText('3. e5');
+  await page.goto('/#/'); await expect(page.locator('.say, .greet p').first()).toContainText('Next in the Caro-Kann');
+});
+
+test('fading lines are reviewed first, from both openings, and stop fading', async ({ page }) => {
+  const other = caro.lines[0];
+  await seed(page, [main, other], [60, 50]);
+  await expect(page.locator('.greet p')).toHaveText('2 lines are fading. A quick review brings them back.');
+  await expect(page.locator('.card').first()).toContainText('0 of 72 learned');
+  await page.getByRole('link', { name: 'Review 2 lines' }).click();
+  for (const label of ['Next line', 'Finish']) {
+    await page.locator('.train').waitFor();
+    const line = (await page.locator('h1').textContent()) === 'Caro-Kann' ? other : main;
+    await playTo(page, line, 0, mine(line).at(-1)! + 1);
+    await press(page, label);
+  }
+  await expect(page.locator('.greet p')).toContainText('Nothing is fading.');
+  await expect(page.locator('.card').first()).toContainText('1 of 72 learned');
+  await expect(page.getByRole('link', { name: /Review/ })).toHaveCount(0);
+});
+
+test('a line I miss in a session comes back at the end', async ({ page }) => {
+  await seed(page, [main, caro.lines[0]], [60, 50]); await open(page, '/review');
+  const first = (await page.locator('h1').textContent()) === 'Caro-Kann' ? caro.lines[0] : main, second = first === main ? caro.lines[0] : main;
+  await myTurn(page); await press(page, 'Show move');
+  await playTo(page, first, 0, first.moves.length); await press(page, 'Next line');
+  await expect(page.locator('.count')).toHaveText('2 of 3');
+  await playTo(page, second, 0, second.moves.length); await press(page, 'Next line');
+  await expect(page.locator('.count')).toHaveText('3 of 3');
+  await playTo(page, first, 0, first.moves.length); await press(page, 'Finish');
+  await page.getByRole('link', { name: 'Your progress' }).click();
+  await expect(page.locator('section', { hasText: 'Missed most' })).toContainText('1 of 4');
+});
+
+test.describe('offline', () => {
+  test.use({ serviceWorkers: 'allow' });
+  test('training works without a connection after the first visit', async ({ page, context, browserName }) => {
+    test.skip(browserName === 'webkit', 'Playwright cannot take WebKit offline with a service worker.');
+    await open(page);
+    await page.evaluate(() => navigator.serviceWorker.ready.then((r) => new Promise<void>((ok) => { const w = r.active!; if (w.state === 'activated') ok(); else w.addEventListener('statechange', () => w.state === 'activated' && ok()); })));
+    await context.setOffline(true);
+    await page.reload(); await page.locator('.page').first().waitFor();
+    await open(page, `/scotch/line/${main.id}`); await press(page, 'Continue');
+    await playTo(page, main, 0, 5);
+    await expect(page.locator('.line')).toContainText('exd4');
+  });
 });

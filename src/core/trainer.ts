@@ -4,7 +4,7 @@ import type { Book, BookMove } from './book';
 import { judge, type Verdict } from './judge';
 import { keyOf } from './graph';
 import { narrate } from './narrate';
-import type { Line } from './types';
+import { nameOf, type Line } from './types';
 
 export type Mode = 'learn' | 'drill';
 export type Stage = 'announced' | 'hidden';
@@ -127,7 +127,7 @@ export function say(book: Book, s: State): Words {
   const lastMine = s.ply - (mine(line, s.ply) ? 2 : 1);
   const lastReason = lastMine >= 0 ? reason(book, line, lastMine) : '';
   if (s.phase === 'intro') return s.run.intro!;
-  if (s.phase === 'done') return { headline: 'That is the whole line.', text: line.lesson };
+  if (s.phase === 'done') return { headline: line.id.endsWith('-start') ? 'That is how it starts.' : `That was ${line.nick ? '' : 'the '}${nameOf(line)}.`, text: line.lesson };
   if (s.phase === 'solved') {
     const n = book.punish[line.id];
     return { headline: !s.clean ? `That's the punishment.` : stage === 'hidden' ? `You found it. ${bad} was a mistake.` : `That punishes ${bad}.`, text: `${n.why} ${n.exploit}` };

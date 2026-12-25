@@ -4,11 +4,13 @@ import { Graph, keyOf } from '../src/core/graph';
 import { judge } from '../src/core/judge';
 import { begin, fenAt, fensOf, punishPly, reducer, say, uciOf, type State } from '../src/core/trainer';
 import type { Line } from '../src/core/types';
-import { allLines, book, find } from './helpers';
+import { nameOf } from '../src/core/types';
+import { allLines, book, bookOf, books, caro, find } from './helpers';
 
 const step = reducer(book);
 /** Plays a whole line through the same state machine the app uses. */
 function playThrough(line: Line, stage?: 'announced' | 'hidden', start = 0) {
+  const step = reducer(bookOf(line));
   let s: State = begin({ line, mode: 'drill', stage, start, title: '', session: 't' });
   const seen: State[] = [s];
   for (let i = 0; s.phase !== 'done' && i < 200; i++) {
@@ -24,16 +26,19 @@ describe('every line in repertoire.json', () => {
     for (const l of allLines) expect(fensOf(l)).toHaveLength(l.moves.length + 1);
     expect(() => new Graph(allLines)).not.toThrow();
   });
-  it.each(book.lines.map((l) => [l.id, l] as const))('%s plays from start to finish', (_, line) => {
+  it.each(books.flatMap((b) => b.lines).map((l) => [l.id, l] as const))('%s plays from start to finish', (_, line) => {
     const { s, seen } = playThrough(line, line.kind === 'punish' ? 'hidden' : undefined);
     expect(s.phase).toBe('done');
     expect(s.attempts.every((a) => a.result === 'correct')).toBe(true);
-    expect(s.attempts).toHaveLength(Math.ceil(line.moves.length / 2));
-    for (const x of seen) { const w = say(book, x); expect(w.headline).toBeTruthy(); if (x.phase === 'solved') expect(w.text.split(/\s+/).length).toBeLessThanOrEqual(40); }
+    expect(s.attempts).toHaveLength(line.moves.filter((_, i) => (i % 2 === 0) === (line.side === 'white')).length);
+    for (const x of seen) { const w = say(bookOf(line), x); expect(w.headline).toBeTruthy(); if (x.phase === 'solved') expect(w.text.split(/\s+/).length).toBeLessThanOrEqual(40); }
     expect(seen.some((x) => x.phase === 'solved')).toBe(line.kind === 'punish');
   });
-  it('caro-kann lines play through from Black’s side', () => {
-    for (const line of allLines.filter((l) => l.opening === 'caro-kann')) expect(playThrough(line).s.phase).toBe('done');
+  it('every line has its own name, and nicknames are in quotes', () => {
+    for (const b of books) { expect(new Set(b.lines.map((l) => l.title)).size).toBe(b.lines.length); for (const l of b.lines) { expect(l.title.length).toBeLessThanOrEqual(24); expect(nameOf(l).startsWith('“')).toBe(!!l.nick); } }
+  });
+  it('the app has the same moves as repertoire.json', () => {
+    for (const l of books.flatMap((b) => b.lines)) expect(l.moves).toEqual(allLines.find((x) => x.id === l.id)!.moves);
   });
 });
 
@@ -47,6 +52,14 @@ describe('judging', () => {
   it('5.Nxc6 against 4...Nf6 belongs to another line, and so does 5.Nc3', () => {
     const four = find((l) => l.moves[7] === 'Nf6' && l.moves[8] === 'Nc3'), mieses = find((l) => l.moves[7] === 'Nf6' && l.moves[8] === 'Nxc6');
     expect(at(four, 8, 'Nxc6').verdict).toBe('named'); expect(at(mieses, 8, 'Nc3').verdict).toBe('named');
+  });
+  it('the Caro-Kann knows other defences by name, and both answers to 3.f3', () => {
+    const f3 = find((l) => l.kind === 'main' && l.moves[4] === 'f3', caro), sharp = find((l) => l.kind === 'punish' && l.moves[4] === 'f3', caro);
+    const j = (l: Line, ply: number, san: string) => judge(caro, l, ply, fensOf(l)[ply], san);
+    expect(j(f3, 1, 'e6')).toMatchObject({ verdict: 'named', move: { name: 'French Defense' } });
+    expect(j(f3, 1, 'c5').verdict).toBe('named');
+    expect(j(f3, 5, 'dxe4').verdict).toBe('named'); expect(j(sharp, 5, 'e6').verdict).toBe('named');
+    for (const l of caro.lines) l.moves.forEach((san, ply) => { if (ply % 2) expect(j(l, ply, san).verdict).toBe('correct'); });
   });
   it('3.h3 is slow but not a miss', () => {
     const j = at(classical, 4, 'h3');

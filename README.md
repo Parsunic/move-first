@@ -1,6 +1,8 @@
 # Move First
 
-An open source, mobile-first trainer for learning a chess opening, and for punishing the mistakes people make against it. It starts with the Scotch Game: 72 lines, 26 where Black plays well and 46 where Black goes wrong.
+An open source, mobile-first trainer for learning a chess opening, and for punishing the mistakes people make against it. So far it has the Scotch Game for White (72 lines) and the Caro-Kann for Black (12 lines).
+
+Each line is shown to you first, then you play it from memory. Lines fade as time passes, and a short review brings them back. It works offline once it has loaded, and you can install it on your phone's home screen.
 
 Try it at [move-first.vercel.app](https://move-first.vercel.app).
 
@@ -27,7 +29,11 @@ npm run dev
 - `src/ui` draws it. `src/store` keeps progress in the browser.
 - Stockfish runs only on your machine, at build time. It isn't part of the app.
 
-To add an opening, see [docs/ADDING-AN-OPENING.md](docs/ADDING-AN-OPENING.md).
+How it teaches, and the research behind it: [docs/LEARNING.md](docs/LEARNING.md). To add an opening, see [docs/ADDING-AN-OPENING.md](docs/ADDING-AN-OPENING.md).
+
+## Credits
+
+Opening names come from the [Lichess opening list](https://github.com/lichess-org/chess-openings) (CC0). Reviews are scheduled with [ts-fsrs](https://github.com/open-spaced-repetition/ts-fsrs) (MIT).
 
 ## Licence
 

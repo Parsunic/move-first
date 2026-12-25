@@ -16,3 +16,7 @@ export async function loadAttempts(): Promise<Attempt[]> { const d = await open(
 export async function saveAttempt(a: Attempt) { const d = await open(); if (d) await d.add('attempts', a); else memory.push(a); }
 export async function getValue<T>(k: string): Promise<T | undefined> { const d = await open(); return (d ? await d.get('kv', k) : kv.get(k)) as T | undefined; }
 export async function setValue(k: string, v: unknown) { const d = await open(); if (d) await d.put('kv', v, k); else kv.set(k, v); }
+
+let asked = false;
+/** Asks the browser not to clear saved progress when it needs space. */
+export function keepData() { if (!asked) { asked = true; void navigator.storage?.persist?.().catch(() => false); } }

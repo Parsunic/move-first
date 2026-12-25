@@ -6,11 +6,11 @@ import { Chess, type Color, type Square } from 'chess.js';
 import { describe, expect, it } from 'vitest';
 import { exchange, Board } from '../src/core/facts';
 import { explain } from '../src/core/explain';
-import { book } from './helpers';
+import { book, books } from './helpers';
 
 const TYPE: Record<string, string> = { pawn: 'p', knight: 'n', bishop: 'b', rook: 'r', queen: 'q', king: 'k' };
 const COUNT = ['not at all', 'once', 'twice', 'three times', 'four times', 'five times'];
-const all = Object.values(book.positions).flatMap((p) => Object.entries(p.moves).map(([san, m]) => ({ fen: p.fen, san, m })));
+const all = books.flatMap((b) => Object.values(b.positions)).flatMap((p) => Object.entries(p.moves).map(([san, m]) => ({ fen: p.fen, san, m })));
 const failures = (check: (x: (typeof all)[number]) => string | false | undefined) => all.flatMap((x) => { const f = check(x); return f ? [`${x.fen} ${x.san}: ${f} :: ${x.m.headline} ${x.m.text}`] : []; }).slice(0, 12);
 /** Legal captures on a square, as if it were `color`'s turn. Pins count. */
 const strikers = (fen: string, sq: string, color: Color) => {
@@ -26,7 +26,7 @@ const strikers = (fen: string, sq: string, color: Color) => {
 
 describe('coverage', () => {
   it('explains every legal move in every trained position', () => {
-    for (const [key, p] of Object.entries(book.positions)) {
+    for (const [key, p] of books.flatMap((b) => Object.entries(b.positions))) {
       const legal = new Chess(p.fen).moves(), told = new Set([...Object.keys(p.moves), ...Object.keys(p.reasons)]);
       expect(legal.filter((m) => !told.has(m)), key).toEqual([]);
     }
@@ -71,6 +71,15 @@ describe('every claim, checked against the position', () => {
       if (r.captured !== TYPE[h[1]]) return `takes a ${r.captured}`;
       const b = new Board(mv.after), gain = exchange(b, r.to, b.turn), got = mv.captured ? { p: 1, n: 3, b: 3, r: 5, q: 9, k: 0 }[mv.captured] : 0;
       return gain - got < 2 && m.loss < 200 ? `only ${gain - got} points, ${m.loss} centipawns` : undefined;
+    })).toEqual([]);
+  });
+  it('an even trade is never called a giveaway or a bad trade', () => {
+    expect(failures(({ fen, san, m }) => {
+      if (!/gives away your|bad trade/.test(m.headline + m.text) || !m.line?.length || m.text.includes('first with')) return;
+      const V = { p: 1, n: 3, b: 3, r: 5, q: 9, k: 99 }, c = new Chess(fen); c.move(san);
+      const r = c.move({ from: m.line[0].slice(0, 2), to: m.line[0].slice(2, 4), promotion: m.line[0][4] });
+      const b = new Board(r.after), back = exchange(b, r.to, b.turn);
+      return r.captured && V[r.piece] >= V[r.captured] && back >= V[r.captured] ? 'the piece can be traded evenly' : undefined;
     })).toEqual([]);
   });
   it('names pieces that stand where it says', () => {
