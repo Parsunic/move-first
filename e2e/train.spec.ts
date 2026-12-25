@@ -148,12 +148,12 @@ test('settings change the pieces and the mascot, and are remembered', async ({ p
   const before = await page.locator('.masc').first().innerHTML();
   expect(before).toContain('>4<');
   await expect(page.getByRole('radiogroup', { name: 'Pieces' }).getByRole('radio')).toHaveText(['Club', 'Slim', 'Fold', 'Pebble', 'Stencil']);
-  await expect(page.getByRole('radiogroup', { name: 'Mascot' }).getByRole('radio')).toHaveText(['4eThe square', 'Pip the pawn', 'Skye the knight']);
-  await page.getByRole('radio', { name: 'Stencil' }).click(); await page.getByRole('radio', { name: 'Pip the pawn' }).click();
+  await expect(page.getByRole('radiogroup', { name: 'Mascot' }).getByRole('radio')).toHaveText(['4eEffie', 'Skye']);
+  await page.getByRole('radio', { name: 'Stencil' }).click(); await page.getByRole('radio', { name: 'Skye' }).click();
   await page.reload(); await page.locator('.page').waitFor();
   await expect(page.getByRole('radio', { name: 'Stencil' })).toBeChecked();
   await open(page, `/scotch/line/${main.id}`);
-  await expect(page.locator('.train .masc')).toHaveAttribute('data-m', 'pip');
+  await expect(page.locator('.train .masc')).toHaveAttribute('data-m', 'skye');
 });
 
 test('all three loading screens turn up', async ({ page }) => {

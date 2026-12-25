@@ -53,7 +53,7 @@ export function SettingsPage() {
       <div className="body settings">
         <section><h2>Pieces</h2><div className="choices five" role="radiogroup" aria-label="Pieces">{PIECE_SETS.map((p) => <button key={p.id} type="button" role="radio" aria-checked={s.pieces === p.id} onClick={() => setSettings({ pieces: p.id })}>
           <span className="swatch"><i><svg viewBox="0 0 100 100" aria-hidden="true" dangerouslySetInnerHTML={{ __html: p.draw('n', 'w') }} /></i><i><svg viewBox="0 0 100 100" aria-hidden="true" dangerouslySetInnerHTML={{ __html: p.draw('q', 'b') }} /></i></span>{p.name}</button>)}</div></section>
-        <section><h2>Mascot</h2><div className="choices three" role="radiogroup" aria-label="Mascot">{MASCOTS.map((m) => <button key={m.id} type="button" role="radio" aria-checked={s.mascot === m.id} onClick={() => setSettings({ mascot: m.id })}><Mascot id={m.id} mood={s.mascot === m.id ? 'right' : 'idle'} size={72} look={[0, 0]} />{m.name}</button>)}</div></section>
+        <section><h2>Mascot</h2><div className="choices two" role="radiogroup" aria-label="Mascot">{MASCOTS.map((m) => <button key={m.id} type="button" role="radio" aria-checked={s.mascot === m.id} onClick={() => setSettings({ mascot: m.id })}><Mascot id={m.id} mood={s.mascot === m.id ? 'right' : 'idle'} size={72} look={[0, 0]} />{m.name}</button>)}</div></section>
         <section><button type="button" className="toggle" role="switch" aria-checked={s.haptics} onClick={() => setSettings({ haptics: !s.haptics })}><span><b>Vibration</b><small>A light tap when you move. Some iPhones don’t support it.</small></span><i /></button></section>
       </div>
     </div>

@@ -28,3 +28,7 @@ npm run dev
 - Stockfish runs only on your machine, at build time. It isn't part of the app.
 
 To add an opening, see [docs/ADDING-AN-OPENING.md](docs/ADDING-AN-OPENING.md).
+
+## Licence
+
+[MIT](LICENSE)
