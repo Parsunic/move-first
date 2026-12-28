@@ -2,7 +2,7 @@
 
 An open source, mobile-first trainer for learning a chess opening, and for punishing the mistakes people make against it. So far it has the Scotch Game for White (72 lines) and the Caro-Kann for Black (12 lines).
 
-Each line is shown to you first, then you play it from memory. Lines fade as time passes, and a short review brings them back. Free play lets you try any opening up to move 8, 10, 12 or 15, against moves real players make. It works offline once it has loaded, and you can install it on your phone's home screen.
+Each line is shown to you first, then you play it from memory. Lines fade as time passes, and a short review brings them back. Free play lets you try any opening up to move 8, 10, 12 or 15, against moves real players make, or against one person's openings from their public Chess.com or Lichess games. It works offline once it has loaded, and you can install it on your phone's home screen.
 
 Try it at [move-first.vercel.app](https://move-first.vercel.app).
 

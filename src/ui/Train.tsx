@@ -2,12 +2,11 @@ import { Chess } from 'chess.js';
 import { useCallback, useEffect, useLayoutEffect, useMemo, useReducer, useRef, useState } from 'react';
 import type { Book } from '../core/book';
 import { begin, fenAt, fensOf, punishPly, reducer, say, uciOf, type Attempt, type Run } from '../core/trainer';
-import { Board } from './Board';
 import { Mascot, type Mood } from './Brand';
 import { haptic } from './haptics';
 import { MoveLine, type Token } from './MoveLine';
 import { useSettings } from './settings';
-import { Back } from './Screen';
+import { Back, Room, Stage } from './Screen';
 
 /** The opponent answers after the same pause every time, whatever the move is worth. */
 export const REPLY_MS = 480;
@@ -81,16 +80,14 @@ export function Train({ book, run, count, nextLabel, repeatLabel = 'Repeat', onA
 
   const quiet = s.phase === 'you' || s.phase === 'opponent';
   return (
-    <div className="train">
+    <Room>
       <header className="head">
         <Back to={back} label="Back" />
-        <h1>{run.title}</h1>
+        <div className="title"><p className="eyebrow">{run.title.startsWith(book.title) ? 'Training room' : book.title}</p><h1>{run.title}</h1></div>
         {count && <span className="count">{count}</span>}
         <Mascot id={settings.mascot} mood={mood} side={side} />
       </header>
-      <div className="stage">
-        <Board set={settings.pieces} flip={side === 'black'} {...board} show={teach && view === null ? wanted : undefined} hint={s.hint && s.phase === 'you' && view === null ? wanted.slice(0, 2) : undefined} onMove={s.phase === 'you' && view === null ? play : undefined} />
-      </div>
+      <Stage flip={side === 'black'} {...board} show={teach && view === null ? wanted : undefined} hint={s.hint && s.phase === 'you' && view === null ? wanted.slice(0, 2) : undefined} onMove={s.phase === 'you' && view === null ? play : undefined} />
       <main className="panel">
         <MoveLine tokens={tokens} blank={view === null && (quiet || s.phase === 'feedback')} tried={tried && { san: tried.san, wrong: verdict === 'miss' }} after={proof.slice(0, Math.max(0, whyAt)).map((p) => p.san)} />
         <div className="say" ref={say_}>
@@ -106,7 +103,7 @@ export function Train({ book, run, count, nextLabel, repeatLabel = 'Repeat', onA
           {s.phase === 'done' && <><button type="button" onClick={onRepeat}>{repeatLabel}</button><button type="button" className="main" onClick={onNext}>{nextLabel}</button></>}
         </div>
       </main>
-    </div>
+    </Room>
   );
 }
 

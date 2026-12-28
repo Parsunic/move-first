@@ -44,7 +44,7 @@ for (const [width, height] of SIZES) test.describe(`${width}x${height}`, () => {
     await open(page, `/${c.line.opening}/line/${c.line.id}`);
     await page.locator('.board').waitFor();
     const { board } = await measure(page);
-    expect(board[2]).toBe(width < 900 ? width : 640);
+    expect(board[2]).toBe(width < 900 ? width : height - 48 - 60);
     if (width < 900) expect(board[0]).toBe(0);
     const from = c.line.kind === 'punish' ? c.line.mistakePly! : c.line.side === 'white' ? 5 : 2;
     test.skip(c.ply < from, 'This position comes before the drill starts.');

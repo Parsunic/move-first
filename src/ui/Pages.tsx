@@ -9,7 +9,7 @@ import { nameOf, type Level } from '../core/types';
 import { Board } from './Board';
 import { Logo, Mascot, MASCOTS } from './Brand';
 import { PIECE_SETS } from './pieces';
-import { Back } from './Screen';
+import { Page } from './Screen';
 import { setSettings, useSettings } from './settings';
 
 export const levelName = (l: Level) => l[0].toUpperCase() + l.slice(1);
@@ -22,7 +22,7 @@ export function Home({ books, progress }: { books: Book[]; progress: Progress })
   const lesson = nextLesson(book, level, progress), next = progress.suggest(book), all = books.flatMap((b) => b.lines);
   const taught = progress.attempts.length > 0, here = book.lines.some((l) => l.level === level && progress.taught(l)), due = reviewLines(all, progress).length;
   return (
-    <div className="page home">
+    <Page className="home">
       <header className="top"><h1><Logo size={30} /></h1><a className="back" href="#/settings" aria-label="Settings"><Dots /></a></header>
       <div className="body">
         <div className="cards">{books.map((b) => { const o = OPENINGS[b.opening]; return (
@@ -35,7 +35,7 @@ export function Home({ books, progress }: { books: Book[]; progress: Progress })
         <div className="links"><a className="more" href="#/play">Free play</a>{taught && <a className="more" href="#/progress">Your progress</a>}</div>
       </div>
       <Foot opening={book.opening} lesson={!!lesson} taught={here} fresh={!taught} due={due} />
-    </div>
+    </Page>
   );
 }
 
@@ -51,11 +51,10 @@ function Foot({ opening, lesson, taught, fresh = !taught, due = 0 }: { opening: 
 const Strength = ({ value }: { value: number }) => <i className="strength" aria-hidden="true"><i style={{ width: `${Math.round(value * 100)}%` }} /></i>;
 
 export function Lines({ book, progress }: { book: Book; progress: Progress }) {
-  const level = levelIn(book, useSettings().level), levels = levelsOf(book), here = book.lines.filter((l) => l.level === level);
+  const level = levelIn(book, useSettings().level), levels = levelsOf(book), here = book.lines.filter((l) => l.level === level), { side, card } = OPENINGS[book.opening];
   useEffect(() => setSettings({ opening: book.opening }), [book]);
   return (
-    <div className="page">
-      <header className="head"><Back to="/" label="Back to openings" /><h1>{book.title}</h1></header>
+    <Page title={book.title} eyebrow={side === 'white' ? 'You play White' : 'You play Black'} board={{ fen: card.fen, last: card.last, flip: side === 'black' }}>
       {levels.length > 1 && <div className="tabs" role="group" aria-label="Level">{levels.map((l) => <button key={l} type="button" aria-pressed={l === level} onClick={() => setSettings({ level: l })}>{levelName(l)}</button>)}</div>}
       <div className="body">
         {chapters(book, level).map((c) => (
@@ -66,15 +65,14 @@ export function Lines({ book, progress }: { book: Book; progress: Progress }) {
         <p className="note">Percentages show how often players rated under 2000 on Lichess choose each reply. Names in quotes are our own nicknames. The others are real opening names.</p>
       </div>
       <Foot opening={book.opening} lesson={!!nextLesson(book, level, progress)} taught={here.some((l) => progress.taught(l))} />
-    </div>
+    </Page>
   );
 }
 
 export function ProgressPage({ books, progress }: { books: Book[]; progress: Progress }) {
   const missed = books.flatMap((book) => progress.missed(book.lines).map((m) => ({ ...m, book }))).sort((a, b) => b.misses - a.misses).slice(0, 8);
   return (
-    <div className="page">
-      <header className="head"><Back to="/" label="Back to openings" /><h1>Your progress</h1></header>
+    <Page title="Your progress">
       <div className="body settings">
         {books.map((book) => <section key={book.opening}><h2>{book.title}</h2>{levelsOf(book).map((level) => {
           const lines = book.lines.filter((l) => l.level === level), fading = lines.filter((l) => progress.fading(l)).length, n = progress.count(lines);
@@ -83,15 +81,14 @@ export function ProgressPage({ books, progress }: { books: Book[]; progress: Pro
           : <p className="note">No misses yet. Moves you get wrong will show up here.</p>}</section>
         <p className="note">The bars show how well each line should last. They grow when you remember a line and shrink with time.</p>
       </div>
-    </div>
+    </Page>
   );
 }
 
 export function SettingsPage() {
   const s = useSettings();
   return (
-    <div className="page">
-      <header className="head"><Back to="/" label="Back to openings" /><h1>Settings</h1></header>
+    <Page title="Settings">
       <div className="body settings">
         {canSync && <AccountSection />}
         <section><h2>Pieces</h2><div className="choices five" role="radiogroup" aria-label="Pieces">{PIECE_SETS.map((p) => <button key={p.id} type="button" role="radio" aria-checked={s.pieces === p.id} onClick={() => setSettings({ pieces: p.id })}>
@@ -99,7 +96,7 @@ export function SettingsPage() {
         <section><h2>Mascot</h2><div className="choices two" role="radiogroup" aria-label="Mascot">{MASCOTS.map((m) => <button key={m.id} type="button" role="radio" aria-checked={s.mascot === m.id} onClick={() => setSettings({ mascot: m.id })}><Mascot id={m.id} mood={s.mascot === m.id ? 'right' : 'idle'} size={72} look={[0, 0]} />{m.name}</button>)}</div></section>
         <section><button type="button" className="toggle" role="switch" aria-checked={s.haptics} onClick={() => setSettings({ haptics: !s.haptics })}><span><b>Vibration</b><small>A light tap when you move. Some iPhones don’t support it.</small></span><i /></button></section>
       </div>
-    </div>
+    </Page>
   );
 }
 
