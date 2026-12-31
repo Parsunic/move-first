@@ -1,6 +1,6 @@
 # Where the Ponziani lines come from
 
-There are 55 lines, from three places:
+There are 56 lines, from three places:
 
 - **Video**: GothamChess, ["The BEST Beginner Chess Opening"](https://www.youtube.com/watch?v=TemLSMDKSMw) (11 March 2023).
 - **Trainer**: a personal Ponziani trainer built around that video, a single HTML page that isn't part of this repository. It marks each lesson as from the video or as its own engine-checked extra.
@@ -20,7 +20,7 @@ Every line was scored with Stockfish 19 at depth 18, like the Scotch. Four mista
 
 Every line is a teaching variation. Black's replies are examples, not forced moves, and some of Black's later moves are mistakes too.
 
-`advanced-punish-03` follows moves 1 to 10 of the video's second game. The rest of that game, and its first game after the opening, aren't lines: they turn on later mistakes, not on the opening.
+`advanced-punish-03` follows moves 1 to 10 of the video's second game. `advanced-punish-06` follows moves 1 to 10 of its first game. The rest of both games isn't taught: it turns on later mistakes, not on the opening.
 
 ## Good to know
 
@@ -31,7 +31,9 @@ Every line is a teaching variation. Black's replies are examples, not forced mov
 - 6.Bb5 in `advanced-punish-03` costs 75 centipawns, under the build's limit of 100. 6.Bc4 is stronger and has its own line, `intermediate-punish-05`. The line keeps 6.Bb5 because the trap needs it.
 - After 5...Bb6 6.Nc3 Nf6 7.e5 Ng4 8.h3 Nh6, the video plays 9.Bxh6 gxh6. Our notes on the video give only ideas after that (d5, Bc4 and Qb3), not an exact order. `intermediate-punish-09` teaches it, and its moves from 10.d5 on are the engine's: 10.d5 Ne7 11.d6 keeps about four pawns, while 11.Bc4 at once keeps less than two.
 - 9.d5 isn't the video's move. It scores about two pawns better than 9.Bxh6, so `intermediate-punish-02` plays it. Each line accepts the other's move, and both say that 9.d5 is stronger. `crossovers.json` marks 9.Bxh6 as `weaker`, which lets it past the build's limit of 100 centipawns.
-- The video's first game goes 6...Nd5 7.Bc4 in the 5...Qe7 line. That gives up about a pawn compared with 7.Nc3, so `advanced-punish-04` plays 7.Nc3 and the app counts 7.Bc4 as a miss.
+- The video's first game goes 6...Nd5 7.Bc4 in the 5...Qe7 line, and its review calls 7.Bc4 less accurate. The engine agrees: it keeps about half a pawn, and 7.Nc3 keeps nearly two. `advanced-punish-06` teaches the game's exact moves up to 10.O-O, with nothing added. The mistake it punishes is 7...Qb4+; 7...Nb6 is better for Black.
+- 7.Nc3 isn't from the video's game. `advanced-punish-04` plays it. Each line accepts the other's move, and both say that 7.Nc3 is stronger.
+- That game went on 10...Be7 11.Bd3. 10...Be7 is a serious mistake, and 11.b4 is much stronger than 11.Bd3. The video's review mentions 11.b4 as a computer suggestion.
 - `intermediate-punish-04` runs on to 11.Bxe4, as the video does.
 - `intermediate-main-05` castles one move earlier than the trainer. The trainer's order, 8.h3 Bh5 9.O-O, costs 75 centipawns at the end.
 - `advanced-punish-01` stops before 11.bxa8=N+, because line replay and the tests always promote to a queen.
@@ -103,3 +105,4 @@ The trainer's lines without 3.c3 (2...d6, 2...Nf6, 2...f6, Sicilian, French, Car
 | `advanced-main-10` | none (4...Qf6) | Gap |
 | `advanced-punish-05` | none (9...Qxb5) | Video |
 | `intermediate-punish-09` | `t-kingside` | Video to 9...gxh6, then engine |
+| `advanced-punish-06` | none (7...Qb4+) | Video, exact to 10.O-O |

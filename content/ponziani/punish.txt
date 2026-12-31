@@ -28,3 +28,4 @@ intermediate-punish-07: 3...f6 guards e5 but opens the diagonal to g8 and takes 
 intermediate-punish-08: 4...e4 kicks your knight but leaves the pawn far from help. | Nd4 is a good square, and d3 then breaks that pawn.
 advanced-punish-05: 8...Qb6 attacks your bishop but ignores your c6 pawn. | cxb7+ comes with check, and after ...Qxb5 the pawn takes the rook on a8.
 intermediate-punish-09: 6...Nf6 walks into e5 and h3, and the knight ends up on the rim. | Bxh6 breaks up the pawns around Black's king. d5 at once is stronger still.
+advanced-punish-06: 7...Qb4+ checks and hits the c4 bishop, but the queen is easy to chase. | Nbd2 blocks the check and guards the bishop, and a3 comes next.

@@ -258,3 +258,8 @@ intermediate-punish-09
 20 d6: d6 chases the knight again and opens the centre. Bc4 first would let Black play ...d6 and ease the pressure.
 22 exd6: exd6 takes back, and your pawn attacks the knight on e7.
 24 Bc4: Bc4 aims at f7. Castle next, and Qb3 can add to the pressure.
+advanced-punish-06
+12 Bc4: Bc4 attacks the d5 knight, as in GothamChess's first game. Nc3 is stronger, and the video's own review calls Bc4 less accurate.
+14 Nbd2: Nbd2 blocks the check and guards your bishop on c4.
+16 a3: a3 attacks the queen, so Black has to move it again.
+18 O-O: Castling ends the pin on your d2 knight, so it can take back on c4.

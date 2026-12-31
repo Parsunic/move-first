@@ -21,8 +21,8 @@ function playThrough(line: Line, stage?: 'announced' | 'hidden', start = 0) {
 }
 
 describe('every line in repertoire.json', () => {
-  it('has all 139 lines, legal from move 1', () => {
-    expect(allLines).toHaveLength(139);
+  it('has all 140 lines, legal from move 1', () => {
+    expect(allLines).toHaveLength(140);
     for (const l of allLines) expect(fensOf(l)).toHaveLength(l.moves.length + 1);
     expect(() => new Graph(allLines)).not.toThrow();
   });
@@ -137,6 +137,16 @@ describe('the Ponziani course', () => {
     expect(judge(ponziani, l, 16, fens[16], 'Bxh6').verdict).toBe('correct');
     expect(judge(ponziani, l, 16, fens[16], 'd5')).toMatchObject({ verdict: 'named', move: { headline: 'd5 is even stronger, but not this line.' } });
     expect(ponziani.lines.find((x) => x.id === 'ponziani-intermediate-punish-02')!.moves[16]).toBe('d5');
+  });
+  it('teaches the video’s first game to 10.O-O, and says that 7.Nc3 is stronger than its 7.Bc4', () => {
+    const get = (id: string) => ponziani.lines.find((l) => l.id === `ponziani-${id}`)!, l = get('advanced-punish-06'), other = get('advanced-punish-04'), fens = fensOf(l), at = ponziani.positions[keyOf(fens[12])];
+    expect(l.moves.join(' ')).toBe('e4 e5 Nf3 Nc6 c3 Nf6 d4 exd4 e5 Qe7 cxd4 Nd5 Bc4 Qb4+ Nbd2 Nb6 a3 Qa5 O-O');
+    expect(l.lesson).toContain('Nc3 is stronger than Bc4'); expect(at.reasons.Bc4).toContain('Nc3 is stronger');
+    expect(at.moves.Bc4.loss).toBeGreaterThan(at.moves.Nc3.loss);
+    expect(judge(ponziani, l, 12, fens[12], 'Bc4').verdict).toBe('correct');
+    expect(judge(ponziani, l, 12, fens[12], 'Nc3')).toMatchObject({ verdict: 'named', move: { headline: 'Nc3 is stronger, but not this line.' } });
+    expect(other.moves[12]).toBe('Nc3');
+    expect(judge(ponziani, other, 12, fens[12], 'Bc4')).toMatchObject({ verdict: 'named', move: { text: expect.stringContaining('Nc3, which is stronger') } });
   });
   it('never calls 9.Bxh6 a miss in the 9.d5 line', () => {
     const after = 'e4 e5 Nf3 Nc6 c3 Bc5 d4 exd4 cxd4 Bb6 Nc3 Nf6 e5 Ng4 h3 Nh6', lines = ponziani.lines.filter((l) => l.moves.join(' ').startsWith(after + ' d5'));
