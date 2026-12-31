@@ -1,0 +1,271 @@
+# One reason per move you play. Format: line id, then "ply SAN: reason".
+# Only the first line to reach a position needs an entry. The build checks that every move is covered.
+beginner-main-01
+0 e4: e4 takes space in the centre and opens lines for your bishop and queen.
+2 Nf3: Nf3 develops a piece and attacks the pawn on e5.
+4 c3: c3 gets ready to back up d4. That is the Ponziani.
+6 d4: d4 is the whole point. You have two pawns in the centre and hit e5.
+beginner-main-02
+8 e5: e5 kicks the f6 knight before you take back on d4.
+10 Qb3: Qb3 attacks the knight on d5 and looks at the pawn on b7.
+12 cxd4: cxd4 takes back now. Your pawns on d4 and e5 own the centre.
+14 Bd3: Bd3 develops, aims at h7 and gets you ready to castle.
+16 O-O: Castling makes your king safe, so you can start using the centre.
+beginner-main-03
+8 d5: d5 kicks the c6 knight, the piece that guards e5.
+10 Nxe5: Nxe5 wins the pawn back, and your pawn on d5 cramps Black.
+12 Bc4: Bc4 supports d5, and the bishop aims at f7 behind that pawn.
+14 Nxg6: Nxg6 trades knights and doubles Black's g-pawns.
+16 O-O: Castle. Your king is safe and you have more space.
+beginner-main-04
+6 d4: d4 takes the centre, the same plan as always.
+8 h3: h3 stops ...Bg4. The e4 pawn looks free, but taking it is a trap.
+10 Bd3: Bd3 guards e4 and clears the way to castle.
+12 O-O: Castling makes your king safe. You can build up slowly with more space.
+beginner-main-05
+6 d4: d4 takes the centre while Black prepares ...Bg7.
+8 cxd4: cxd4 takes back and gives you two centre pawns.
+10 d5: d5 steps past the g7 bishop's attack and gains time on the knight.
+beginner-punish-01
+6 d4: d4 takes the centre, because Black spent a move on the edge.
+8 cxd4: cxd4 takes back with a pawn, so you hold d4 and e4.
+beginner-punish-02
+6 d4: d4 takes the whole centre, because Black didn't stop you.
+8 cxd4: cxd4 takes back and keeps two pawns side by side.
+10 d5: d5 blocks the bishop on b7 and attacks the c6 knight.
+beginner-punish-03
+6 d4: d4 takes the centre. The queen on f6 will be a target later.
+8 cxd4: cxd4 takes back, and e5 can hit the queen next.
+beginner-punish-04
+8 d5: d5 kicks the c6 knight, the piece that guards e5.
+10 Nxe5: Nxe5 takes the pawn, because its guard has gone.
+12 Bb5+: Bb5+ checks first, so your e5 knight can stay for now.
+14 dxc6: dxc6 opens lines to Black's king. If Black takes your knight, cxb7 is a discovered check.
+beginner-punish-05
+10 d5: d5 kicks the c6 knight, which was blocking the check on a4.
+12 Qa4+: Qa4+ attacks the king and the loose knight on e4 together.
+14 Qxe4: Qxe4 takes the knight, because Black had to deal with the check.
+beginner-punish-06
+12 Bb5+: Bb5+ ignores the attack on your knight. Black has to answer the check first.
+14 dxc6: dxc6 opens the bishop's diagonal and keeps Black busy.
+16 Nxc6: Nxc6 trades knights before Black's d-pawn can take yours.
+18 Bxc6+: Bxc6+ takes the pawn with check, and the bishop also looks at e4 and a8.
+20 Bxe4: Bxe4 takes the loose knight, so you're a piece ahead.
+beginner-punish-07
+16 Qa4+: Qa4+ checks the king and attacks the bishop on b4 at once.
+beginner-punish-08
+6 Qa4: Qa4 pins the c6 knight to the king and adds pressure to e4.
+8 Nxe5: Nxe5 takes the pawn, because the pinned knight can't take you.
+10 Nxd7: Nxd7 takes the bishop, so you'll have both of yours left.
+12 Qxe4+: Qxe4+ takes the pawn with check, and you're a pawn ahead.
+14 d4: d4 opens the way for your c1 bishop.
+beginner-punish-09
+6 d4: d4 takes the centre before Black can fight for it.
+8 cxd4: cxd4 takes back with a pawn, so you own d4 and e4.
+10 d5: d5 kicks the c6 knight and takes more space.
+beginner-punish-10
+6 d4: d4 hits the bishop on c5, so you take the centre and gain time.
+8 cxd4: cxd4 gives you pawns on d4 and e4, and still attacks the bishop.
+10 Nc3: Nc3 blocks the check and develops.
+12 d5: d5 kicks the c6 knight and takes more space.
+14 Bd3: Bd3 guards e4 and gets you ready to castle.
+16 e5: e5 attacks the f6 knight, which guards h7, and opens your d3 bishop's path there.
+beginner-punish-11
+10 Nc3: Nc3 develops behind your centre and adds a guard to e4.
+12 Bb5: Bb5 pins the c6 knight to the king.
+14 O-O: Castle first. Your centre isn't going anywhere.
+intermediate-main-01
+10 cxd4: cxd4 takes back. Qe2 would let ...d3 drag your queen into a knight fork.
+12 Bb5: Bb5 pins the c6 knight to the king.
+14 dxe5: dxe5 takes back and keeps a strong pawn on e5.
+16 O-O: Castling takes your king off the e-file, away from Black's queen.
+intermediate-main-02
+10 Qe2: Qe2 attacks the knight on e4, which has few good squares.
+12 exf6: exf6 takes en passant and opens the e-file towards Black's king.
+14 Nbd2: Nbd2 attacks the e4 knight again.
+intermediate-main-03
+12 Nxg6: Nxg6 trades knights, and Black gets doubled g-pawns.
+14 Bd3: Bd3 develops and attacks the knight on e4.
+16 O-O: Castling makes your king safe. Keep an eye on h2, facing the open h-file.
+intermediate-main-04
+10 Nxe5: Nxe5 wins the pawn back, because Black's knight went home.
+12 Qd4: Qd4 guards your e5 knight and attacks the one on e4.
+14 Bb5+: Bb5+ develops with check before you decide about your knight.
+intermediate-main-05
+8 cxd4: cxd4 takes back and gives you the full centre.
+10 Nc3: Nc3 develops and guards e4. The pin on f3 can wait.
+12 Be2: Be2 breaks the pin on your f3 knight.
+14 O-O: Castling makes your king safe, and your centre still stands.
+16 h3: h3 asks the bishop to choose between trading and stepping back.
+intermediate-main-06
+10 Nxc6: Nxc6 trades your attacked knight and leaves Black with doubled c-pawns.
+12 Bc4: Bc4 develops and attacks the queen on d5.
+14 O-O: Castling makes your king safe before you open more lines.
+intermediate-main-07
+6 d4: d4 takes the centre and attacks e5.
+8 Nxe5: Nxe5 takes the pawn and offers a trade of knights.
+10 dxe5: dxe5 takes back, and the pawn gives you more space.
+intermediate-punish-01
+6 exf5: exf5 takes the pawn Black pushed away from the king.
+8 d4: d4 opens the centre while Black's king is still there.
+intermediate-punish-02
+12 e5: e5 attacks the f6 knight and takes space.
+14 h3: h3 chases the knight to the edge.
+16 d5: d5 attacks the c6 knight while the other one is stuck on the edge.
+intermediate-punish-03
+16 cxb7+: cxb7+ uncovers a check from your b5 bishop, and the pawn attacks a8.
+18 Qxd7+: Qxd7+ gives up the queen to pull Black's queen onto the pinned square.
+20 bxa8=Q+: bxa8=Q+ takes the rook, makes a new queen and gives check.
+intermediate-punish-04
+16 Nxc6: Nxc6 takes a pawn and saves your knight, with your bishop behind it.
+intermediate-punish-05
+8 Nxe5: Nxe5 takes the pawn, because the c6 knight is pinned.
+10 Bc4: Bc4 develops and attacks f7 together with your knight.
+12 Nxc6: Nxc6 comes first. It removes the knight and opens your queen's path to c6.
+14 Bxe6: Bxe6 trades bishops and pulls Black's f-pawn away from the king.
+16 Qxc6+: Qxc6+ takes a pawn with check, and Black's king is open.
+18 O-O: Castle before anything else. You're already a pawn ahead.
+advanced-main-01
+10 Bc4: Bc4 develops, attacks the d5 knight and looks at f7.
+12 Bb3: Bb3 steps back from the knight and still aims at f7.
+14 Nxc3: Nxc3 takes one pawn back. You're a pawn down but develop faster.
+16 exd6: exd6 opens the position while Black's king is in the middle.
+18 O-O: Castle. You're ahead in development, so look for active moves next.
+advanced-main-02
+10 dxc6: dxc6 takes the knight. Black's attack on f2 is coming, so stay calm.
+12 Ke2: Ke2 is your only legal move.
+14 Qd5: Qd5 attacks the knight on e4 and threatens f7.
+16 Rg1: Rg1 saves the rook from the knight on f2.
+advanced-main-03
+8 Bb5: Bb5 pins the knight that guards e5.
+10 Nxe5: Nxe5 takes the pawn and attacks the c6 knight again.
+12 Bxc6: Bxc6 trades off the knight before Black can take on e5.
+14 O-O: Castling makes your king safe. Black's c-pawns are doubled, and e4 can be a target.
+advanced-main-04
+8 Bb5: Bb5 adds a second attacker to the pinned c6 knight.
+10 exd5: exd5 opens the centre while Black's king is still there.
+12 d4: d4 opens lines before Black finishes developing.
+14 O-O: Castling makes your king safe and brings the rook closer to the centre.
+advanced-main-05
+8 exd5: exd5 takes the pawn, because the bishop on d7 blocks Black's queen.
+10 Qd1: Qd1 brings your queen home from the d7 bishop's attack.
+12 Qxf3: Qxf3 takes the knight back and guards d5.
+14 Bc4: Bc4 develops and adds a guard to your extra pawn on d5.
+16 Bb3: Bb3 keeps the bishop on the diagonal that guards d5.
+advanced-main-06
+10 Nxc6: Nxc6 takes the pinned knight before Black can take yours.
+12 d4: d4 builds the centre and opens your c1 bishop.
+14 Qxc6+: Qxc6+ takes a pawn with check.
+16 Qxd5: Qxd5 takes another pawn and attacks the knight on e4.
+advanced-punish-01
+16 cxb7+: cxb7+ uncovers a check from your bishop, and the pawn attacks a8.
+18 Nxf7+: Nxf7+ takes a pawn with check, and bxa8 is still coming.
+advanced-punish-02
+16 Bb5+: Bb5+ checks before Black can take your queen.
+18 dxc6: dxc6 leaves your queen hanging, but the pawn is about to uncover a check.
+20 c7+: c7+ uncovers the bishop's check and attacks the queen on d8.
+22 Bxd7+: Bxd7+ wins the queen back with check.
+24 gxf3: gxf3 takes the bishop, and you're two pawns ahead.
+advanced-punish-03
+10 Bb5: Bb5 adds a second attacker to the pinned c6 knight.
+12 Nxc6: Nxc6 trades knights and asks Black how to take back.
+14 Bxc6+: Bxc6+ trades bishops with check, and only the b-pawn can take back.
+16 Qxc6+: Qxc6+ takes the first pawn with check.
+18 Qxe4+: Qxe4+ takes the second pawn, again with check.
+advanced-punish-04
+12 Nc3: Nc3 develops and challenges the d5 knight, Black's best piece.
+14 bxc3: bxc3 takes back and gives d4 a solid guard.
+16 Bb5: Bb5 pins the c6 knight to the king.
+intermediate-punish-04
+18 Bxc6+: Bxc6+ takes back with check, so Black still has no time to save the e4 knight.
+beginner-main-06
+10 Nc3: Nc3 develops and guards e4, which the f6 knight attacks.
+12 Bd3: Bd3 guards e4 and gets you ready to castle.
+14 h3: h3 keeps Black's bishop out of g4, so your f3 knight stays free.
+beginner-punish-12
+6 d4: d4 takes the centre, because Black spent a move on the side.
+8 cxd4: cxd4 takes back with a pawn and gives you the centre.
+10 exd5: exd5 trades and brings Black's queen out to d5.
+12 Nc3: Nc3 develops and attacks the queen.
+14 Be2: Be2 develops and gets you ready to castle.
+beginner-punish-13
+6 d4: d4 takes the centre. Black's d-pawn can't answer, because the bishop is in its way.
+8 cxd4: cxd4 takes back, and e5 would hit the bishop next.
+beginner-punish-14
+8 Qb3: Qb3 attacks b7, which the bishop left behind, and also looks at f7.
+10 Qa4+: Qa4+ saves your queen with check and keeps the a5 knight in sight.
+12 b4: b4 attacks the a5 knight, which has no safe square.
+beginner-punish-15
+10 cxd4: cxd4 takes back and guards e5, the pawn Black's knight was after.
+12 h3: h3 chases the knight to the edge.
+14 Bxh6: Bxh6 takes the knight and leaves Black with doubled h-pawns.
+16 Bb5: Bb5 pins the c6 knight to the king.
+intermediate-main-08
+12 exd5: exd5 takes the pawn and brings Black's queen out.
+14 Be2: Be2 develops and gets you ready to castle.
+16 O-O: Castling makes your king safe and ends the pin on your c3 knight.
+18 bxc3: bxc3 takes back and gives d4 another guard.
+intermediate-main-09
+8 cxd4: cxd4 takes back with the pawn, so you keep a centre.
+10 e5: e5 steps past Black's pawn and takes space.
+12 Be2: Be2 breaks the pin on your f3 knight.
+intermediate-main-10
+10 Nxc6: Nxc6 trades knights and leaves Black with doubled c-pawns.
+12 Be2: Be2 develops and gets you ready to castle.
+14 O-O: Castling makes your king safe before you go after Black's pawns.
+intermediate-punish-06
+6 d4: d4 takes the centre while the queen blocks Black's own bishop.
+8 Bb5: Bb5 pins the c6 knight to the king.
+10 O-O: Castling makes your king safe. Black still needs time to do the same.
+12 Bxc6: Bxc6 trades off a knight that guards e5.
+intermediate-punish-07
+6 Bc4: Bc4 aims along the diagonal the f-pawn just opened, so castling gets harder for Black.
+8 d4: d4 opens the centre while Black's king is still there.
+10 exd5: exd5 trades and brings a knight to d5, in line with your bishop.
+12 O-O: Castling makes your king safe before the centre opens further.
+intermediate-punish-08
+8 Nd4: Nd4 saves the attacked knight and puts it in the centre.
+10 d3: d3 attacks the e4 pawn before Black can build around it.
+12 Bxd3: Bxd3 takes back, develops and guards your extra pawn on f5.
+14 cxd4: cxd4 takes back and gives you a pawn in the centre.
+advanced-main-07
+8 Bb5: Bb5 adds a second attacker to the pinned c6 knight.
+10 exd5: exd5 trades pawns and clears the e-file for your rook.
+12 O-O: Castling makes your king safe, and your rook can come to e1 next.
+14 d4: d4 opens the centre while Black's king is still there.
+16 Nxd4: Nxd4 takes back and adds pressure to c6.
+advanced-main-08
+10 Nxc6: Nxc6 takes the pinned knight before Black can take yours.
+12 d4: d4 takes space in the centre and opens your c1 bishop.
+14 Bd3: Bd3 develops and attacks the knight on e4.
+16 O-O: Castling makes your king safe. The game is about level.
+advanced-main-09
+14 Bxc6: Bxc6 takes the pawn and attacks the bishop on d7.
+16 O-O: Castling takes your king off the e-file before it opens.
+18 Bxd7: Bxd7 trades bishops and asks Black how to take back.
+20 Qxe4: Qxe4 takes the pawn that the f6 knight stopped guarding.
+advanced-main-10
+8 d4: d4 attacks e5 and opens lines while Black's king is in the middle.
+10 Ng5: Ng5 saves the attacked knight and hits e4.
+12 Qh5+: Qh5+ checks along the diagonal the f-pawn left open.
+14 fxg6: fxg6 takes the pawn that blocked your check.
+16 Qe2: Qe2 steps out of the h8 rook's attack and pins the e4 pawn to the king.
+advanced-punish-05
+18 bxa8=Q: bxa8=Q takes the rook and makes a new queen.
+intermediate-punish-09
+16 Bxh6: Bxh6 breaks up Black's kingside pawns, as GothamChess shows. d5 at once is even stronger.
+18 d5: d5 chases the c6 knight. From here on, the move order is the engine's, not the video's.
+20 d6: d6 chases the knight again and opens the centre. Bc4 first would let Black play ...d6 and ease the pressure.
+22 exd6: exd6 takes back, and your pawn attacks the knight on e7.
+24 Bc4: Bc4 aims at f7. Castle next, and Qb3 can add to the pressure.
+advanced-punish-06
+12 Bc4: Bc4 attacks the d5 knight, as in GothamChess's first game. Nc3 is stronger, and the video's own review calls Bc4 less accurate.
+14 Nbd2: Nbd2 blocks the check and guards your bishop on c4.
+16 a3: a3 attacks the queen, so Black has to move it again.
+18 O-O: Castling ends the pin on your d2 knight, so it can take back on c4.
+advanced-main-11
+8 Bb5: Bb5 adds a second attacker to the c6 knight, which is pinned to the queen.
+10 exd5: exd5 takes a pawn. Black can't safely take on b5, because Qxa8 wins the rook.
+12 Bxc6+: Bxc6+ takes the knight that guards e5, with check.
+14 Qxc6+: Qxc6+ trades queens and leaves Black with doubled c-pawns.
+16 Nxe5: Nxe5 wins a pawn. Black has two bishops in return, so you are only slightly better.

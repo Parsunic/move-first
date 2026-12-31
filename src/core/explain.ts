@@ -19,6 +19,8 @@ export interface Context {
   punishing?: boolean;
   /** true when different lines want different moves here, so the text can't say "this line" */
   neutral?: boolean;
+  /** Stricter wording: only says you end up material down when the line really gets there. Off for the openings written before it. */
+  exact?: boolean;
 }
 export type Category = 'mate' | 'hangs' | 'undefended' | 'loses' | 'missed' | 'recapture' | 'castling' | 'trade' | 'slow' | 'playable' | 'named';
 export interface Explanation {
@@ -40,6 +42,8 @@ const times = (n: number) => ['not at all', 'once', 'twice', 'three times', 'fou
 const amount = (n: number) => ['nothing', 'one', 'two', 'three', 'four', 'five'][n] ?? String(n);
 const list = (xs: string[]) => (xs.length < 2 ? xs.join('') : xs.slice(0, -1).join(', ') + ' and ' + xs.at(-1));
 export const LIMIT = 40;
+/** Longer than this and the text no longer fits on a 360x640 phone, even at the smallest size. */
+export const LONGEST = 205;
 
 /** Material counts only once it is really captured: the balance at quiet moments of a line, NaN in between. */
 const course = (ms: Move[], me: Color): number[] => {
@@ -82,7 +86,7 @@ export function explain(ctx: Context): Explanation {
     // Keep the leading sentences that fit, and a fourth only if it stays short. The first always stays.
     const said: string[] = [];
     const lost = sentences.some((s) => s.startsWith('You also can\'t castle'));
-    for (const s of sentences.filter((s) => s && !(lost && s === 'Your king still needs to castle.'))) if (!said.length || words([...said, s].join(' ')) <= (said.length < 3 ? LIMIT : 30)) said.push(s);
+    for (const s of sentences.filter((s) => s && !(lost && s === 'Your king still needs to castle.'))) if (!said.length || (words([...said, s].join(' ')) <= (said.length < 3 ? LIMIT : 30) && (!ctx.exact || [...said, s].join(' ').length <= LONGEST))) said.push(s);
     return { category, headline, text: said.join(' '), line: line(moves), arrows: [...new Set(arrows)] };
   };
   const the = (sq: Sq, c: Board = a) => { const x = c.get(sq)!; return `${x.color === me ? 'your' : `${Foe}'s`} ${NAME[x.type]} on ${sq}`; };
@@ -105,7 +109,14 @@ export function explain(ctx: Context): Explanation {
   const raw = from >= 0 ? now - Math.max(...kept) : 0;
   // The score has to agree: a "lost piece" that costs 40 centipawns is really a trade or a sacrifice.
   const backed = (n: number) => loss >= Math.min(n * (n < 3 ? 50 : 70), 400);
-  const lost = raw > 0 && backed(raw) ? raw : 0;
+  const last = made.length ? new Board(made.at(-1)!.after) : a;
+  // If the whole line wins the material back and the score barely drops, it was never really lost.
+  const regained = !!ctx.exact && loss < raw * 75 && Math.min(balance(last, me), settled(last, me)) >= now;
+  const lost = raw > 0 && backed(raw) && !regained ? raw : 0;
+  // Only say "you are a pawn down" when the line really gets there and stays there.
+  const real = !ctx.exact || made.slice(1).some((m) => balance(new Board(m.after), me) <= now - lost) && settled(last, me) <= now - lost;
+  const worse = `about ${debt(lost)} worse off`;
+  const endUp = real ? `you end up ${debt(lost)} down` : `you end up ${worse}`;
   // The capture that decides it: the opponent's most valuable capture that isn't a recapture and isn't paid back at once.
   let key = -1, top = 0;
   for (let k = 1; k <= from; k++) {
@@ -117,7 +128,6 @@ export function explain(ctx: Context): Explanation {
   if (key < 0 && from >= 0) key = made.findLastIndex((m, k) => k <= from && k > 0 && m.color === foe && !!m.captured);
   const { made: bestMade } = play(fen, best.pv);
   const bestEnd = Math.max(now, course(bestMade, me).at(-1) ?? now);
-  const down = -end;
 
   const castleNote = () => {
     if (!canCastle(p, me) || M.flags.includes('k') || M.flags.includes('q')) return '';
@@ -148,6 +158,8 @@ export function explain(ctx: Context): Explanation {
       if (movedThere && !fair) {
         const verb = V === 'p' ? 'takes it' : 'simply takes it';
         if (V === 'q' && gain > 0) return out('hangs', `${san} loses your queen for a ${NAME[R.piece]}.`, [`${taker} guards ${s}, so ${reply} takes the queen.`, `You get the ${NAME[R.piece]} back, but that's a bad trade.`], 2, arrows);
+        // Swapping a piece for one worth as much isn't giving it away, even if the line loses something later.
+        if (ctx.exact && V !== 'p' && loss < 200 && M.captured && VALUE[M.captured] >= VALUE[V]) return out('loses', `${san} costs you ${debt(lost)}.`, [`${taker} takes back with ${reply}, which is an even trade.`, `But a few moves later ${endUp}.`, castleNote()], Math.max(from, 1), arrows);
         const free = !back.length;
         const tail = M.captured ? `You got a ${NAME[M.captured]} for it, ${swap ? 'but you lose more after that' : 'which isn\'t enough'}.`
           : gain > 0 ? `You can take back ${R.piece === 'p' ? 'a pawn' : `the ${NAME[R.piece]}`}, but that isn't enough.`
@@ -168,21 +180,21 @@ export function explain(ctx: Context): Explanation {
       if (cheapest) {
         const c2 = b.shift(back[0], s), from2 = takers(c2, s, foe)[0], again = from2 && c2.get(from2)!;
         if (again && VALUE[cheapest.type] > VALUE[R.piece]) trap = `If your ${NAME[cheapest.type]} takes back, the ${NAME[again.type]} on ${again.square} takes your ${NAME[cheapest.type]}.`;
-        else if (again && full && V !== 'p') trap = `Trade everything on ${s} and you end up ${debt(lost)} down.`;
+        else if (again && full && V !== 'p') trap = `Trade everything on ${s} and ${endUp}.`;
       }
       const pinned = p.get(s) || a.get(s) ? a.attackers(s, me).filter((x) => a.get(x)!.type !== 'k' && !defenders.includes(x) && !takers(b, s, me).includes(x))[0] : undefined;
       const pinNote = pinned && !back.length ? `Your ${NAME[a.get(pinned)!.type]} on ${pinned} is pinned, so it can't take back.` : '';
       const direct = !(movedThere && fair) && (key === 1 || (key > 1 && made[key].to === s));
       if (V !== 'p' && full && direct) {
         if (nA > nD) return out('undefended', `${san} leaves your ${noun} hanging.`, [count, pinNote || trap, castleNote()], trap ? 3 : 1, arrows);
-        return out('undefended', `${san} loses ${`your ${noun}`}.`, [`${reply} takes it on ${s}.`, pinNote || (back.length ? `Even if you take back, you end up ${debt(lost)} down.` : 'You can\'t take back.'), castleNote()], Math.min(made.length - 1, 4), arrows);
+        return out('undefended', `${san} loses ${`your ${noun}`}.`, [`${reply} takes it on ${s}.`, pinNote || (back.length ? `Even if you take back, ${endUp}.` : 'You can\'t take back.'), castleNote()], Math.min(made.length - 1, 4), arrows);
       }
       if (V === 'p' && direct) {
-        const why = uncovered ? `Your ${NAME[M.piece]} was guarding ${s}.` : '';
-        return out(lost > 2 ? 'loses' : 'undefended', `${san} costs you ${debt(lost)}.`, [why, `${reply} takes the pawn on ${s}${back.length || pinNote ? '' : ', and you can\'t take back'}.`, pinNote, hangsAfter(b, s), lost > 1 ? `You end up ${debt(lost)} down.` : '', castleNote()], back.length || lost > 1 ? Math.min(made.length - 1, 4) : 1, arrows);
+        const why = uncovered ? unguarded(s) : '';
+        return out(lost > 2 ? 'loses' : 'undefended', `${san} costs you ${debt(lost)}.`, [why, `${reply} takes the pawn on ${s}${back.length || pinNote ? '' : ', and you can\'t take back'}.`, pinNote, hangsAfter(b, s), lost > 1 ? `${endUp[0].toUpperCase()}${endUp.slice(1)}.` : '', castleNote()], back.length || lost > 1 ? Math.min(made.length - 1, 4) : 1, arrows);
       }
       if (direct && key === 1 && 'qr'.includes(V) && gain > 0 && VALUE[R.piece] < VALUE[V]) return out('undefended', `${san} loses your ${noun} for a ${NAME[R.piece]}.`, [`${reply} takes your ${noun} on ${s}.`, `You can take the ${NAME[R.piece]} back, but that's a bad trade.`, castleNote()], made[2]?.to === s ? 2 : 1, arrows);
-      if (direct) return out('undefended', `${san} costs you ${debt(lost)}.`, [uncovered ? `It takes a defender off ${s}.` : '', `${Foe} attacks ${s} ${times(nA)} and you guard it ${nD ? times(nD) : 'not at all'}.`, `The trades start with ${reply} and ${Foe} ends up ${debt(lost)} ahead.`, castleNote()], Math.min(made.length - 1, 5), arrows);
+      if (direct) return out('undefended', `${san} costs you ${debt(lost)}.`, [uncovered ? `It takes a defender off ${s}.` : '', `${Foe} attacks ${s} ${times(nA)} and you ${nD || !ctx.exact ? `guard it ${nD ? times(nD) : 'not at all'}` : 'don\'t guard it'}.`, `The trades start with ${reply} and ${Foe} ends up ${debt(lost)} ahead.`, castleNote()], Math.min(made.length - 1, 5), arrows);
       // A trade first, then the real gain on another square.
       if (key > 1) return out('loses', `${san} costs you ${debt(lost)}.`, [`${Foe} ${made[2]?.captured && made[2].to === s ? 'trades' : 'takes'} on ${s} first with ${reply}.`, winClause(), castleNote()], key, [R.from + R.to, made[key].from + made[key].to]);
     }
@@ -192,9 +204,9 @@ export function explain(ctx: Context): Explanation {
     const direct = hits.filter((t) => guards(b, t.square, foe).includes(R.to));
     const check = b.inCheck(me) ? ' with check' : '';
     const upTo = Math.min(made.length - 1, Math.max(key, 1));
-    if (direct.length === 2 && key > 0 && direct.some((t) => t.square === made[key].to)) return out('loses', `${san} walks into a double attack.`, [`${Foe} plays ${reply}${check} and attacks ${the(hits[0].square, b)} and ${the(hits[1].square, b)} together.`, `You can't save both, and you end up ${debt(lost)} down.`], upTo, direct.map((t) => R.to + t.square));
+    if (direct.length === 2 && key > 0 && direct.some((t) => t.square === made[key].to)) return out('loses', `${san} walks into a double attack.`, [`${Foe} plays ${reply}${check} and attacks ${the(hits[0].square, b)} and ${the(hits[1].square, b)} together.`, `You can't save both, and ${endUp}.`], upTo, direct.map((t) => R.to + t.square));
     if (key > 0) {
-      if (mate) return out('loses', `${san} costs you ${debt(lost)}.`, [`${Foe} plays ${reply} and threatens mate on ${mate}.`, `Stopping it costs you material, and you end up ${debt(lost)} down.`, castleNote()], upTo, [R.from + R.to, ...guards(b, mate, foe).map((x) => x + mate)]);
+      if (mate) return out('loses', `${san} costs you ${debt(lost)}.`, [`${Foe} plays ${reply} and threatens mate on ${mate}.`, `Stopping it costs you material, and ${endUp}.`, castleNote()], upTo, [R.from + R.to, ...guards(b, mate, foe).map((x) => x + mate)]);
       const goal = hits.find((t) => t.square === made[key].to), aim = goal ?? hits[0];
       const hit1 = aim ? ` and ${direct.includes(aim) ? 'attacks' : 'threatens'} ${the(aim.square, b)}` : check ? ' and gains time' : ' first';
       return out('loses', `${san} costs you ${debt(lost)}.`, [`${Foe} plays ${reply}${check}${hit1}.`, winClause(), castleNote()], upTo, aim ? guards(b, aim.square, foe).map((x) => x + aim.square) : [R.from + R.to]);
@@ -205,17 +217,21 @@ export function explain(ctx: Context): Explanation {
   const missed = bestEnd - Math.max(end, now);
   if (best.cp >= 9000 && move.cp < 9000) return out('missed', `${san} misses mate.`, ['You have a forced mate here.', R ? `After ${reply} it's gone.` : ''], 1);
   if (missed > 0 && loss > 30) {
-    const recapture = ctx.last?.captured && wanted.captured && wanted.to === ctx.last.to;
+    const recapture = ctx.last?.captured && wanted.captured && wanted.to === ctx.last.to && (!ctx.exact || M.to !== ctx.last.to);
     if (recapture && now < 0) {
       const took = ctx.last!.captured!;
-      return out('recapture', `${san} doesn't take back.`, [`${Foe} just took your ${NAME[took]} on ${ctx.last!.to}.`, R ? `After ${reply} you're still ${debt(down > 0 ? down : missed)} down.` : '', castleNote()], 1, [wanted.to].map(() => (R ? R.from + R.to : '')).filter(Boolean));
+      // Count what is gone now, but not a piece that is about to be taken back.
+      const still = !R ? 0 : ctx.exact ? Math.min(-balance(b, me), end < 0 ? -end : Infinity) : end < 0 ? -end : missed;
+      return out('recapture', `${san} doesn't take back.`, [`${Foe} just took your ${NAME[took]} on ${ctx.last!.to}.`, still > 0 ? `After ${reply} you're still ${debt(still)} down.` : '', castleNote()], 1, [wanted.to].map(() => (R ? R.from + R.to : '')).filter(Boolean));
     }
     const prize = bestMade.find((m, i) => i % 2 === 0 && m.captured && settledGain(bestMade, i, now, me) > 0);
     // A piece "there to be won" that costs little to miss wasn't really free.
     if (prize && backed(VALUE[prize.captured!])) {
       const still = p.get(prize.to)?.color === foe && p.get(prize.to)?.type === prize.captured;
       const what = still ? `${Foe}'s ${NAME[prize.captured!]} on ${prize.to}` : `${prize.captured === 'p' ? 'A pawn' : `A ${NAME[prize.captured!]}`}`;
-      const s1 = end > now ? `You win ${debt(end - now)}, but there was more to take.` : `${what} was there to be won.`;
+      const s1 = end > now ? `You win ${debt(end - now)}, but there was more to take.`
+        : ctx.exact && M.captured && M.to === prize.to ? (wanted.to === M.to ? `Taking on ${M.to} is right, but not with the ${NAME[M.piece]}.` : `Taking on ${M.to} can wait.`)
+        : `${what} was there to be won.`;
       return out('missed', ctx.punishing ? `${san} lets ${Foe} off the hook.` : `${san} misses a chance.`, [s1, feature().includes(`on ${prize.to}`) || (end > now && feature().startsWith('You give up')) ? '' : feature(), R ? replyClause('Now') : '', castleNote()], 1, R ? threatArrows() : []);
     }
   }
@@ -242,8 +258,15 @@ export function explain(ctx: Context): Explanation {
     const again = made[key + 1]?.to === g.to && made[key + 1].captured;
     const what = g.captured === 'p' ? `the pawn on ${g.to}` : `your ${NAME[g.captured!]} on ${g.to}`;
     // The piece only got to that square during the line, so naming the square would confuse.
-    if (a.get(g.to)?.type !== g.captured || a.get(g.to)?.color !== me) return `After ${numbered(ply + key, g.san)} you are ${debt(lost)} down.`;
-    return again || lost !== VALUE[g.captured!] ? `${when} ${numbered(ply + key, g.san)} takes ${what}, and you end up ${debt(lost)} down.` : `${when} ${numbered(ply + key, g.san)} wins ${what}.`;
+    if (a.get(g.to)?.type !== g.captured || a.get(g.to)?.color !== me) return !ctx.exact || (real && balance(new Board(g.after), me) <= now - lost) ? `After ${numbered(ply + key, g.san)} you are ${debt(lost)} down.` : `A few moves later ${endUp}.`;
+    if (ctx.exact && again && VALUE[g.captured!] === VALUE[g.piece]) return `${when} ${numbered(ply + key, g.san)} trades ${NAME[g.piece]}s, and ${endUp}.`;
+    return again || lost !== VALUE[g.captured!] ? `${when} ${numbered(ply + key, g.san)} takes ${what}, and ${endUp}.` : `${when} ${numbered(ply + key, g.san)} wins ${what}.`;
+  }
+  /** Why a square lost a guard: the piece left, or it now stands in the way of another one. */
+  function unguarded(s: Sq): string {
+    if (!ctx.exact || guards(p, s, me).includes(M.from)) return `Your ${NAME[M.piece]} was guarding ${s}.`;
+    const cut = guards(p, s, me).find((x) => a.get(x)?.color === me && !a.attackers(s, me).includes(x));
+    return cut ? `Your ${NAME[M.piece]} now blocks the ${NAME[a.get(cut)!.type]} that was guarding ${s}.` : '';
   }
   function hangsAfter(c: Board, taken: Sq) {
     const t = hanging(c, me).filter((h) => guards(c, h.square, foe).includes(taken));

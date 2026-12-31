@@ -1,0 +1,31 @@
+# After you solve a punish position: why Black's move was bad | what your reply exploited.
+beginner-punish-01: 3...a6 does nothing about the centre. | d4 takes it at once and attacks e5.
+beginner-punish-02: 3...b6 prepares a slow bishop move and leaves the centre to you. | d4 takes the space, and d5 can shut that bishop out later.
+beginner-punish-03: 3...Qf6 brings the queen out early and takes the best square from the g8 knight. | d4 builds a centre whose pawns can chase the queen.
+beginner-punish-04: 4...Bb6 saves the bishop but leaves e5 guarded only by the c6 knight. | d5 kicks that knight, so the pawn falls.
+beginner-punish-05: 5...Nxe4 takes a pawn but leaves the knight loose on e4. | d5 moves the c6 knight, and then Qa4+ hits the king and e4 together.
+beginner-punish-06: 6...d6 attacks your knight but opens the diagonal from b5 to e8. | Bb5+ uses it at once, so Black has no time to take the knight.
+beginner-punish-07: 8...d6 opens the diagonal from a4 to e8 while the b4 bishop has no guard. | Qa4+ checks the king and attacks that bishop.
+beginner-punish-08: 5...Bd7 breaks the pin but doesn't save the e4 pawn. | Nxd7 takes the bishop, and then your queen picks up e4 with check.
+beginner-punish-09: 3...Be7 is safe but puts no pressure on your centre. | d4 takes the space straight away.
+beginner-punish-10: 3...Bc5 puts the bishop where your d-pawn can hit it. | d4 takes the centre and gains time on the bishop.
+beginner-punish-11: 3...Bc5 looks natural, but c3 has already prepared d4. | d4 builds your centre and makes the bishop move again.
+intermediate-punish-01: 3...f5 opens lines to Black's own king before any development. | exf5 takes the pawn, and d4 opens the centre next.
+intermediate-punish-02: 6...Nf6 puts the knight where your e-pawn can hit it. | e5 starts the chase, and h3 then sends it to the edge.
+intermediate-punish-03: 8...dxe5 takes a knight but leaves the b5 diagonal open to the king. | cxb7+ uncovers the check, and the pawn is ready to take on a8.
+intermediate-punish-04: 6...d6 attacks your knight but opens the diagonal from b5 to e8. | Bb5+ comes with check, so your knight lives to take on c6.
+intermediate-punish-05: 5...dxe4 takes a pawn, but the c6 knight is still pinned and f7 is weak. | Bc4 joins your knight in attacking f7.
+advanced-punish-01: 8...Qb6 attacks your bishop but ignores your c6 pawn. | cxb7+ uncovers a check and leaves the pawn one step from a8.
+advanced-punish-02: 8...Bg4 attacks your queen but unblocks the diagonal to Black's king. | Bb5+ uses it, and your c-pawn can later uncover another check.
+advanced-punish-03: 7...Bxc6 lets you trade off the last piece guarding c6. | Bxc6+ removes it, and your queen then takes on c6 and e4 with check.
+advanced-punish-04: 6...Nd5 leaves Black's queen on e7 blocking the f8 bishop. | Nc3 challenges the d5 knight, and a trade makes your centre stronger.
+beginner-punish-12: 3...h6 spends a move on the side and does nothing about the centre. | d4 takes it straight away.
+beginner-punish-13: 3...Bd6 puts the bishop in front of its own d-pawn. | d4 takes the centre, and that pawn can't answer.
+beginner-punish-14: 4...Bg4 pins your knight but leaves b7 without a guard. | Qb3 attacks b7 and f7 at the same time.
+beginner-punish-15: 5...Ng4 aims at e5, but your d-pawn is about to guard it. | cxd4 does that, and h3 then sends the knight to the edge.
+intermediate-punish-06: 3...Qe7 guards e5 but shuts in the f8 bishop. | d4 takes the centre while Black is slow to develop.
+intermediate-punish-07: 3...f6 guards e5 but opens the diagonal to g8 and takes a square from the knight. | Bc4 uses that diagonal at once.
+intermediate-punish-08: 4...e4 kicks your knight but leaves the pawn far from help. | Nd4 is a good square, and d3 then breaks that pawn.
+advanced-punish-05: 8...Qb6 attacks your bishop but ignores your c6 pawn. | cxb7+ comes with check, and after ...Qxb5 the pawn takes the rook on a8.
+intermediate-punish-09: 6...Nf6 walks into e5 and h3, and the knight ends up on the rim. | Bxh6 breaks up the pawns around Black's king. d5 at once is stronger still.
+advanced-punish-06: 7...Qb4+ checks and hits the c4 bishop, but the queen is easy to chase. | Nbd2 blocks the check and guards the bishop, and a3 comes next.

@@ -22,6 +22,7 @@ test('a new line is shown first, then asked for from memory', async ({ page }) =
   await expect(headline(page)).toHaveText('You have White.');
   await playTo(page, main, 0, main.moves.length);
   await press(page, 'Back to lines');
+  await page.locator('section > a').first().waitFor(); // the list is drawn after the click
   // Rows look like rows, whichever kind they are.
   expect(new Set(await page.locator('section > a').evaluateAll((els) => els.map((e) => getComputedStyle(e).backgroundColor))).size).toBe(1);
   await expect(page.locator(`a[href="#/scotch/line/${main.id}"] small`)).toHaveText('Learning');

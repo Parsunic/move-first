@@ -5,9 +5,9 @@
 import { Chess, type Color, type Square } from 'chess.js';
 import { describe, expect, it } from 'vitest';
 import { exchange, Board } from '../src/core/facts';
-import { explain } from '../src/core/explain';
+import { explain, LONGEST } from '../src/core/explain';
 import { verdict } from '../src/core/play';
-import { book, books } from './helpers';
+import { book, books, ponziani } from './helpers';
 import free from './free-play.json';
 
 const TYPE: Record<string, string> = { pawn: 'p', knight: 'n', bishop: 'b', rook: 'r', queen: 'q', king: 'k' };
@@ -146,5 +146,28 @@ describe('the four errors, on positions built for them', () => {
   it('a sound alternative is not called a mistake', () => {
     const e = run('r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3', 'f1b5', 28, ['a7a6'], { uci: 'd2d4', pv: ['d2d4'], cp: 30 }, 'd4');
     expect(e.category).toBe('playable'); expect(e.headline).toMatch(/playable/);
+  });
+});
+
+describe('exact wording, used by the Ponziani', () => {
+  const exact = (fen: string, uci: string, cp: number, pv: string[], best: { uci: string; pv: string[]; cp: number }, wanted: string) => explain({ fen, move: { uci, cp, pv: [uci, ...pv] }, best, wanted, exact: true });
+  it('a pawn the move itself takes is not described as left behind', () => {
+    // 1.e4 e5 2.Nf3 Nc6 3.c3 Nf6 4.d4 exd4: Nxd4 takes the pawn, but e5 was better.
+    const e = exact('r1bqkb1r/pppp1ppp/2n2n2/8/3pP3/2P2N2/PP3PPP/RNBQKB1R w KQkq - 0 5', 'f3d4', -66, ['f6e4', 'f1d3', 'c6d4', 'd3e4', 'd4e6'], { uci: 'e4e5', pv: ['e4e5', 'f6d5', 'c3d4', 'd7d6'], cp: 20 }, 'e5');
+    expect(e.headline + e.text).not.toMatch(/was there to be won|doesn't take back/);
+  });
+  it('only credits a piece with guarding a square it really guarded', () => {
+    // The bishop on f1 never guarded d5. On d3 it gets in the way of the queen on d1.
+    const e = exact('r1bqkb1r/ppppnppp/5n2/3PN3/8/2P5/PP3PPP/RNBQKB1R w KQkq - 1 7', 'f1d3', 0, ['e7d5', 'e1g1', 'f8e7', 'f1e1', 'e8g8'], { uci: 'f1c4', pv: ['f1c4', 'e7g6', 'e5g6', 'h7g6'], cp: 95 }, 'Bc4');
+    expect(e.text).not.toMatch(/bishop was guarding d5/); expect(e.text).toMatch(/blocks the queen that was guarding d5/);
+  });
+  it('counts the pawns you are down, not the ones a later line might win', () => {
+    // Black has taken one pawn on d4. After a quiet reply White is still exactly one down.
+    const e = exact('r1bqkbnr/ppp2ppp/2np4/8/3pP3/2P2N2/PP3PPP/RNBQKB1R w KQkq - 0 5', 'd1c2', -20, ['d6d5', 'f1b5', 'd5e4', 'f3d4', 'd8d5', 'c2b3', 'd5b3', 'b5c6', 'b7c6', 'a2b3'], { uci: 'c3d4', pv: ['c3d4', 'g8f6', 'b1c3'], cp: 100 }, 'cxd4');
+    expect(e.text).not.toMatch(/a queen down|a rook down|a piece down/);
+  });
+  it('no Ponziani explanation is too long for the smallest phone', () => {
+    const long = Object.values(ponziani.positions).flatMap((x) => Object.values(x.moves)).filter((m) => m.text.length > LONGEST).map((m) => m.text);
+    expect(long).toEqual([]);
   });
 });

@@ -5,7 +5,7 @@ import { judge } from '../src/core/judge';
 import { begin, fenAt, fensOf, punishPly, reducer, say, uciOf, type State } from '../src/core/trainer';
 import type { Line } from '../src/core/types';
 import { nameOf } from '../src/core/types';
-import { allLines, book, bookOf, books, caro, find } from './helpers';
+import { allLines, book, bookOf, books, caro, find, ponziani } from './helpers';
 
 const step = reducer(book);
 /** Plays a whole line through the same state machine the app uses. */
@@ -21,8 +21,8 @@ function playThrough(line: Line, stage?: 'announced' | 'hidden', start = 0) {
 }
 
 describe('every line in repertoire.json', () => {
-  it('has all 84 lines, legal from move 1', () => {
-    expect(allLines).toHaveLength(84);
+  it('has all 141 lines, legal from move 1', () => {
+    expect(allLines).toHaveLength(141);
     for (const l of allLines) expect(fensOf(l)).toHaveLength(l.moves.length + 1);
     expect(() => new Graph(allLines)).not.toThrow();
   });
@@ -60,6 +60,13 @@ describe('judging', () => {
     expect(j(f3, 1, 'c5').verdict).toBe('named');
     expect(j(f3, 5, 'dxe4').verdict).toBe('named'); expect(j(sharp, 5, 'e6').verdict).toBe('named');
     for (const l of caro.lines) l.moves.forEach((san, ply) => { if (ply % 2) expect(j(l, ply, san).verdict).toBe('correct'); });
+  });
+  it('the Scotch and the Ponziani name each other’s third move, and neither calls it a miss', () => {
+    const scotch = book.lines[0], other = ponziani.lines[0], fen = fensOf(other)[4];
+    expect(judge(ponziani, other, 4, fen, 'c3').verdict).toBe('correct');
+    expect(judge(ponziani, other, 4, fen, 'd4')).toMatchObject({ verdict: 'named', move: { name: 'Scotch Game' } });
+    expect(judge(book, scotch, 4, fen, 'c3').verdict).toBe('named');
+    for (const l of ponziani.lines) l.moves.forEach((san, ply) => { if (ply % 2 === 0) expect(judge(ponziani, l, ply, fensOf(l)[ply], san).verdict).toBe('correct'); });
   });
   it('3.h3 is slow but not a miss', () => {
     const j = at(classical, 4, 'h3');
@@ -105,5 +112,57 @@ describe('judging', () => {
     s = step(s, { type: 'retry' }); expect([s.phase, s.ply]).toEqual(['you', 8]);
     s = step(s, { type: 'play', uci: 'c1e3', ms: 5, at: 1 }); expect(s.ply).toBe(9);
     expect(s.attempts.map((a) => [a.played, a.result, a.attempt])).toEqual([['Bc4', 'miss', 1], ['Be3', 'correct', 2]]);
+  });
+});
+
+describe('the Ponziani course', () => {
+  const START = 'e4 e5 Nf3 Nc6 c3 ', has = (moves: string) => ponziani.lines.some((l) => (l.moves.join(' ') + ' ').startsWith(START + moves + ' '));
+  it.each([
+    'Nf6 d4 exd4 e5 Nd5 Qb3 Nb6 cxd4', 'Nf6 d4 exd4 e5 Nd5 Bc4 Nb6 Bb3', 'Nf6 d4 exd4 e5 Qe7 cxd4 d6 Bb5',
+    'Nf6 d4 Nxe4 d5 Ne7 Nxe5 d6 Bb5+ c6 dxc6 bxc6 Nxc6 Nxc6 Bxc6+ Bd7 Bxe4', 'Nf6 d4 Nxe4 d5 Ne7 Nxe5 d6 Bb5+ c6 dxc6 Nxc6 Nxc6 bxc6 Bxc6+ Bd7 Bxe4',
+    'Nf6 d4 Nxe4 d5 Ne7 Nxe5 d6 Bb5+ c6 dxc6 dxe5 cxb7+ Bd7 Qxd7+ Qxd7 bxa8=Q+', 'Nf6 d4 Nxe4 d5 Ne7 Nxe5 d6 Bb5+ c6 dxc6 Qb6 cxb7+ Kd8 Nxf7+', 'Nf6 d4 Nxe4 d5 Ne7 Nxe5 d6 Bb5+ c6 dxc6 Qb6 cxb7+ Qxb5 bxa8=Q',
+    'Bc5 d4 exd4 cxd4 Bb4+ Nc3 Nf6 d5 Ne7 Bd3 d6 Qa4+', 'Bc5 d4 exd4 cxd4 Bb6 Nc3 Nf6 e5 Ng4 h3 Nh6', 'd6 d4 Nf6 h3 Nxe4 d5 Ne7 Qa4+',
+    'd5 Qa4 dxe4 Nxe5 Bd7 Nxd7 Qxd7 Qxe4+', 'd5 Qa4 f6 Bb5 Ne7 exd5 Qxd5 d4', 'd5 Qa4 Bd7 exd5 Nd4 Qd1 Nxf3+ Qxf3 Nf6 Bc4 Bg4 Bb5+ c6 dxc6 Bxf3 c7+ Qd7 Bxd7+ Nxd7 gxf3',
+    'd5 Qa4 Nf6 Nxe5 dxe4 Bc4 Be6 Nxc6 bxc6 Bxe6 fxe6 Qxc6+', 'd5 Qa4 Nf6 Nxe5 dxe4 Bb5 Bd7 Nxc6 Bxc6 Bxc6+ bxc6 Qxc6+ Nd7 Qxe4+', 'd5 Qa4 Nf6 Nxe5 dxe4 Bb5 Bd7 Nxc6 bxc6 Bxc6 Bd6 O-O O-O Bxd7',
+  ])('covers a line from its source: %s', (moves) => expect(has(moves)).toBe(true));
+  it('answers all six sound replies to 4.Qa4, and claims only a small edge against 4...Qd7', () => {
+    for (const m of ['dxe4', 'f6', 'Bd7', 'Nf6', 'Qd6', 'Qd7']) expect(has('d5 Qa4 ' + m), m).toBe(true);
+    const l = ponziani.lines.find((x) => x.id === 'ponziani-advanced-main-11')!;
+    expect(l.moves.slice(7).join(' ')).toBe('Qd7 Bb5 a6 exd5 Qxd5 Bxc6+ Qxc6 Qxc6+ bxc6 Nxe5');
+    expect(l.finalEvalCp).toBeLessThan(50); expect(l.lesson).toContain('your edge is small');
+  });
+  it('answers every third move that costs Black about a pawn or less', () => {
+    for (const m of ['d5', 'Nf6', 'Nge7', 'f5', 'd6', 'a6', 'h6', 'g6', 'Be7', 'Qe7', 'Bc5', 'Bd6']) expect(has(m), m).toBe(true);
+  });
+  it('teaches the video’s 9.Bxh6, and says where the video ends and that 9.d5 is stronger', () => {
+    const l = ponziani.lines.find((x) => x.id === 'ponziani-intermediate-punish-09')!, fens = fensOf(l), at = ponziani.positions[keyOf(fens[16])];
+    expect(l.moves.slice(16)).toEqual('Bxh6 gxh6 d5 Ne7 d6 cxd6 exd6 Nc6 Bc4'.split(' '));
+    expect(l.lesson).toMatch(/after 9\.\.\.gxh6 are the engine's order/); expect(l.lesson).toMatch(/d5 at once is stronger/);
+    expect(at.reasons.Bxh6).toMatch(/d5 at once is even stronger/); expect(at.moves.Bxh6.loss).toBeGreaterThan(at.moves.d5.loss);
+    expect(ponziani.positions[keyOf(fens[18])].reasons.d5).toContain("the engine's, not the video's");
+    expect(judge(ponziani, l, 16, fens[16], 'Bxh6').verdict).toBe('correct');
+    expect(judge(ponziani, l, 16, fens[16], 'd5')).toMatchObject({ verdict: 'named', move: { headline: 'd5 is even stronger, but not this line.' } });
+    expect(ponziani.lines.find((x) => x.id === 'ponziani-intermediate-punish-02')!.moves[16]).toBe('d5');
+  });
+  it('teaches the video’s first game to 10.O-O, and says that 7.Nc3 is stronger than its 7.Bc4', () => {
+    const get = (id: string) => ponziani.lines.find((l) => l.id === `ponziani-${id}`)!, l = get('advanced-punish-06'), other = get('advanced-punish-04'), fens = fensOf(l), at = ponziani.positions[keyOf(fens[12])];
+    expect(l.moves.join(' ')).toBe('e4 e5 Nf3 Nc6 c3 Nf6 d4 exd4 e5 Qe7 cxd4 Nd5 Bc4 Qb4+ Nbd2 Nb6 a3 Qa5 O-O');
+    expect(l.lesson).toContain('Nc3 is stronger than Bc4'); expect(at.reasons.Bc4).toContain('Nc3 is stronger');
+    expect(at.moves.Bc4.loss).toBeGreaterThan(at.moves.Nc3.loss);
+    expect(judge(ponziani, l, 12, fens[12], 'Bc4').verdict).toBe('correct');
+    expect(judge(ponziani, l, 12, fens[12], 'Nc3')).toMatchObject({ verdict: 'named', move: { headline: 'Nc3 is stronger, but not this line.' } });
+    expect(other.moves[12]).toBe('Nc3');
+    expect(judge(ponziani, other, 12, fens[12], 'Bc4')).toMatchObject({ verdict: 'named', move: { text: expect.stringContaining('Nc3, which is stronger') } });
+  });
+  it('never calls 9.Bxh6 a miss in the 9.d5 line', () => {
+    const after = 'e4 e5 Nf3 Nc6 c3 Bc5 d4 exd4 cxd4 Bb6 Nc3 Nf6 e5 Ng4 h3 Nh6', lines = ponziani.lines.filter((l) => l.moves.join(' ').startsWith(after + ' d5'));
+    expect(lines.length).toBeGreaterThan(0);
+    for (const l of lines) { const v = judge(ponziani, l, 16, fensOf(l)[16], 'Bxh6'); expect(v.verdict).toBe('named'); expect(v.move!.text).toContain('still winning'); }
+  });
+  it('has all three levels, each with sound play and mistakes', () => {
+    for (const level of ['beginner', 'intermediate', 'advanced']) for (const kind of ['main', 'punish']) expect(ponziani.lines.filter((l) => l.level === level && l.kind === kind).length, `${level} ${kind}`).toBeGreaterThan(3);
+  });
+  it('never mentions the Scotch, except to name 3.d4', () => {
+    for (const [key, p] of Object.entries(ponziani.positions)) for (const [san, m] of Object.entries(p.moves)) if (/Scotch/.test(m.headline + m.text)) expect([key.split(' ')[0], san]).toEqual(['r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R', 'd4']);
   });
 });

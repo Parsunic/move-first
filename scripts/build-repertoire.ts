@@ -1,6 +1,7 @@
 /**
  * Turns cached engine scores into the data the app ships: src/data/<opening>.json.
- * Fails on an illegal move, a repertoire move that loses more than 100 centipawns,
+ * Fails on an illegal move, a repertoire move that loses more than 100 centipawns
+ * (unless crossovers.json marks it "weaker" than another line's move),
  * a punish line that doesn't leave the learner 25 centipawns better, or missing text.
  *
  *   npm run repertoire -- [opening] [--partial]
@@ -66,9 +67,10 @@ if (new Set(named.map((l) => l.title)).size < named.length) errors.push('names.j
 
 const names = new Map<string, string>();
 for (const e of JSON.parse(read(`${dir}/named.json`)) as { after: string; moves: Record<string, string> }[]) for (const [san, name] of Object.entries(e.moves)) names.set(keyAfter(e.after) + '|' + san, name);
-const crossovers = (JSON.parse(read(`${dir}/crossovers.json`)) as { after: string; wanted: string; move: string; name: string; headline: string; text: string }[]).map((c) => ({ ...c, key: keyAfter(c.after) }));
+const crossovers = (JSON.parse(read(`${dir}/crossovers.json`)) as { after: string; wanted: string; move: string; name: string; headline: string; text: string; weaker?: boolean }[]).map((c) => ({ ...c, key: keyAfter(c.after) }));
 interface Sample { fen: string; move: string; headline: string; explanation: string; refutationUci: string[]; arrows: string[] }
-const samples = new Map((JSON.parse(read('data/explanations-sample.json')) as Sample[]).map((s) => [keyOf(s.fen) + '|' + s.move, s]));
+// The samples were written for the Scotch and name it, so an opening that shares its first moves can't use them.
+const samples = new Map((opening === 'ponziani' ? [] : JSON.parse(read('data/explanations-sample.json')) as Sample[]).map((s) => [keyOf(s.fen) + '|' + s.move, s]));
 
 /* ---- how each position is reached ---- */
 const seen = new Map<string, { last?: { san: string; to: string; captured?: 'p' | 'n' | 'b' | 'r' | 'q' | 'k' }; punishing: boolean }>();
@@ -84,6 +86,8 @@ for (const line of lines) {
     }
     c.move(san);
   });
+  if (!Number.isFinite(line.finalEvalCp)) errors.push(`${line.id}: finalEvalCp is missing. Check the line with an engine first.`);
+  if (line.kind === 'punish' && !(Number.isFinite(line.mistakeCostCp) && line.mark)) errors.push(`${line.id}: mistakeCostCp or mark is missing. Check the line with an engine first.`);
   const mine = line.finalEvalCp * (line.side === 'white' ? 1 : -1);
   if (line.kind === 'punish' && mine < 25) errors.push(`${line.id}: leaves the learner only ${mine} centipawns better`);
 }
@@ -109,14 +113,15 @@ for (const node of graph.nodes.values()) {
     if (!s) { errors.push(`no score for ${m.san} in ${node.fen}`); continue; }
     const mine = node.preferred.find((p) => p.san === m.san);
     if (mine) {
-      if (s.loss > 100) errors.push(`${mine.lines[0]}: ${m.san} loses ${s.loss} centipawns in ${node.fen}`);
+      const weaker = crossovers.some((c) => c.weaker && c.key === node.key && c.move === m.san);
+      if (s.loss > 100 && !weaker) errors.push(`${mine.lines[0]}: ${m.san} loses ${s.loss} centipawns in ${node.fen}`);
       else if (s.loss > 60) warnings.push(`${mine.lines[0]}: ${m.san} loses ${s.loss} centipawns in ${node.fen}`);
       const why = reasons.get(id);
       if (why) pos.reasons[m.san] = why; else errors.push(`reasons.txt: no reason for ${m.san} (${mine.lines[0]}, ply ${node.ply})`);
       if (only) continue;
     }
     // Score both moves on the same scale before explaining the difference.
-    const made = explain({ fen: node.fen, move: { uci: s.uci, cp: bestCp - s.loss, pv: s.pv }, best: { uci: best.uci, cp: bestCp, pv: best.pv }, wanted, last: x.last, punishing: x.punishing, neutral: !only });
+    const made = explain({ fen: node.fen, move: { uci: s.uci, cp: bestCp - s.loss, pv: s.pv }, best: { uci: best.uci, cp: bestCp, pv: best.pv }, wanted, last: x.last, punishing: x.punishing, neutral: !only, exact: opening === 'ponziani' });
     const sample = samples.get(id), name = names.get(id);
     const out: BookMove = { loss: Math.round(s.loss), category: name ? 'named' : made.category, headline: sample?.headline ?? made.headline, text: sample?.explanation ?? made.text };
     const line = sample ? sample.refutationUci : made.line, arrows = sample ? sample.arrows : made.arrows;
