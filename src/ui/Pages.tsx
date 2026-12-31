@@ -1,4 +1,4 @@
-import { useEffect, useState, useSyncExternalStore, type FormEvent } from 'react';
+import { useEffect, useRef, useState, useSyncExternalStore, type FormEvent } from 'react';
 import { account, canSync, enterCode, sendCode, signOut } from '../store/sync';
 import type { Book } from '../core/book';
 import { chapters, nextLesson } from '../core/path';
@@ -53,17 +53,25 @@ const Strength = ({ value }: { value: number }) => <i className="strength" aria-
 export function Lines({ book, progress }: { book: Book; progress: Progress }) {
   const level = levelIn(book, useSettings().level), levels = levelsOf(book), here = book.lines.filter((l) => l.level === level);
   useEffect(() => setSettings({ opening: book.opening }), [book]);
+  const sampled = !!OPENINGS[book.opening].sample; // its percentages come from a bounded sample, and the labels say so
+  // A row cut by the edge of the list hides its text until the whole label shows: cut in half, "Ng4" reads as "Ne4".
+  const list = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const root = list.current; if (!root || !sampled || !('IntersectionObserver' in window)) return;
+    const seen = new IntersectionObserver((rows) => rows.forEach((r) => r.target.classList.toggle('cut', r.intersectionRatio < 0.75)), { root, threshold: 0.75 });
+    root.querySelectorAll('section>a').forEach((a) => seen.observe(a)); return () => seen.disconnect();
+  }, [book, level, sampled]);
   return (
     <div className="page">
       <header className="head"><Back to="/" label="Back to openings" /><h1>{book.title}</h1></header>
       {levels.length > 1 && <div className="tabs" role="group" aria-label="Level">{levels.map((l) => <button key={l} type="button" aria-pressed={l === level} onClick={() => setSettings({ level: l })}>{levelName(l)}</button>)}</div>}
-      <div className="body">
+      <div className={sampled ? 'body whole' : 'body'} ref={list}>
         {chapters(book, level).map((c) => (
           <section key={c.title}>
-            <div className="row"><h2>{c.title}</h2><span>{c.share === undefined ? plural(c.lines.length, 'line') : c.share < 1 ? 'Rare' : `${Math.round(c.share)}% of games`}</span></div>
+            <div className="row"><h2>{c.title}</h2><span>{c.share === undefined ? plural(c.lines.length, 'line') : c.share < 1 ? (sampled ? 'Rare in sample' : 'Rare') : `${Math.round(c.share)}% of ${sampled ? 'sample' : 'games'}`}</span></div>
             {c.lines.map((l) => { const status = progress.status(l); return <a key={l.id} className={`is-${l.kind}`} href={`#/${book.opening}/line/${l.id}`}><b>{l.trigger}</b><span>{nameOf(l)}</span><small>{status}{status !== 'New' && <Strength value={progress.mastery(l)} />}</small></a>; })}
           </section>))}
-        <p className="note">Percentages show how often players rated under 2000 on Lichess choose each reply. Names in quotes are our own nicknames. The others are real opening names.</p>
+        <p className="note">{OPENINGS[book.opening].sample ?? 'Percentages show how often players rated under 2000 on Lichess choose each reply.'} Names in quotes are our own nicknames. The others are real opening names.</p>
       </div>
       <Foot opening={book.opening} lesson={!!nextLesson(book, level, progress)} taught={here.some((l) => progress.taught(l))} />
     </div>

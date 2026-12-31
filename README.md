@@ -1,6 +1,6 @@
 # Move First
 
-An open source, mobile-first trainer for learning a chess opening, and for punishing the mistakes people make against it. So far it has the Scotch Game (72 lines) and the Ponziani (57 lines) for White, and the Caro-Kann for Black (12 lines).
+An open source, mobile-first trainer for learning a chess opening, and for punishing the mistakes people make against it. So far it has the Scotch Game (72 lines) and the Ponziani (140 lines) for White, and the Caro-Kann for Black (12 lines).
 
 Each line is shown to you first, then you play it from memory. Lines fade as time passes, and a short review brings them back. Free play lets you try any opening up to move 8, 10, 12 or 15, against moves real players make. It works offline once it has loaded, and you can install it on your phone's home screen.
 

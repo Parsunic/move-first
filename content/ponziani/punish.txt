@@ -11,7 +11,7 @@ beginner-punish-09: 3...Be7 is safe but puts no pressure on your centre. | d4 ta
 beginner-punish-10: 3...Bc5 puts the bishop where your d-pawn can hit it. | d4 takes the centre and gains time on the bishop.
 beginner-punish-11: 3...Bc5 looks natural, but c3 has already prepared d4. | d4 builds your centre and makes the bishop move again.
 intermediate-punish-01: 3...f5 opens lines to Black's own king before any development. | exf5 takes the pawn, and d4 opens the centre next.
-intermediate-punish-02: 6...Nf6 puts the knight where your e-pawn can hit it. | e5 starts the chase, and h3 then sends it to the edge.
+intermediate-punish-02: 6...Nf6 puts the knight where your e-pawn can hit it. | e5 starts the chase, and after h3 the knight has no good square.
 intermediate-punish-03: 8...dxe5 takes a knight but leaves the b5 diagonal open to the king. | cxb7+ uncovers the check, and the pawn is ready to take on a8.
 intermediate-punish-04: 6...d6 attacks your knight but opens the diagonal from b5 to e8. | Bb5+ comes with check, so your knight lives to take on c6.
 intermediate-punish-05: 5...dxe4 takes a pawn, but the c6 knight is still pinned and f7 is weak. | Bc4 joins your knight in attacking f7.
@@ -22,10 +22,73 @@ advanced-punish-04: 6...Nd5 leaves Black's queen on e7 blocking the f8 bishop. |
 beginner-punish-12: 3...h6 spends a move on the side and does nothing about the centre. | d4 takes it straight away.
 beginner-punish-13: 3...Bd6 puts the bishop in front of its own d-pawn. | d4 takes the centre, and that pawn can't answer.
 beginner-punish-14: 4...Bg4 pins your knight but leaves b7 without a guard. | Qb3 attacks b7 and f7 at the same time.
-beginner-punish-15: 5...Ng4 aims at e5, but your d-pawn is about to guard it. | cxd4 does that, and h3 then sends the knight to the edge.
+beginner-punish-15: 5...Ng4 aims at e5, but your d-pawn is about to guard it. | cxd4 does that, and after h3 the knight's only safe square is h6.
 intermediate-punish-06: 3...Qe7 guards e5 but shuts in the f8 bishop. | d4 takes the centre while Black is slow to develop.
 intermediate-punish-07: 3...f6 guards e5 but opens the diagonal to g8 and takes a square from the knight. | Bc4 uses that diagonal at once.
 intermediate-punish-08: 4...e4 kicks your knight but leaves the pawn far from help. | Nd4 is a good square, and d3 then breaks that pawn.
 advanced-punish-05: 8...Qb6 attacks your bishop but ignores your c6 pawn. | cxb7+ comes with check, and after ...Qxb5 the pawn takes the rook on a8.
 intermediate-punish-09: 6...Nf6 walks into e5 and h3, and the knight ends up on the rim. | Bxh6 breaks up the pawns around Black's king. d5 at once is stronger still.
 advanced-punish-06: 7...Qb4+ checks and hits the c4 bishop, but the queen is easy to chase. | Nbd2 blocks the check and guards the bishop, and a3 comes next.
+beginner-punish-16: 7...Ne5 moves the knight and opens the line from a4 to e8 while the bishop on b4 has no guard. | Qa4+ checks the king and attacks that bishop.
+beginner-punish-17: 7...Nce7 opens the line from a4 to e8 while the bishop on b4 has no guard. | Qa4+ hits both, and dxc6 wins the knight that comes back to block.
+beginner-punish-18: 6...Bxc3+ trades the bishop that was pinning your knight. | bxc3 makes your centre stronger and leaves you with two bishops.
+beginner-punish-19: 5...Nxd4 attacks a pawn that your knight and queen both guard. | Nxd4 and then Qxd4 win two pieces for a knight and a pawn.
+beginner-punish-20: 4...Bd6 stands in front of the d7 pawn, so the c8 bishop is hard to bring out. | Bd3 and castling keep the centre while Black is stuck.
+beginner-punish-21: 5...Bxf3 gives up the bishop and does nothing for the b7 pawn. | gxf3 takes back, and your queen still hits b7.
+beginner-punish-22: 6...Bxf3 gives up a good bishop before you have even attacked it. | gxf3 leaves you with two bishops and the whole centre.
+beginner-punish-23: 6...Bxc3+ trades Black's only developed bishop for a knight. | bxc3 takes back towards the centre and backs up d4.
+beginner-punish-24: 4...Bd6 puts pieces on squares where your pawns can hit them. | dxe5 starts the trades that let f4 and e5 come with an attack.
+beginner-punish-25: 5...dxc3 takes a pawn and leaves the knight on f6 to be taken. | exf6 wins the knight.
+beginner-punish-26: 5...Ng8 undoes Black's development. | cxd4 builds the big centre for free.
+beginner-punish-27: 5...Nxe5 gives up a knight for one pawn. | Nxe5 takes it, and Qe2 keeps it after the pin.
+beginner-punish-28: 5...Nxf2 forks queen and rook, but nothing guards that knight. | Kxf2 takes it.
+beginner-punish-29: 4...Be7 develops but doesn't help the pawn on e5. | d5 chases away the knight that guards it.
+beginner-punish-30: 3...a5 spends a move far from the centre. | d4 takes the centre at once.
+intermediate-punish-10: 6...Nge7 lets your centre pawns run without a fight. | d5 kicks one knight, and d6 then hits the other.
+intermediate-punish-11: 6...a6 makes room for the bishop but brings nothing out. | d5 and d6 use the time to cramp Black.
+intermediate-punish-12: 5...Ng8 loses two moves. | cxd4 takes the centre, and d5 soon follows with more time won.
+intermediate-punish-13: 5...Na5 puts the knight on the edge without a way back. | b4 attacks it at once.
+intermediate-punish-14: 4...Nf6 develops but doesn't win back the pawn on f5. | d4 hits e5 before Black is ready.
+intermediate-punish-15: 6...Bxc3+ gives up the pin and strengthens your centre. | bxc3 gives you a pawn that can later chase the queen with c4.
+intermediate-punish-16: 5...Nce7 goes backwards and gives you the d5 pawn. | Qb3 steps out of the bishop's attack and guards that pawn.
+intermediate-punish-17: 5...Ng4 puts the knight where your h-pawn can hit it. | cxd4 guards e5, so the knight attacks nothing.
+intermediate-punish-18: 6...Nge7 lets you push d5 without any trouble. | d5 kicks the knight and clears d4 for your queen.
+intermediate-punish-19: 6...Qe7 stands in the way of the g8 knight. | Bd3 guards e4, so the queen has nothing to attack.
+intermediate-punish-20: 6...Qf6 puts the queen where your e-pawn can attack it. | e5 wins time at once.
+intermediate-punish-21: 5...Nxd4 trades knights but leaves the king open on the h5 line. | Qh5+ makes the king move before you take back.
+intermediate-punish-22: 6...d6 attacks your knight but opens the line from b5 to the king. | Bb5+ comes first, so Black can't take the knight.
+intermediate-punish-23: 6...Qb4+ checks while the f6 knight is still under attack. | Bd2 blocks and attacks the queen, so the knight stays in trouble.
+intermediate-punish-24: 6...Nde7 blocks Black's own queen and bishop, so nothing helps f7. | Bc4 lines up with your queen against f7.
+intermediate-punish-25: 5...Bd7 ends the pin but leaves e5 to the c6 knight alone. | exd5 opens the centre, and Bxc6 then removes that guard.
+intermediate-punish-26: 7...Bd7 is slow while the king still stands behind the queen. | Castling takes your king off the e-file, so Black's queen pins nothing.
+intermediate-punish-27: 4...Bg4 pins your knight but doesn't deal with the pin on c6. | Nxe5 uses that pin and hits the bishop.
+intermediate-punish-28: 6...Nde7 steps back and blocks the queen and the f8 bishop. | Qb3 adds a second attacker against f7.
+advanced-punish-07: 10...Be7 develops but leaves the queen short of squares. | b4 attacks her at once.
+advanced-punish-08: 8...Qb6 attacks your bishop but lets the c-pawn run. | cxb7+ comes with check and heads for a8.
+advanced-punish-09: 7...Bc5 puts the bishop in reach of your pawns. | cxd4 wins the pawn back and attacks it.
+advanced-punish-10: 6...d5 guards the knight with a pawn you can take in passing. | exd6 removes that guard.
+advanced-punish-11: 6...Nxf2 forks your queen and rook but lets the queen out with tempo. | Qd5 attacks c5 and f7 in one move.
+advanced-punish-12: 7...Nxe4 takes a pawn while two black pieces are loose. | Qc2 attacks one knight and holds c3, so the c6 knight still hangs.
+intermediate-punish-29: 7...Na5 takes the knight away from the centre. | e5 chases the other knight, and Black's pieces are left loose.
+intermediate-punish-30: 5...Ng4 sends the knight where your h-pawn can chase it. | cxd4 guards e5, so the knight has nothing to attack.
+intermediate-punish-31: 5...Ng4 leaves the knight short of safe squares. | cxd4 holds e5, and after h3 its only safe retreat is h6.
+intermediate-punish-32: 6...Bxc3+ gives up the bishop that was holding your centre back. | bxc3 backs up d4, so e5 can come with tempo.
+intermediate-punish-33: 6...Bxc3+ trades Black's only active piece. | bxc3 takes back, and nothing stops your d-pawn now.
+beginner-punish-31: 5...dxc3 takes a second pawn but forgets the knight on f6. | exf6 takes it, and the pawns aren't worth a piece.
+beginner-punish-32: 4...Bd6 blocks the d-pawn and lets you trade a knight for the bishop. | dxe5 opens the centre, and Nxe5 then wins the bishop pair.
+beginner-punish-33: 5...Ng8 puts the knight back on its first square. | cxd4 takes the centre while Black starts again.
+intermediate-punish-34: 4...d4 pushes on but leaves e5 to a knight that is pinned. | Nxe5 takes the pawn for free.
+beginner-punish-34: 4...f6 guards e5 with a pawn that should be shielding the king. | Bc4 takes the open line to g8 at once.
+beginner-punish-35: 4...f5 opens Black's own king before a single piece is out. | exf5 takes, and you finish developing while Black takes back.
+beginner-punish-36: 5...Bxd4 takes a pawn that two of your pieces guard. | Nxd4 and then Qxd4 leave you a piece ahead for one pawn.
+intermediate-punish-35: 5...Ng4 puts the knight on a square with only one safe way back. | cxd4 holds e5, and after h3 that way back is h6.
+intermediate-punish-36: 6...d6 attacks your knight but opens the line from b5 to the king. | Bb5+ uses that line first, and every later trade happens with check.
+beginner-punish-37: 7...Ne5 leaves the bishop on b4 without a guard while the king is on an open line. | Qa4+ forks king and bishop, and a pawn block doesn't save it.
+beginner-punish-38: 5...Ng8 puts the knight back on its first square. | cxd4 takes the centre, and your pieces come out while Black starts again.
+intermediate-punish-37: 6...Nc5 moves the knight to a square your pawn can attack. | cxd4 wins the pawn back and hits that knight.
+intermediate-punish-38: 8...Nxf2 gives a knight for one pawn. | Kxf2 takes it, and Black doesn't get enough for the knight.
+beginner-punish-39: 8...Nxd4 takes a pawn that your knight and queen both guard. | Bxd7+ takes the bishop with check, and after 9...Qxd7 the knight on d4 is yours.
+intermediate-punish-39: 7...Bg4 leaves the c6 knight pinned and without enough guards. | d5 attacks it, and Ba4 keeps it pinned when Black plays ...a6.
+intermediate-punish-40: 6...Ng5 puts the knight where your bishop takes it for free. | Bxg5 wins it. If the queen takes back, your knight takes her.
+intermediate-punish-41: 6...d6 attacks your knight but forgets the one on e4. | Qa4+ hits king and knight, so you take on e4 with check.
+intermediate-punish-42: 7...Na5 takes the knight away from the bishop on b4. | Qd4 attacks b4 and g7, and after the trade on c3 your queen attacks a5 as well.

@@ -13,6 +13,8 @@ export interface Opening {
   idea: string;
   /** the position on the home screen, and its last move */
   card: { fen: string; last: string };
+  /** says where the percentages on the list of lines come from, when it isn't the app's main count of games */
+  sample?: string;
 }
 export const OPENINGS: Record<string, Opening> = {
   scotch: {
@@ -32,5 +34,6 @@ export const OPENINGS: Record<string, Opening> = {
     intro: 'The first three moves are always the same. I’ll show you each one, then you try.',
     idea: 'This is the Ponziani. c3 gets ready for d4, and every line in the course goes on from here.',
     card: { fen: 'r1bqkbnr/pppp1ppp/2n5/4p3/4P3/2P2N2/PP1P1PPP/RNBQKB1R b KQkq - 0 3', last: 'c2c3' },
+    sample: 'Percentages show how often Black chose each third move in a sample of 25,576 Lichess games with both players rated under 2000. The sample is the first 14 minutes of download of each monthly file from August to November 2026.',
   },
 };

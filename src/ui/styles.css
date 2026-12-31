@@ -83,6 +83,7 @@ h1,h2,p{margin:0}a{color:inherit;text-decoration:none}button{font:inherit;color:
 section{padding:24px var(--pad) 0}section .row{padding-bottom:8px}section h2{font-size:17px;font-weight:700}section .row span{font-size:15px}
 section>a{min-height:52px;border-top:1px solid var(--rule);display:grid;grid-template-columns:minmax(82px,auto) minmax(0,1fr) auto;align-items:center;column-gap:8px;font-size:16px}
 section>a b{font-weight:600}.page section>a.is-punish b{color:var(--miss)}section>a span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}section>a small{min-width:58px;text-align:right;font-size:15px;color:var(--muted)}
+.whole section>a>*{transition:opacity .12s}.whole section>a.cut>*{opacity:0;transition:none}
 .settings h2{margin-bottom:12px}.settings{padding-bottom:28px}
 .choices{display:grid;gap:10px}.choices.five{grid-template-columns:repeat(3,minmax(0,1fr))}.choices.two{grid-template-columns:repeat(2,minmax(0,1fr))}
 .choices button{display:grid;justify-items:center;gap:8px;padding:10px 6px 12px;border-radius:10px;background:var(--well);font-size:15px;font-weight:600;color:var(--muted);line-height:1.2}

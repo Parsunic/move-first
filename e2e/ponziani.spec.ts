@@ -69,6 +69,82 @@ test('a line that ends in a new queen can be finished on the board', async ({ pa
   await expect(page.locator('.say p')).toHaveText(promotes.lesson);
 });
 
+for (const mode of ['learning', 'from memory'] as const) test(`a new queen is refused and a new knight accepted, ${mode}`, async ({ page }) => {
+  const knight = by('advanced-punish-08'), at = knight.moves.indexOf('bxa8=N+'), last = knight.moves.length - 1;
+  if (mode === 'learning') { await open(page, `/ponziani/line/${knight.id}`); await press(page, 'Continue'); await playTo(page, knight, 0, at); }
+  else { await seed(page, [knight]); await open(page, `/ponziani/line/${knight.id}`); await playTo(page, knight, knight.mistakePly!, at); }
+  await myTurn(page); await tapMove(page, uciOf(knight)[at]);
+  await expect(page.getByRole('button', { name: /^(queen|knight|rook|bishop)$/ })).toHaveCount(4);
+  // A queen there gives no check and lets Black mate on f2, so it is a real blunder and the app says why.
+  await page.getByRole('button', { name: 'queen', exact: true }).click();
+  await expect(headline(page)).toHaveText('bxa8=Q allows mate.'); await expect(page.locator('.say')).toContainText('11...Qxf2# is mate at once.');
+  await press(page, 'Try again'); await myTurn(page); await tapMove(page, uciOf(knight)[at]);
+  await page.getByRole('button', { name: 'knight', exact: true }).click();
+  await expect(page.locator('.line')).toContainText('bxa8=N+');
+  await myTurn(page); await tapMove(page, uciOf(knight)[last]);
+  if (mode === 'from memory') await expect(page.locator('.say p')).toHaveText(knight.lesson); else await expect(page.locator('.line')).toContainText('Nxb6');
+});
+
+test('the swapped move order 3...Nf6 4.d4 d6 has its own lesson under 3...Nf6', async ({ page }) => {
+  const swapped = by('beginner-main-07');
+  await open(page, '/ponziani');
+  const chapter = page.locator('section', { has: page.getByRole('heading', { name: 'If Black plays 3...Nf6' }) });
+  await expect(chapter.locator(`a[href="#/ponziani/line/${swapped.id}"]`)).toHaveCount(1);
+  await expect(chapter.locator('.row span')).toHaveText('45% of sample'); await expect(page.getByText('Rare in sample').first()).toBeVisible(); await expect(page.getByText('% of games')).toHaveCount(0);
+  await expect(page.locator('.note')).toContainText('in a sample of 25,576 Lichess games'); await expect(page.locator('.note')).toContainText('the first 14 minutes of download of each monthly file');
+  for (const [width, height] of [[320, 568], [360, 640], [390, 844]]) { await page.setViewportSize({ width, height }); expect(await page.evaluate(() => document.scrollingElement!.scrollWidth <= innerWidth && [...document.querySelectorAll('.row')].every((r) => r.scrollWidth <= r.clientWidth + 1)), `${width} wide`).toBe(true); }
+  await open(page, '/scotch'); await expect(page.getByText('% of games').first()).toBeVisible(); await expect(page.getByText('of sample')).toHaveCount(0); await open(page, '/ponziani');
+  await open(page, `/ponziani/line/${swapped.id}`); await press(page, 'Continue');
+  await playTo(page, swapped, 0, 8); await myTurn(page);
+  await expect(page.locator('.line')).toContainText('d6'); await expect(headline(page)).toHaveText('Play h3.');
+  await tapMove(page, 'h2h3'); await expect(page.locator('.blank.wrong')).toHaveCount(0);
+});
+
+// Cut in half by the bottom edge of the list, "5...Ng4" loses the tail of its g and reads as "5...Ne4", the label of the lesson below it.
+const shown = (page: Page) => page.evaluate(() => { const list = document.querySelector('.page .body')!.getBoundingClientRect(); return [...document.querySelectorAll('.page section>a')].map((a) => { const row = a.getBoundingClientRect(), text = document.createRange(); text.selectNodeContents(a.querySelector('b')!); const t = text.getBoundingClientRect(); return { id: a.getAttribute('href')!.split('/').pop()!, label: a.querySelector('b')!.textContent, inView: row.bottom > list.top && row.top < list.bottom, whole: t.top >= list.top && t.bottom <= list.bottom, rowWhole: row.top >= list.top - 0.5 && row.bottom <= list.bottom + 0.5, showing: Math.round(Math.min(row.bottom, list.bottom) - Math.max(row.top, list.top)), opacity: [...a.children].map((c) => getComputedStyle(c).opacity).join(' ') }; }); });
+const settled = async (page: Page) => { await expect.poll(async () => (await shown(page)).filter((r) => r.inView && (r.showing >= 40 ? r.opacity !== '1 1 1' : r.showing <= 38 && r.opacity !== '0 0 0')).map((r) => `${r.id} ${r.showing}px ${r.opacity}`)).toEqual([]); return shown(page); };
+test('a lesson cut by the edge of the list hides its label instead of showing half of it', async ({ page }) => {
+  const target = by('intermediate-punish-35'), below = by('intermediate-main-02'); expect([target.trigger, below.trigger]).toEqual(['5...Ng4', '5...Ne4']);
+  await page.setViewportSize({ width: 390, height: 1000 }); await open(page, '/ponziani'); await page.getByRole('group', { name: 'Level' }).getByText('Intermediate', { exact: true }).click();
+  const row = page.locator(`a[href="#/ponziani/line/${target.id}"]`), at = await row.evaluate((a) => ({ top: a.getBoundingClientRect().top, foot: innerHeight - document.querySelector('.page .body')!.getBoundingClientRect().bottom, next: a.nextElementSibling!.getAttribute('href') }));
+  expect(at.next).toBe(`#/ponziani/line/${below.id}`);
+  for (const showing of [52, 46, 42, 40, 38, 36, 34, 32, 30, 26, 20, 8]) { // the window ends so that this much of the 52px row shows, with no scrolling
+    await page.setViewportSize({ width: 390, height: Math.round(at.top + showing + at.foot) });
+    const rows = await settled(page), mine = rows.find((r) => r.id === target.id)!;
+    expect(mine.showing, `${showing}px`).toBe(showing); expect(mine.label).toBe('5...Ng4');
+    expect(mine.opacity, `${showing}px of the row showing`).toBe(showing >= 40 ? '1 1 1' : '0 0 0'); if (showing >= 40) expect(mine.whole).toBe(true);
+    expect(rows.filter((r) => r.inView && r.opacity !== '0 0 0' && !r.whole).map((r) => r.id), 'a label that shows is whole').toEqual([]);
+  }
+  // Scrolling by any amount: every label that shows is whole, at the top edge as well as the bottom.
+  await page.setViewportSize({ width: 390, height: 760 });
+  for (const y of [0, 7, 19, 33, 52, 114, 131, 407, 100000]) { await page.locator('.page .body').evaluate((b, y) => { b.scrollTop = y; }, y); const rows = await settled(page); expect(rows.filter((r) => r.inView && r.opacity !== '0 0 0' && !r.whole).map((r) => r.id), `scrolled ${y}`).toEqual([]); expect(rows.some((r) => r.opacity === '1 1 1')).toBe(true); }
+  const end = await page.evaluate(() => { const b = document.querySelector('.page .body')!, list = b.getBoundingClientRect(), last = [...document.querySelectorAll('.page section>a')].at(-1)!.getBoundingClientRect(), note = document.querySelector('.note')!.getBoundingClientRect(); return { atEnd: Math.abs(b.scrollHeight - b.clientHeight - b.scrollTop) < 1, last: last.top >= list.top && last.bottom <= list.bottom, note: note.bottom <= list.bottom + 0.5 }; });
+  expect(end).toEqual({ atEnd: true, last: true, note: true }); expect((await settled(page)).at(-1)!.opacity).toBe('1 1 1'); // the last lesson and the note under it scroll fully into view
+});
+test('keyboard focus brings each lesson fully into view with its label showing, in every opening', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 700 });
+  for (const [path, fix] of [['/ponziani', true], ['/scotch', false], ['/caro-kann', false]] as const) {
+    await open(page, path); expect(await page.locator('.page .body.whole').count()).toBe(fix ? 1 : 0);
+    const n = await page.locator('.page section>a').count(); expect(n).toBeGreaterThan(5);
+    for (const i of [...Array(n).keys(), 0]) { // down the list, then back to the top
+      await page.locator('.page section>a').nth(i).focus();
+      await expect.poll(async () => { const r = (await shown(page))[i]; return `${r.rowWhole} ${r.whole} ${r.opacity}`; }, { message: `${path} row ${i}` }).toBe('true true 1 1 1');
+      expect(await page.evaluate(() => document.activeElement === document.querySelectorAll('.page section>a')[0] || document.activeElement!.matches('.page section>a'))).toBe(true);
+    }
+    if (!fix) { for (const y of [0, 19, 33, 131, 100000]) { await page.locator('.page .body').evaluate((b, y) => { b.scrollTop = y; }, y); await page.waitForTimeout(60); expect(await page.locator('.page section>a.cut').count()).toBe(0); expect((await shown(page)).every((r) => r.opacity === '1 1 1')).toBe(true); } }
+  }
+});
+test('taking the b4 bishop is refused when the knight has come back to guard it', async ({ page }) => {
+  const blocks = by('beginner-punish-17');
+  await seed(page, [blocks]); await open(page, `/ponziani/line/${blocks.id}`);
+  await playTo(page, blocks, blocks.mistakePly!, 16); await myTurn(page);
+  await tapMove(page, 'a4b4');
+  await expect(page.locator('.say')).toContainText('Qxb4'); await expect(page.getByRole('button', { name: 'Try again', exact: true })).toBeVisible();
+  await press(page, 'Try again'); await myTurn(page); await tapMove(page, 'd5c6');
+  await myTurn(page); await tapMove(page, 'b2c3');
+  await expect(page.locator('.say p')).toHaveText(blocks.lesson);
+});
+
 test('counts its lines without touching the other openings', async ({ page }) => {
   await seed(page, [trap]); // no shorter line is part of this one
   const card = (i: number) => page.locator('.card').nth(i);
