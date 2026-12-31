@@ -3990,6 +3990,37 @@
    "finalEvalCp": 22
   },
   {
+   "id": "ponziani-advanced-main-11",
+   "opening": "ponziani",
+   "side": "white",
+   "level": "advanced",
+   "kind": "main",
+   "title": "Queen guards from d7",
+   "trigger": "4...Qd7",
+   "startPly": 5,
+   "moves": [
+    "e4",
+    "e5",
+    "Nf3",
+    "Nc6",
+    "c3",
+    "d5",
+    "Qa4",
+    "Qd7",
+    "Bb5",
+    "a6",
+    "exd5",
+    "Qxd5",
+    "Bxc6+",
+    "Qxc6",
+    "Qxc6+",
+    "bxc6",
+    "Nxe5"
+   ],
+   "lesson": "Trade everything on c6, then take the pawn on e5. Black gets two bishops for it, so your edge is small. If Black plays 5...dxe4 instead, 6.Nxe5 wins.",
+   "finalEvalCp": 25
+  },
+  {
    "id": "ponziani-advanced-punish-01",
    "opening": "ponziani",
    "side": "white",

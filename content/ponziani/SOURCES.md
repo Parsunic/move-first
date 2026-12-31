@@ -1,6 +1,6 @@
 # Where the Ponziani lines come from
 
-There are 56 lines, from three places:
+There are 57 lines, from three places:
 
 - **Video**: GothamChess, ["The BEST Beginner Chess Opening"](https://www.youtube.com/watch?v=TemLSMDKSMw) (11 March 2023).
 - **Trainer**: a personal Ponziani trainer built around that video, a single HTML page that isn't part of this repository. It marks each lesson as from the video or as its own engine-checked extra.
@@ -27,6 +27,7 @@ Every line is a teaching variation. Black's replies are examples, not forced mov
 - 3.c3 itself scores about half a pawn below 3.Bb5. The Ponziani is playable, not the engine's choice.
 - `beginner-punish-10` differs from the trainer. After 8...O-O it castles, which gives away about two and a half pawns. The line plays 9.e5 instead, which the trainer mentions as a sharper option.
 - `advanced-main-01` is a real gambit, and `advanced-main-02` scores about half a pawn better for Black.
+- `advanced-main-11` answers 4...Qd7, which neither the video nor the trainer covers. Its White moves are the engine's first choices at depth 20, and it ends about a quarter of a pawn better for White.
 - `advanced-main-04`, `05` and `06` are about level.
 - 6.Bb5 in `advanced-punish-03` costs 75 centipawns, under the build's limit of 100. 6.Bc4 is stronger and has its own line, `intermediate-punish-05`. The line keeps 6.Bb5 because the trap needs it.
 - After 5...Bb6 6.Nc3 Nf6 7.e5 Ng4 8.h3 Nh6, the video plays 9.Bxh6 gxh6. Our notes on the video give only ideas after that (d5, Bc4 and Qb3), not an exact order. `intermediate-punish-09` teaches it, and its moves from 10.d5 on are the engine's: 10.d5 Ne7 11.d6 keeps about four pawns, while 11.Bc4 at once keeps less than two.
@@ -41,7 +42,7 @@ Every line is a teaching variation. Black's replies are examples, not forced mov
 ## Left out
 
 - Rare or poor third moves such as 3...a5, 3...h5, 3...Nh6, 3...g5 and 3...Rb8. Free play still explains them.
-- 4...Qd7 after 3...d5 4.Qa4, 4...d5 after 3...f5, and a few quiet fourth moves after 3...Nf6.
+- 4...d5 after 3...f5, and a few quiet fourth moves after 3...Nf6.
 - How often each reply happens. There are no amateur game counts for the Ponziani yet, so replies keep the order of the lines and show no percentages.
 
 The trainer's lines without 3.c3 (2...d6, 2...Nf6, 2...f6, Sicilian, French, Caro-Kann and Scandinavian) don't fit, because every drill in an opening starts after the same five half-moves.
@@ -106,3 +107,4 @@ The trainer's lines without 3.c3 (2...d6, 2...Nf6, 2...f6, Sicilian, French, Car
 | `advanced-punish-05` | none (9...Qxb5) | Video |
 | `intermediate-punish-09` | `t-kingside` | Video to 9...gxh6, then engine |
 | `advanced-punish-06` | none (7...Qb4+) | Video, exact to 10.O-O |
+| `advanced-main-11` | none (4...Qd7) | Gap |

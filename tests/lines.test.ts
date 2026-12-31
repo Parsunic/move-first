@@ -21,8 +21,8 @@ function playThrough(line: Line, stage?: 'announced' | 'hidden', start = 0) {
 }
 
 describe('every line in repertoire.json', () => {
-  it('has all 140 lines, legal from move 1', () => {
-    expect(allLines).toHaveLength(140);
+  it('has all 141 lines, legal from move 1', () => {
+    expect(allLines).toHaveLength(141);
     for (const l of allLines) expect(fensOf(l)).toHaveLength(l.moves.length + 1);
     expect(() => new Graph(allLines)).not.toThrow();
   });
@@ -125,6 +125,12 @@ describe('the Ponziani course', () => {
     'd5 Qa4 dxe4 Nxe5 Bd7 Nxd7 Qxd7 Qxe4+', 'd5 Qa4 f6 Bb5 Ne7 exd5 Qxd5 d4', 'd5 Qa4 Bd7 exd5 Nd4 Qd1 Nxf3+ Qxf3 Nf6 Bc4 Bg4 Bb5+ c6 dxc6 Bxf3 c7+ Qd7 Bxd7+ Nxd7 gxf3',
     'd5 Qa4 Nf6 Nxe5 dxe4 Bc4 Be6 Nxc6 bxc6 Bxe6 fxe6 Qxc6+', 'd5 Qa4 Nf6 Nxe5 dxe4 Bb5 Bd7 Nxc6 Bxc6 Bxc6+ bxc6 Qxc6+ Nd7 Qxe4+', 'd5 Qa4 Nf6 Nxe5 dxe4 Bb5 Bd7 Nxc6 bxc6 Bxc6 Bd6 O-O O-O Bxd7',
   ])('covers a line from its source: %s', (moves) => expect(has(moves)).toBe(true));
+  it('answers all six sound replies to 4.Qa4, and claims only a small edge against 4...Qd7', () => {
+    for (const m of ['dxe4', 'f6', 'Bd7', 'Nf6', 'Qd6', 'Qd7']) expect(has('d5 Qa4 ' + m), m).toBe(true);
+    const l = ponziani.lines.find((x) => x.id === 'ponziani-advanced-main-11')!;
+    expect(l.moves.slice(7).join(' ')).toBe('Qd7 Bb5 a6 exd5 Qxd5 Bxc6+ Qxc6 Qxc6+ bxc6 Nxe5');
+    expect(l.finalEvalCp).toBeLessThan(50); expect(l.lesson).toContain('your edge is small');
+  });
   it('answers every third move that costs Black about a pawn or less', () => {
     for (const m of ['d5', 'Nf6', 'Nge7', 'f5', 'd6', 'a6', 'h6', 'g6', 'Be7', 'Qe7', 'Bc5', 'Bd6']) expect(has(m), m).toBe(true);
   });

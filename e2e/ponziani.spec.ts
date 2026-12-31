@@ -100,6 +100,16 @@ test('free play names the Ponziani at 3.c3, not before', async ({ page }) => {
   }
 });
 
+test('a dropped connection says so, and Try again recovers', async ({ page }) => {
+  let dropped = 0;
+  await page.route(/assets\/ponziani-.*\.js/, (r) => (dropped++ ? r.continue() : r.abort('connectionreset')));
+  await page.goto(`/#/ponziani/line/${main.id}`);
+  await expect(page.getByText('The lines didn’t load.')).toBeVisible();
+  await press(page, 'Try again');
+  await expect(page.getByRole('button', { name: 'Continue', exact: true })).toBeVisible();
+  expect(dropped).toBe(2);
+});
+
 test.describe('offline', () => {
   test.use({ serviceWorkers: 'allow' });
   test('works without a connection after the first visit', async ({ page, context, browserName }) => {

@@ -263,3 +263,9 @@ advanced-punish-06
 14 Nbd2: Nbd2 blocks the check and guards your bishop on c4.
 16 a3: a3 attacks the queen, so Black has to move it again.
 18 O-O: Castling ends the pin on your d2 knight, so it can take back on c4.
+advanced-main-11
+8 Bb5: Bb5 adds a second attacker to the c6 knight, which is pinned to the queen.
+10 exd5: exd5 takes a pawn. Black can't safely take on b5, because Qxa8 wins the rook.
+12 Bxc6+: Bxc6+ takes the knight that guards e5, with check.
+14 Qxc6+: Qxc6+ trades queens and leaves Black with doubled c-pawns.
+16 Nxe5: Nxe5 wins a pawn. Black has two bishops in return, so you are only slightly better.
