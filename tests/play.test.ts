@@ -3,7 +3,7 @@ import { Chess } from 'chess.js';
 import { describe, expect, it } from 'vitest';
 import { BANDS, bookMove, bookMoves, clearly, engineMove, fromBook, hash, merit, newGame, opening, speak, step, verdict, type Band, type Game, type PlayData } from '../src/core/play';
 import { Search } from '../src/core/uci';
-import { books } from './helpers';
+import { books, caro, ponziani } from './helpers';
 
 const data = JSON.parse(readFileSync('src/data/play.json', 'utf8')) as PlayData;
 const walk = (moves: string) => { const c = new Chess(), fens = [c.fen()], sans = moves.split(' ').filter(Boolean); for (const m of sans) { c.move(m); fens.push(c.fen()); } return { fens, moves: sans }; };
@@ -54,6 +54,27 @@ describe('feedback', () => {
     expect(fromBook(books, 'white', fens, moves, 'd4')).toMatchObject({ good: true, note: expect.stringContaining('Scotch Game move') });
     expect(fromBook(books, 'white', fens, moves, 'Nxe5')?.slip).toMatchObject({ better: 'd4', text: expect.stringContaining('3. d4 was better.') });
     expect(fromBook(books, 'black', fens, moves, 'd4')).toBeUndefined();
+  });
+  it('credits each opening’s own move where two of them share a position', () => {
+    const { fens, moves } = walk('e4 e5 Nf3 Nc6');
+    for (const order of [books, [...books].reverse()]) {
+      expect(fromBook(order, 'white', fens, moves, 'c3')).toMatchObject({ good: true, note: expect.stringMatching(/^c3 is the Ponziani move\./) });
+      expect(fromBook(order, 'white', fens, moves, 'd4')).toMatchObject({ good: true, note: expect.stringMatching(/^d4 is the Scotch Game move\./) });
+      expect(fromBook(order, 'white', fens, moves, 'Nxe5')?.good).toBe(false);
+    }
+    const on = walk('e4 e5 Nf3 Nc6 c3 Nf6');
+    expect(fromBook(books, 'white', on.fens, on.moves, 'd4')).toMatchObject({ good: true, note: expect.stringContaining('Ponziani move') });
+    expect(fromBook(books, 'white', on.fens, on.moves, 'Nxe5')?.slip?.better).toBe('d4');
+    expect(fromBook([caro, ponziani], 'white', fens, moves, 'c3')?.good).toBe(true);
+  });
+  it('names no opening for a move that several of them share', () => {
+    for (const order of [books, [...books].reverse()]) for (const [line, san] of [['', 'e4'], ['e4 e5', 'Nf3']]) {
+      const { fens, moves } = walk(line), v = fromBook(order, 'white', fens, moves, san)!;
+      expect(v.good).toBe(true); expect(v.note).toMatch(new RegExp(`^${san} is a good move\\. ${san} `)); expect(v.note).not.toMatch(/Scotch|Ponziani/);
+    }
+    const start = walk(''), reply = walk('e4');
+    expect(fromBook([books[0], caro], 'white', start.fens, start.moves, 'e4')!.note).toMatch(/^e4 is the Scotch Game move\./);
+    expect(fromBook(books, 'black', reply.fens, reply.moves, 'c6')!.note).toMatch(/^c6 is the Caro-Kann move\./);
   });
   it('explains a slip in a position nobody prepared', () => {
     const { fens, moves } = walk('d4 d5 c4 e6 Nc3 Nf6');

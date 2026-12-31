@@ -6,7 +6,7 @@ import { fensOf, uciOf, type Attempt } from '../src/core/trainer';
 import type { Line } from '../src/core/types';
 
 const load = (id: string) => JSON.parse(readFileSync(`src/data/${id}.json`, 'utf8')) as Book;
-export const book = load('scotch'), caro = load('caro-kann'), books = [book, caro];
+export const book = load('scotch'), caro = load('caro-kann'), ponziani = load('ponziani'), books = [book, caro, ponziani];
 export { fensOf, uciOf };
 export const mine = (l: Line) => l.moves.flatMap((_, i) => ((i % 2 === 0) === (l.side === 'white') ? [i] : []));
 const DAY = 86400000;

@@ -23,6 +23,7 @@ const LOADER_MS = 1500;
 const DATA: Record<keyof typeof OPENINGS, () => Promise<{ default: unknown }>> = {
   scotch: () => import('../data/scotch.json'),
   'caro-kann': () => import('../data/caro-kann.json'),
+  ponziani: () => import('../data/ponziani.json'),
 };
 
 export function App() {

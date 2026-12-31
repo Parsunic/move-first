@@ -27,4 +27,10 @@ export const OPENINGS: Record<string, Opening> = {
     idea: 'This is the Caro-Kann. Your c-pawn backs up d5, so you can take back with a pawn if White trades there.',
     card: { fen: 'rnbqkbnr/pp2pppp/2p5/3p4/3PP3/8/PPP2PPP/RNBQKBNR w KQkq d6 0 3', last: 'd7d5' },
   },
+  ponziani: {
+    title: 'Ponziani', side: 'white', shared: 5, lesson: 5, trunk: 5,
+    intro: 'The first three moves are always the same. I’ll show you each one, then you try.',
+    idea: 'This is the Ponziani. c3 gets ready for d4, and every line in the course goes on from here.',
+    card: { fen: 'r1bqkbnr/pppp1ppp/2n5/4p3/4P3/2P2N2/PP1P1PPP/RNBQKB1R b KQkq - 0 3', last: 'c2c3' },
+  },
 };

@@ -12,7 +12,7 @@ test('free play: real replies, a clear reason for a slip, and the engine in a po
   const line = page.getByTestId('line'), say = page.locator('.say');
   await expect(say).toContainText('You have White.');
   await myTurn(page); await tapMove(page, 'e2e4'); await myTurn(page);
-  await expect(line).toContainText('e4'); await expect(say).toContainText('Scotch Game move');
+  await expect(line).toContainText('e4'); await expect(say).toContainText('e4 is a good move.');
   await tapMove(page, 'd1g4'); // straight into d5 and Nf6
   await expect(page.getByRole('button', { name: 'Play on' })).toBeVisible({ timeout: 15_000 });
   await expect(say).toContainText('Nf3 was better');

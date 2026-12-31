@@ -101,10 +101,12 @@ export function merit(fen: string, san: string, before?: { to: string; captured?
 
 /** What the trained lines already know about a move. Needs no engine, so it is instant. */
 export function fromBook(books: Book[], side: Side, fens: string[], moves: string[], san: string): Verdict | undefined {
-  const fen = fens.at(-1)!, book = books.find((b) => b.lines[0].side === side && b.positions[keyOf(fen)]);
+  const fen = fens.at(-1)!, known = books.filter((b) => b.lines[0].side === side && b.positions[keyOf(fen)]);
+  // Openings can share their first moves. 3. c3 is the Ponziani's even though the Scotch knows the position, and 1. e4 is nobody's yet.
+  const own = known.filter((b) => b.positions[keyOf(fen)].reasons[san]), book = own[0] ?? known[0];
   if (!book) return undefined;
   const pos = book.positions[keyOf(fen)], ply = moves.length;
-  if (pos.reasons[san]) return { good: true, note: `${san} is the ${book.title} move. ${pos.reasons[san]}` };
+  if (pos.reasons[san]) return { good: true, note: `${san} is ${own.length > 1 ? 'a good move' : `the ${book.title} move`}. ${pos.reasons[san]}` };
   const m = pos.moves[san];
   if (!m) return undefined;
   const better = Object.keys(pos.reasons)[0];
