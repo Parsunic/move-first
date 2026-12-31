@@ -2,15 +2,15 @@ import { describe, expect, it } from 'vitest';
 import { chapters, lesson, nextLesson, pathOf } from '../src/core/path';
 import { buildQueue, levelsOf, makeRun, Progress, REVIEW, reviewLines, reviewQueue } from '../src/core/progress';
 import { narrate } from '../src/core/narrate';
-import { begin, fensOf, punishPly, reducer, say, uciOf, type Attempt, type Run } from '../src/core/trainer';
+import { begin, fensOf, punishPly, reducer, say, type Attempt, type Run } from '../src/core/trainer';
 import type { Line } from '../src/core/types';
-import { book, bookOf, books, find } from './helpers';
+import { book, bookOf, books, find, moveOf } from './helpers';
 
 const DAY = 86400000, step = reducer(book);
 const drill = (line: Line, at: number, session = String(at)): Attempt[] => {
   const step = reducer(bookOf(line));
   let s = begin({ line, mode: 'drill', stage: line.kind === 'punish' ? 'announced' : undefined, start: 0, title: '', session });
-  while (s.phase !== 'done') s = step(s, s.phase === 'opponent' ? { type: 'reply' } : s.phase === 'you' ? { type: 'play', uci: uciOf(line)[s.ply], ms: 900, at } : { type: 'next' });
+  while (s.phase !== 'done') s = step(s, s.phase === 'opponent' ? { type: 'reply' } : s.phase === 'you' ? { type: 'play', uci: moveOf(line, s.ply), ms: 900, at } : { type: 'next' });
   return s.attempts;
 };
 const main = find((l) => l.kind === 'main'), punish = find((l) => l.kind === 'punish' && l.moves[9] === 'Nf6');
@@ -75,7 +75,7 @@ describe('review', () => {
       const saved = [...done]; let at = t + 40 * DAY;
       for (const l of q) {
         const b = bookOf(l), step = reducer(b); let s = begin(makeRun(b, l, new Progress(saved, at), 'r', true)); at += 60000;
-        while (s.phase !== 'done') s = step(s, s.phase === 'opponent' ? { type: 'reply' } : s.phase === 'you' ? { type: 'play', uci: uciOf(l)[s.ply], ms: 1, at } : { type: 'next' });
+        while (s.phase !== 'done') s = step(s, s.phase === 'opponent' ? { type: 'reply' } : s.phase === 'you' ? { type: 'play', uci: moveOf(l, s.ply), ms: 1, at } : { type: 'next' });
         saved.push(...s.attempts);
       }
       const after = new Progress(saved, at);
@@ -105,7 +105,7 @@ describe('a hidden mistake', () => {
   it('is described in the same neutral words', () => {
     for (const book of books) for (const l of book.lines.filter((x) => x.kind === 'punish')) {
       const step = reducer(book); let s = begin({ ...hidden, line: l, start: 0 });
-      while (s.ply < punishPly(l)) s = step(s, s.phase === 'opponent' ? { type: 'reply' } : { type: 'play', uci: uciOf(l)[s.ply], ms: 1, at: 1 });
+      while (s.ply < punishPly(l)) s = step(s, s.phase === 'opponent' ? { type: 'reply' } : { type: 'play', uci: moveOf(l, s.ply), ms: 1, at: 1 });
       expect(s.revealed).toBe(false);
       expect(say(book, s).headline).toBe(narrate(fensOf(l)[s.ply - 1], l.moves[s.ply - 1]));
       expect(say(book, s).headline).not.toMatch(/mistake|punish|bad|weak|loose|free/i);
@@ -116,7 +116,7 @@ describe('a hidden mistake', () => {
   it('is named only after an answer', () => {
     let s = begin({ ...hidden, start: punishPly(punish) });
     expect(s.revealed).toBe(false);
-    s = step(s, { type: 'play', uci: uciOf(punish)[s.ply], ms: 1, at: 1 });
+    s = step(s, { type: 'play', uci: moveOf(punish, s.ply), ms: 1, at: 1 });
     expect(say(book, s).headline).toBe('You found it. Nf6 was a mistake.');
   });
 });
@@ -154,7 +154,7 @@ describe('teaching', () => {
     const book = bookOf(run.line), step = reducer(book); let s = begin(run); const first = say(book, s).headline, asked: string[] = [];
     while (s.phase !== 'done') {
       if (s.phase === 'you') asked.push(say(book, s).headline);
-      s = step(s, s.phase === 'opponent' ? { type: 'reply' } : s.phase === 'you' ? { type: 'play', uci: uciOf(run.line)[s.ply], ms: 1, at: 1 } : { type: 'next' });
+      s = step(s, s.phase === 'opponent' ? { type: 'reply' } : s.phase === 'you' ? { type: 'play', uci: moveOf(run.line, s.ply), ms: 1, at: 1 } : { type: 'next' });
     }
     return { attempts: s.attempts, first, asked };
   };
